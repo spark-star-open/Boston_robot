@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "gray_baseline": {"mode": "dark", "threshold": 128, "kernel_size": 5, "min_area": 900},
+    "gray_small": {"mode": "dark", "threshold": 128, "kernel_size": 5, "min_area": 100},
+    "gray_split": {"mode": "dark", "threshold": 128, "kernel_size": 5, "min_area": 100, "split_touching": true},
+    "hsv_baseline": {
+      "mode": "hsv", "kernel_size": 5, "min_area": 900,
+      "hsv_bands": [[35, 65, 40, 85, 255, 255], [0, 0, 0, 179, 255, 118]]
+    },
+    "hsv_small": {
+      "mode": "hsv", "kernel_size": 5, "min_area": 100,
+      "hsv_bands": [[35, 65, 40, 85, 255, 255], [0, 0, 0, 179, 255, 118]]
+    },
+    "hsv_split": {
+      "mode": "hsv", "kernel_size": 5, "min_area": 100, "split_touching": true,
+      "hsv_bands": [[35, 65, 40, 85, 255, 255], [0, 0, 0, 179, 255, 118]]
+    }
+  }
+}

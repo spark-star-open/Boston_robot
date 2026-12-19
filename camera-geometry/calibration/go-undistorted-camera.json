@@ -1,0 +1,36 @@
+{
+  "image_width": 4096,
+  "image_height": 3072,
+  "camera_matrix": [
+    [
+      2924.1094894778125,
+      0.0,
+      2085.0967550712844
+    ],
+    [
+      0.0,
+      2742.9005506998838,
+      1525.1335216677687
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_coefficients": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_calibration": "calibration/go-camera-landscape.json",
+  "undistortion_alpha": 0,
+  "valid_roi_xywh": [
+    0,
+    0,
+    4095,
+    3071
+  ]
+}

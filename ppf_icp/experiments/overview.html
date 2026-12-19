@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么时候应该相信 ICP？ | T-LESS 位姿估计实验</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#172d39;--muted:#48616b;--teal:#006d69;--rule:#c7d2ce;--light:#e1eeea;--orange:#a94821}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:0 36px 50px}header{background:var(--ink);color:white}header div{max-width:1120px;margin:auto;padding:42px 36px 44px}
+h1{font-size:clamp(32px,4.5vw,56px);letter-spacing:-.035em;line-height:1.18;margin:22px 0}h2{font-size:clamp(23px,3vw,31px);line-height:1.4;letter-spacing:-.025em;margin:0 0 12px}
+header p{color:#d4e5e7;font-size:18px;max-width:880px;margin:0}header small,.index{font-size:13px;font-weight:700;letter-spacing:.12em;color:#8bd8c8}
+.index{color:var(--teal);display:block;margin-bottom:9px}section{padding:35px 0;border-bottom:1px solid var(--rule)}
+p{margin:10px 0;max-width:920px}strong{color:var(--teal)}a{color:var(--teal);text-underline-offset:3px}
+.note{color:var(--muted);font-size:14px;line-height:1.65}nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:21px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:17px 0}select{font:inherit;font-weight:600;background:white;color:var(--ink);padding:7px 12px;border:1px solid #a8b8b5;border-radius:4px;margin-left:7px}
+.box{overflow-x:auto;margin:20px 0 14px}table{min-width:665px;width:100%;border-collapse:collapse;font-size:15px;line-height:1.42}
+td,th{text-align:right;padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:middle;white-space:nowrap}th{color:var(--muted);font-size:13px}td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}tr.key{background:var(--light)}td.rate{min-width:200px;width:31%;text-align:right}.rate div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.track{display:block;flex:1;background:#dce4e0;height:11px}.track i{display:block;background:var(--teal);height:100%}.key .track i{background:var(--orange)}
+.rate b{min-width:63px;font-weight:600}.em{color:var(--orange);font-weight:700}
+.noteBox{border-left:3px solid var(--teal);padding-left:16px;margin:22px 0 0}.noteBox p{margin:5px 0}
+.bars{display:flex;height:27px;margin:18px 0 12px}.bars i{min-width:0}.legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}.legend i{display:inline-block;width:11px;height:11px;margin-right:7px}
+footer{padding-top:24px;font-size:14px;color:var(--muted)}caption{text-align:left;font-weight:600;font-size:16px}
+@media(max-width:680px){main,header div{padding-left:17px;padding-right:17px}section{padding:27px 0}nav{gap:10px}table{font-size:14px}header p{font-size:16px}td,th{padding:10px 6px}select{padding:7px 4px}.controls{gap:10px}td.rate{min-width:175px}}
+@media print{header{background:white;color:var(--ink)}header p,header small{color:var(--ink)}nav{display:none}body{background:white;font-size:12px}section,table{break-inside:avoid}header div,section{padding:14px 0}td,th{font-size:12px;padding:6px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div><small>T-LESS　/　6D 物体位姿估计　/　2026.12.12</small>
+<h1>什么时候应该相信 ICP？</h1>
+<p>在 480 个测试实例上，原流程达标 16 个，改进采样、配准和评分后达标 184 个。<br>同样最多做 5 次 ICP，先给初始位姿评分再选，达标数升至 230 个。</p></div></header>
+<main>
+<nav><a href="#short">候选预筛选</a><a href="#main">七组消融</a><a href="#trust">回退与退化</a><a href="#failure">误差来源</a><a href="#old">历史回放</a><a href="#notes">实验口径</a></nav>
+<section id="short">
+<span class="index">01　候选预筛选</span><h2>计算预算有限时，哪些位姿值得精配准？</h2>
+<p>PPF 最多返回 20 个候选。按票数的方案直接取前 K 个。预筛选方案先用观测点云、掩码和深度给全部初始位姿评分，再选分数最高的 K 个。两种方案最后都允许回退。</p>
+<div class="controls"><label>样本<select id="panel"><option value="test">主测试 · 480 例</option><option value="confirm">独立场景复核 · 400 例</option><option value="holdout">留出图像 · 304 例</option></select></label>
+<label>求解器<select id="solver"><option value="robust">可见面鲁棒 ICP</option><option value="zbuf">Z-buffer ICP</option></select></label></div>
+<p id="description" class="note"></p><div class="box" id="ranks"></div>
+<p id="interpret" class="noteBox" aria-live="polite"></p>
+<p class="note">时间为缓存分阶段计时的中位数。预筛选包含全部初始位姿的评分耗时。K 表示精配准次数上限。区间按场景成对重抽 10,000 次计算，未对多重比较做校正。</p>
+<p><strong>在 304 张留出图上直接计时</strong>，按票数选 5 个、先评分选 5 个和直接处理前 20 个的耗时中位数依次为 0.629、0.703 和 1.310 秒。预筛选多找回 39 例，同时失去 5 例，净增 34 例。三种策略轮换顺序运行，共 912 次。</p>
+</section>
+<section id="main"><span class="index">02　主实验</span><h2>联合评分找回了 Fitness 漏掉的结果</h2>
+<div class="controls"><label>对照数据<select id="ablation"><option value="test">主测试 · 480 例</option><option value="confirm">独立场景复核 · 400 例</option></select></label></div>
+<p>从 C 到 G 按顺序改变采样、配准、评分和回退。各组使用相同的实例和达标标准，全部缺失预测都计为未达标。</p>
+<div class="box" id="summary"></div><p id="effect" class="noteBox"></p>
+<p class="note">MSSD 和选择损失的中位数仅统计有输出的实例，单位为毫米。选择损失等于最终位姿的 MSSD 减去候选池最小 MSSD。D 到 E 同时改变了求解器、采样点数、迭代上限与可见性处理，无法把全部增益归给剔除不可见表面。</p>
+</section>
+<section id="trust"><span class="index">03　受控对照</span><h2>回退对原版 ICP 帮助更大</h2>
+<p>沿用上一节的数据选择。每一行都用同一套联合评分，比较只选优化结果和允许同时选初始位姿。后四行固定模型点数、对应距离和迭代预算，逐步改变可见性和鲁棒项。</p>
+<div class="box" id="rollback"></div>
+<p id="kernel"></p><p class="note">退化率统计每个候选单独执行 ICP 后，MSSD 增加超过 0.000001 mm 的比例。达标数按实例统计。一个实例可以有多个候选，减少退化并不保证最后选中的位姿更好。</p>
+</section>
+<section id="failure"><span class="index">04　误差来源</span><h2>有些实例在候选池里就找不到达标位姿</h2>
+<p>样本和求解器与第一节同步。这里把所有实例分成四类，只用真值做事后诊断。</p>
+<div class="controls"><label>策略<select id="policy"><option value="votes_5">按票数选 5 个</option><option value="score_5">预筛选 5 个</option><option value="votes_20">全部 20 个</option></select></label><label>分组<select id="group"><option value="visibility">可见比例</option><option value="symmetry">对称性</option><option value="object">物体编号</option><option value="scene">场景编号</option><option value="dev_identity">开发集见过的物体</option><option value="depth_support">深度有效率</option></select></label></div>
+<p class="note" id="current"></p><div id="waterfall"></div><div class="box" id="breakdown"></div>
+<p class="note">“候选均未达标”表示已进入最终评选的初始和优化结果均未过线。“选错”表示池内存在达标结果但未被选中。深度有效率以物体完整投影区域为分母。组间的物体构成不同，不能由这张表单独判断因果。</p></section>
+<section id="old"><span class="index">05　历史回放</span><h2>同一帧上，重新评分和重新生成候选会给出不同答案</h2>
+<p>沿用原来的候选并做等权评分，第 1 帧可选中 3.53 mm 的优化结果，第 418 帧可回退到 6.09 mm 的初始位姿。50 帧中仅有这两帧的旧候选池包含达标结果。</p>
+<p>用改进后的采样重新生成候选，完整流程在前 5 个里达标 30 帧，放宽到 20 个后达标 35 帧。第 1 帧选中了排第 17 的候选，误差为 4.51 mm。这里有 25 帧也用于开发，只作为案例分析。</p>
+<nav><a href="../cases/index.html">打开两个案例的三维对照</a><a href="../cases/icp_replay.mp4">播放 22 秒回放</a><a href="history/comparison.csv">查看逐帧数值</a></nav></section>
+<section id="notes"><span class="index">06　实验口径</span><h2>所有对照都假设类别已知，并使用真值可见掩码</h2>
+<p>采用 T-LESS PrimeSense 深度图和 CAD 模型。计算对称性修正后的最大表面距离 MSSD，严格小于物体直径的 10% 才达标。连续旋转按 0.5° 离散。该阈值下的召回率不能直接换算成 ADD(-S)、BOP 综合分数或抓取成功率。</p>
+<p>场景 1–3 的 100 个开发实例用于选参数。联合评分权重依次为 3D 匹配 0.6、掩码 IoU 0.2、深度一致性 0.1、覆盖率 0.1。主实验冻结后没有重新拟合。预筛选是补充研究，留出图像在运行前已锁定主对照。</p>
+<p>计时不含一次性 PPF 模型训练、文件读取和真值评价。实验期间机器并行运行多个任务，这些数据只用于估算计算成本。</p>
+<nav><a href="RESULTS.md">完整研究报告</a><a href="holdout/timing/summary.csv">实测耗时</a><a href="stress_results/preselection.csv">扰动实验</a><a href="primary/test/summary.csv">主测试表</a><a href="confirm/primary/test/summary.csv">复核表</a><a href="holdout/shortlist/test/summary.csv">留出图像表</a><a href="subgroups.csv">全部分组</a><a href="../measurements.zip">原始记录与汇总表</a></nav>
+</section><footer>本页可离线使用。链接按本机结果目录的相对路径组织。</footer>
+</main>
+<script>
+const report=/*RESULT_DATA*/;
+const el=x=>document.getElementById(x),val=x=>el(x).value, fmt=(x,n=2)=>Number(x).toFixed(n);
+function table(id,heads,body){
+ el(id).innerHTML='<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table>';
+}
+const tr=(cells,active=false)=>'<tr'+(active?' class="key"':'')+'>'+cells.map(x=>'<td'+(String(x).startsWith('<div>')?' class="rate"':'')+'>'+x+'</td>').join('')+'</tr>';
+const bar=x=>'<div><span class="track"><i style="width:'+fmt(100*x)+'%"></i></span><b>'+fmt(100*x)+'%</b></div>';
+const entry=(a,k)=>a.find(r=>r.arm===k);
+const interval=(a,x,y)=>a.find(r=>r.before===x&&r.after===y);
+function facts(d){return '<strong>'+fmt(d.delta_pp)+' 个百分点</strong>，按场景重抽得到的 95% 区间为 '+fmt(d.low)+' 至 '+fmt(d.high)+' 个百分点。'}
+function short(){
+ const p=val('panel'),m=val('solver'),d=report[p], rows=[];
+ el('description').textContent={test:'主测试使用场景 4–15 的 334 张图，20 个物体各 24 例。',confirm:'复核使用场景 16–20 的 212 张图，17 个物体，每个场景 80 例。',holdout:'场景 4–20 中未用过的 304 张图，每张图随机取一个符合条件的实例，覆盖 30 个物体。场景与前两组有重叠。'}[p];
+ for(const k of [1,5,10,20])for(const method of k===20?['votes']:['votes','score']){
+  const a=entry(d.short,m+'_'+method+'_'+k);
+  rows.push(tr([(method==='score'?'预筛选':'按票数')+' · '+k,a.hits+'/'+a.n,bar(a.recall),fmt(a.median_mssd),fmt(a.median_s,3)],method==='score'&&k===5));
+ }
+ table('ranks',['候选策略','达标数','召回率','MSSD (mm)','耗时 (s)'],rows);
+ const c=interval(d.diff,m+'_votes_5',m+'_score_5');
+ el('interpret').innerHTML='同样最多做 5 次 ICP，先给初始位姿评分，召回率变化为 '+facts(c);
+ breakdown();
+}
+function main(){
+ const d=report[val('ablation')],groups=['原始 PPF 第一名','第一名做原版 ICP','原版 ICP 按 Fitness 选 5 项中的最佳','改进模型和场景采样','可见面鲁棒 ICP','联合评分选优化结果','同时允许回退到初始位姿'];
+ table('summary',['方法','达标数','召回率','MSSD','选择损失','耗时 (s)'],groups.map((g,i)=>{
+ const x=String.fromCharCode(65+i),a=entry(d.main,x);return tr([x+'　'+g,a.hits+'/'+a.n,bar(a.recall),fmt(a.median_mssd),fmt(a.median_regret),fmt(a.median_s,3)],x==='G');
+ }));
+ const c=interval(d.interval,'C','G'),f=interval(d.interval,'E','F');
+ el('effect').innerHTML='从 C 到 G，召回率提高 '+facts(c)+'其中只改变最终评分的 E 到 F 提高了 '+fmt(f.delta_pp)+' 个百分点。';
+ const modes=['original_native','resampled_native','controlled_full','controlled_normal','controlled_zbuf','controlled_robust'];
+ table('rollback',['求解器与采样','候选退化率','只选优化后','允许回退','净增达标'],modes.map((name,i)=>{
+ const q=d.icp[i],a=entry(d.trust,name+'_5_post'),b=entry(d.trust,name+'_5_both');
+ return tr([['原版 ICP','重采样 + 原版 ICP','完整表面','剔除背面','增加 Z-buffer','再加鲁棒项'][i],bar(q.increased/q.n),a.hits,b.hits,b.hits-a.hits],i===1);
+ }));
+ el('kernel').textContent='固定 Z-buffer 后，前 5 个候选中，不额外加约束、只加 Tukey 核、只加点到点约束、两项都加，依次达标 '+['zbuf','tukey','anchor','robust'].map(x=>entry(d.kernel,x+'_5').hits).join('、')+' 例。';
+}
+function breakdown(){
+ const p=val('panel'),m=val('solver'),policy=val('policy'),dim=val('group');
+ const data=report.slices.filter(r=>r.panel===p&&r.arm===m+'_'+policy),all=data.find(x=>x.dimension==='all');
+ el('current').textContent=['panel','solver','policy'].map(id=>el(id).selectedOptions[0].text).join('　/　');
+ const sections=[['hits','达标','#006d69'],['no_output','无输出','#8297a1'],['all_failed','候选均未达标','#e1a86f'],['selection_failed','选错','#a94821']];
+ el('waterfall').innerHTML='<div class="bars">'+sections.map(([k,s,c])=>'<i title="'+s+' '+all[k]+'" style="background:'+c+';width:'+100*all[k]/all.n+'%"></i>').join('')+'</div><div class="legend">'+sections.map(([k,s,c])=>'<span><i style="background:'+c+'"></i>'+s+' '+all[k]+'</span>').join('')+'</div>';
+ const names={visibility:{low:'10% 至不足 50%',medium:'50% 至不足 85%',high:'85% 及以上'},depth_support:{low:'不足 90%',high:'90% 及以上'},symmetry:{continuous:'连续对称',discrete:'离散对称',none:'无标注对称'},dev_identity:{seen:'见过',new:'未见过'}};
+ const order=x=>({low:0,medium:1,high:2}[x]??(Number(x)||0));
+ const part=data.filter(r=>r.dimension===dim).sort((a,b)=>order(a.label)-order(b.label));
+ table('breakdown',['分组','达标数','召回率','无输出','候选均未达标','选错'],part.map(r=>tr([names[dim]?.[r.label]??r.label,r.hits+'/'+r.n,bar(r.recall),r.no_output,r.all_failed,r.selection_failed])));
+}
+for(const key of ['panel','solver'])el(key).onchange=short;
+for(const key of ['policy','group'])el(key).onchange=breakdown;
+el('ablation').onchange=main;
+short();main();
+</script>
+</body></html>

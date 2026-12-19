@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tless-ppf-icp"
+version = "0.1.0"
+description = "T-LESS BOP PPF and ICP experiment"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<3", "opencv-contrib-python>=4.8,<5", "open3d>=0.18,<0.20", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+figures = ["plotly>=5", "matplotlib>=3.7", "pillow>=10"]
+
+[project.scripts]
+ppf-icp = "ppf_icp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

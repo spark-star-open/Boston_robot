@@ -1,0 +1,61 @@
+[
+  {
+    "file": "/Users/spark/Downloads/IMG_0765.JPG",
+    "status": "not_detected"
+  },
+  {
+    "file": "/Users/spark/Downloads/IMG_0766.JPG",
+    "status": "not_detected"
+  },
+  {
+    "file": "/Users/spark/Downloads/IMG_0767.JPG",
+    "status": "detected_needs_review",
+    "points_px": [
+      [
+        1167.2742919921875,
+        643.8552856445312
+      ],
+      [
+        1916.875,
+        643.7426147460938
+      ],
+      [
+        2639.916259765625,
+        635.1015625
+      ],
+      [
+        1053.0452880859375,
+        928.0869750976562
+      ],
+      [
+        1971.826416015625,
+        922.0416870117188
+      ],
+      [
+        2848.973388671875,
+        906.0286865234375
+      ],
+      [
+        872.4228515625,
+        1381.4195556640625
+      ],
+      [
+        2055.76025390625,
+        1357.3402099609375
+      ],
+      [
+        3177.04638671875,
+        1329.7138671875
+      ]
+    ],
+    "preview": "calibration/ipad-edge-star-detections/IMG_0767_detected.png"
+  },
+  {
+    "file": "/Users/spark/Downloads/IMG_0768.JPG",
+    "status": "not_detected"
+  },
+  {
+    "file": "/Users/spark/Downloads/IMG_0769.JPG",
+    "status": "not_detected"
+  }
+]

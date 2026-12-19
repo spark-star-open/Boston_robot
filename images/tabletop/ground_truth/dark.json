@@ -1,0 +1,7 @@
+{
+  "image": {"path": "../dark.jpg", "width": 1024, "height": 1460},
+  "objects": [
+    {"id": 1, "label": "green", "category": "gummy candy", "mask_path": "dark_green.png"},
+    {"id": 2, "label": "black", "category": "eraser", "mask_path": "dark_black.png"}
+  ]
+}

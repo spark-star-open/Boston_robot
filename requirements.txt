@@ -1,2 +1,2 @@
-numpy
-opencv-python
+numpy>=1.26,<3
+opencv-python>=4.8,<6

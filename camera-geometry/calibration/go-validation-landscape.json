@@ -1,0 +1,515 @@
+{
+  "source_report": "calibration/go-detections/report.json",
+  "image_width": 4096,
+  "image_height": 3072,
+  "grid_spacing_mm": {
+    "x": 22.0,
+    "y": 23.7
+  },
+  "axis_orientation": "horizontal-x",
+  "star_point_interval_intersections": 6,
+  "usable_view_count": 19,
+  "skipped_views": [
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2830_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2831_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2832_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2833_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2834_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2835_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2836_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2837_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2838_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2839_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2840_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2841_124.jpg",
+      "reason": "different image size",
+      "image_size": [
+        3072,
+        4096
+      ]
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "training_files": [
+        "/Users/spark/Downloads/微信图片_20261122225454_2812_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2814_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2816_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2818_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2820_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2822_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2824_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2826_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2828_124.jpg"
+      ],
+      "heldout_count": 10,
+      "training_count": 9,
+      "training_rms_px": 0.7119079672708589,
+      "camera_matrix": [
+        [
+          2893.390140890152,
+          0.0,
+          2097.7099127157935
+        ],
+        [
+          0.0,
+          2700.0559188807492,
+          1523.942823047758
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.09421527112624044,
+        -0.39508176617303736,
+        -0.0018667875296344508,
+        -9.363724248567174e-05,
+        0.4548747421536045
+      ],
+      "focal_length_px": {
+        "fx": 2893.390140890152,
+        "fy": 2700.0559188807492
+      },
+      "heldout_views": [
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2811_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.7051509022712708,
+            0.7391824126243591,
+            1.5620474815368652,
+            1.4736332893371582,
+            0.9694889783859253,
+            0.14544112980365753,
+            1.675323247909546,
+            0.9699512720108032,
+            1.9473190307617188
+          ],
+          "leave_one_star_out_rms_px": 1.2541417031493045,
+          "all_nine_fitted_pose_rms_px": 0.8068051338195801
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2813_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.4652402698993683,
+            0.9484058618545532,
+            3.781128406524658,
+            2.2363667488098145,
+            0.9559978246688843,
+            0.7607709169387817,
+            2.60418701171875,
+            0.6907881498336792,
+            3.999382972717285
+          ],
+          "leave_one_star_out_rms_px": 2.240062923238088,
+          "all_nine_fitted_pose_rms_px": 1.4740321636199951
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2815_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.49348482489585876,
+            0.44863277673721313,
+            0.11685062199831009,
+            0.02106553129851818,
+            0.3958100378513336,
+            0.1778625249862671,
+            0.3345104455947876,
+            0.06647487729787827,
+            0.37342703342437744
+          ],
+          "leave_one_star_out_rms_px": 0.31674753807865597,
+          "all_nine_fitted_pose_rms_px": 0.18279273808002472
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2817_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.607180118560791,
+            0.3871578574180603,
+            1.5226184129714966,
+            0.815384566783905,
+            1.6193580627441406,
+            0.4713638126850128,
+            0.5405504703521729,
+            0.5202123522758484,
+            1.9073022603988647
+          ],
+          "leave_one_star_out_rms_px": 1.0825330233848967,
+          "all_nine_fitted_pose_rms_px": 0.7466500401496887
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2819_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.7848670482635498,
+            0.8348150849342346,
+            2.046858072280884,
+            1.7031713724136353,
+            0.9287108182907104,
+            0.024785082787275314,
+            0.07021702080965042,
+            0.2863897681236267,
+            1.7627607583999634
+          ],
+          "leave_one_star_out_rms_px": 1.1766594100978096,
+          "all_nine_fitted_pose_rms_px": 0.7792106866836548
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2821_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.757146954536438,
+            1.3376681804656982,
+            0.29515308141708374,
+            0.5039805173873901,
+            0.6448600888252258,
+            1.059840440750122,
+            1.2339537143707275,
+            1.4525662660598755,
+            2.115086793899536
+          ],
+          "leave_one_star_out_rms_px": 1.2850993152491672,
+          "all_nine_fitted_pose_rms_px": 0.7864547371864319
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2823_124.jpg",
+          "leave_one_star_out_errors_px": [
+            3.816655158996582,
+            2.06367826461792,
+            2.4969382286071777,
+            2.3971292972564697,
+            0.7796715497970581,
+            1.9876327514648438,
+            1.76909601688385,
+            1.7148380279541016,
+            2.4824328422546387
+          ],
+          "leave_one_star_out_rms_px": 2.2997093691602717,
+          "all_nine_fitted_pose_rms_px": 1.322978138923645
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2825_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.1041781902313232,
+            2.326995849609375,
+            0.3020738959312439,
+            1.155315637588501,
+            1.247522234916687,
+            1.3858026266098022,
+            0.5354560613632202,
+            0.4313499927520752,
+            0.49036717414855957
+          ],
+          "leave_one_star_out_rms_px": 1.1666723163125972,
+          "all_nine_fitted_pose_rms_px": 0.8354387879371643
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2827_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.555251121520996,
+            0.9126499891281128,
+            2.460848808288574,
+            0.7019973993301392,
+            0.45419830083847046,
+            0.7928786277770996,
+            1.4235360622406006,
+            0.3241645097732544,
+            1.2626138925552368
+          ],
+          "leave_one_star_out_rms_px": 1.2631968820773383,
+          "all_nine_fitted_pose_rms_px": 0.6746923923492432
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2829_124.jpg",
+          "leave_one_star_out_errors_px": [
+            3.0676145553588867,
+            0.6741213202476501,
+            4.575743198394775,
+            0.9314653277397156,
+            1.1469377279281616,
+            1.025339961051941,
+            3.2925193309783936,
+            0.7082703113555908,
+            2.743560314178467
+          ],
+          "leave_one_star_out_rms_px": 2.4245502183778256,
+          "all_nine_fitted_pose_rms_px": 1.2605172395706177
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "training_files": [
+        "/Users/spark/Downloads/微信图片_20261122225454_2811_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2813_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2815_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2817_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2819_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2821_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2823_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2825_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2827_124.jpg",
+        "/Users/spark/Downloads/微信图片_20261122225454_2829_124.jpg"
+      ],
+      "heldout_count": 9,
+      "training_count": 10,
+      "training_rms_px": 0.9177477044873452,
+      "camera_matrix": [
+        [
+          2655.8076136950467,
+          0.0,
+          2096.283013442158
+        ],
+        [
+          0.0,
+          2480.7193695796623,
+          1533.364245924722
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.08494759950391428,
+        -0.32273050356193217,
+        -0.0012835865896472412,
+        -0.00041272409101634794,
+        0.3325469305832852
+      ],
+      "focal_length_px": {
+        "fx": 2655.8076136950467,
+        "fy": 2480.7193695796623
+      },
+      "heldout_views": [
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2812_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.9212411642074585,
+            0.6311163902282715,
+            0.8166007995605469,
+            1.2476929426193237,
+            0.4420275390148163,
+            0.9388390779495239,
+            1.3606526851654053,
+            0.7531774044036865,
+            0.9463168978691101
+          ],
+          "leave_one_star_out_rms_px": 1.0905668667075195,
+          "all_nine_fitted_pose_rms_px": 0.5880132913589478
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2814_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.6607505083084106,
+            0.5948556661605835,
+            0.5893108248710632,
+            0.8271489143371582,
+            0.8452069759368896,
+            0.28762587904930115,
+            0.8999322056770325,
+            0.959119439125061,
+            0.284032940864563
+          ],
+          "leave_one_star_out_rms_px": 0.8660879062709439,
+          "all_nine_fitted_pose_rms_px": 0.5509234666824341
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2816_124.jpg",
+          "leave_one_star_out_errors_px": [
+            2.6014692783355713,
+            0.9136590361595154,
+            1.2072237730026245,
+            1.0644289255142212,
+            0.7710043787956238,
+            0.7484660744667053,
+            0.5289900898933411,
+            0.20954324305057526,
+            1.8548825979232788
+          ],
+          "leave_one_star_out_rms_px": 1.2957962361590456,
+          "all_nine_fitted_pose_rms_px": 0.6960586905479431
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2818_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.5802257657051086,
+            1.1056551933288574,
+            2.51052188873291,
+            1.0446261167526245,
+            0.805789053440094,
+            0.44626909494400024,
+            1.0106563568115234,
+            0.5466452240943909,
+            1.8269387483596802
+          ],
+          "leave_one_star_out_rms_px": 1.2675218073918308,
+          "all_nine_fitted_pose_rms_px": 0.8061960339546204
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2820_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.6309869289398193,
+            1.5937541723251343,
+            2.234046459197998,
+            2.1806938648223877,
+            0.7000070810317993,
+            0.5720877647399902,
+            0.8263384699821472,
+            0.9362964630126953,
+            3.66318678855896
+          ],
+          "leave_one_star_out_rms_px": 1.8481906510500936,
+          "all_nine_fitted_pose_rms_px": 1.216326117515564
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2822_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.321311354637146,
+            0.9613075852394104,
+            0.5795556902885437,
+            0.5106189250946045,
+            0.3324253261089325,
+            0.8075345754623413,
+            1.6223492622375488,
+            1.8332910537719727,
+            0.5183268189430237
+          ],
+          "leave_one_star_out_rms_px": 1.0693116711182278,
+          "all_nine_fitted_pose_rms_px": 0.7246436476707458
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2824_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.852616548538208,
+            1.1805564165115356,
+            1.397175669670105,
+            1.520092487335205,
+            0.5745874643325806,
+            1.9204801321029663,
+            1.1893980503082275,
+            1.0506260395050049,
+            0.2571890354156494
+          ],
+          "leave_one_star_out_rms_px": 1.3204252782648225,
+          "all_nine_fitted_pose_rms_px": 0.8752468228340149
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2826_124.jpg",
+          "leave_one_star_out_errors_px": [
+            1.576314926147461,
+            0.3188757300376892,
+            1.3614717721939087,
+            0.3082680404186249,
+            0.7866038680076599,
+            0.3954344391822815,
+            1.6339248418807983,
+            0.10383585095405579,
+            1.7980927228927612
+          ],
+          "leave_one_star_out_rms_px": 1.1167327742949853,
+          "all_nine_fitted_pose_rms_px": 0.565614640712738
+        },
+        {
+          "file": "/Users/spark/Downloads/微信图片_20261122225454_2828_124.jpg",
+          "leave_one_star_out_errors_px": [
+            0.9376809597015381,
+            0.4585499167442322,
+            1.0541293621063232,
+            1.0094945430755615,
+            0.6295557618141174,
+            0.6868098974227905,
+            1.6149193048477173,
+            0.7180110812187195,
+            1.8688910007476807
+          ],
+          "leave_one_star_out_rms_px": 1.0905700696789828,
+          "all_nine_fitted_pose_rms_px": 0.6231541037559509
+        }
+      ]
+    }
+  ],
+  "heldout_point_count": 171,
+  "leave_one_star_out_rms_px": 1.432465729606004,
+  "all_nine_fitted_pose_rms_px": 0.8704266788418339,
+  "limitations": "Similar training and held-out images limit generalization. Low prediction error does not establish camera matrix or distortion certainty; varied independent views and reviewed detections are needed."
+}

@@ -1,0 +1,67 @@
+{
+  "camera_calibration": "/Users/spark/Documents/ChatGPT/boston robot/camera-geometry/calibration/ipad-camera.json",
+  "coordinate_system": "origin at image-top-left star point; x right, y down on board; z is board normal; translation is board origin in camera coordinates",
+  "limitations": "Board pose only; object pose and dimensions are not estimated. Camera calibration and absolute scale require independent verification.",
+  "views": [
+    {
+      "file": "/Users/spark/Downloads/IMG_0761.JPG",
+      "rotation_vector_rodrigues": [
+        -0.049570183773398446,
+        -0.07430003322650405,
+        0.010901874998622798
+      ],
+      "translation_vector_mm": [
+        -98.22706053207374,
+        -135.39602151511517,
+        668.3614394238024
+      ],
+      "reprojection_rms_px": 1.5311071223522494,
+      "preview": "/Users/spark/Documents/ChatGPT/boston robot/camera-geometry/calibration/ipad-object-detections/IMG_0761_pose.png"
+    },
+    {
+      "file": "/Users/spark/Downloads/IMG_0762.JPG",
+      "rotation_vector_rodrigues": [
+        -0.0478517433946379,
+        -0.06956696381579879,
+        -0.00017796573795947164
+      ],
+      "translation_vector_mm": [
+        -102.16309805242574,
+        -136.02043799527095,
+        669.0379476275124
+      ],
+      "reprojection_rms_px": 1.0719933466195413,
+      "preview": "/Users/spark/Documents/ChatGPT/boston robot/camera-geometry/calibration/ipad-object-detections/IMG_0762_pose.png"
+    },
+    {
+      "file": "/Users/spark/Downloads/IMG_0763.JPG",
+      "rotation_vector_rodrigues": [
+        0.01532025201998786,
+        0.0540042982180827,
+        0.04156969072751027
+      ],
+      "translation_vector_mm": [
+        -163.22544645601894,
+        -140.96163709086468,
+        696.319733042772
+      ],
+      "reprojection_rms_px": 2.601046323959857,
+      "preview": "/Users/spark/Documents/ChatGPT/boston robot/camera-geometry/calibration/ipad-object-detections/IMG_0763_pose.png"
+    },
+    {
+      "file": "/Users/spark/Downloads/IMG_0764.JPG",
+      "rotation_vector_rodrigues": [
+        0.019906390410352474,
+        0.042700287141477736,
+        0.04249923616074959
+      ],
+      "translation_vector_mm": [
+        -167.20935481023744,
+        -140.56749529108785,
+        690.5650267681519
+      ],
+      "reprojection_rms_px": 2.881734197660516,
+      "preview": "/Users/spark/Documents/ChatGPT/boston robot/camera-geometry/calibration/ipad-object-detections/IMG_0764_pose.png"
+    }
+  ]
+}

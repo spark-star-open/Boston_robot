@@ -1,0 +1,8 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "ppf_icp",
+      "extraPaths": ["ppf_icp/src"]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
-
 __pycache__/
 *.py[cod]
 .venv/
+.ruff_cache/
+.omx/
 .DS_Store
+results/
+*.pt

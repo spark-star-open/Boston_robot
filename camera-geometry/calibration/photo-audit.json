@@ -1,0 +1,241 @@
+{
+  "board_inner_corners": [
+    9,
+    6
+  ],
+  "preview_max_dimension": 1024,
+  "total_images": 31,
+  "unreadable_images": 0,
+  "checkerboard_found": 0,
+  "image_sizes": [
+    {
+      "width": 3072,
+      "height": 4096,
+      "count": 12
+    },
+    {
+      "width": 4096,
+      "height": 3072,
+      "count": 19
+    }
+  ],
+  "views": [
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2811_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2812_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2813_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2814_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2815_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2816_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2817_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2818_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2819_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2820_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2821_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2822_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2823_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2824_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2825_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2826_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2827_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2828_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2829_124.jpg",
+      "readable": true,
+      "image_width": 4096,
+      "image_height": 3072,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2830_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2831_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2832_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2833_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2834_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2835_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2836_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2837_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2838_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2839_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2840_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    },
+    {
+      "file": "/Users/spark/Downloads/微信图片_20261122225454_2841_124.jpg",
+      "readable": true,
+      "image_width": 3072,
+      "image_height": 4096,
+      "checkerboard_found_at_preview_resolution": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些候选值得继续做 ICP？｜T-LESS 第二轮实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132f36;background:#f6f6f0;font:16px/1.7 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{color:#f7f9f1;background:#12383e;padding:56px 0 45px;border-top:7px solid #deae55}main,header>div,footer{width:min(1100px,92vw);margin:auto}
+h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.04em;margin:16px 0 6px;line-height:1.27}h2{font-size:clamp(21px,3vw,29px);line-height:1.3;margin:6px 0 14px;letter-spacing:-.02em}
+p{margin:8px 0 15px}header p{color:#d8e8e3;max-width:900px}small,.note{font-size:14px;color:#48656b}header small{color:#acd9ce;letter-spacing:.08em}
+section{padding:36px 0;border-bottom:1px solid #c7d4ce}select{max-width:100%;padding:8px 11px;font:inherit;background:white;color:#15363d;border:1px solid #8ea8a6;border-radius:5px}
+a{color:#11685f}b{color:#006e62}header b{color:#ffc970}nav{padding:12px 0;border-bottom:1px solid #c7d4ce;display:flex;flex-wrap:wrap;gap:5px 26px}nav a{font-size:14px;text-decoration:none}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;line-height:1.4;white-space:nowrap;margin:12px 0}
+th,td{text-align:right;padding:10px 14px;border-bottom:1px solid #e1e9e4}th{background:#e4ece7;color:#18424b}th:first-child,td:first-child{text-align:left}
+tr.emph td{background:#def3ec;color:#074e46;font-weight:650}tr:hover td{background:#f9f2dd}tr.loss td{background:#fff1e4}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.figure{margin:20px 0;background:#fff;border:1px solid #dae3df;padding:16px 22px}.chart{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}.bar{display:grid;grid-template-columns:5em 1fr 4.2em;align-items:center;gap:8px;font-size:14px;margin:6px 0}.bar>span{height:12px;background:#e9efec;border-radius:2px}.bar i{display:block;background:#147c70;height:100%;border-radius:2px}.bar strong{text-align:right}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}article{padding:14px 0;border-top:2px solid #76a097}article p{font-size:15px}h3{margin:0 0 5px;font-size:18px}
+#trail tr.skip{color:#687d80}#caseNote{padding:10px 16px;margin:18px 0 0;background:#e6eee8}footer{padding:30px 0 70px;font-size:14px}
+@media(max-width:700px){header{padding:34px 0 26px}.cols,.chart{grid-template-columns:1fr}.figure{padding:12px}td,th{padding:9px 10px}section{padding:25px 0}}
+@media print{body{background:white}nav,select{display:none}header{background:white;color:#12383e;padding:20px 0}header small,header p{color:inherit}header b{color:#12383e}table{font-size:10px}td,th{padding:4px}h2,h3{break-after:avoid}tr,article,.figure{break-inside:avoid}}
+</style></head>
+<body><header><div><small>6D 物体位姿估计　 /　 T-LESS · PRIMESENSE　 /　 第二轮实验</small>
+<h1>哪些候选值得继续做 ICP？</h1><p>在场景 4–20 的 6,085 个目标上，先做短程试探，再加入外部深度约束，召回率从 <b>60.76% 提高到 63.42%</b>。17 个场景有 15 个改善。严重遮挡仍是最大的难题。</p></div></header>
+<main><nav><a href="#results">样本对比</a><a href="#findings">五个方向</a><a href="#time">实测时间</a><a href="#cases">逐例分析</a><a href="#gen">候选生成</a><a href="#protocol">评估边界</a></nav>
+<section id="results"><div class="flex"><h2>候选筛选与求解器对比</h2><select id="panel" aria-label="数据划分"></select></div>
+<p id="explain"></p><div class="figure"><div class="flex"><strong>实例召回率</strong><small>统一刻度 0 至 100%　·　零候选计失败</small></div><div id="graph" class="chart"></div></div>
+<div id="summary" class="scroll"></div><p class="note">严重遮挡组按可见比例低于 50% 分层。步数是每实例的 ICP 迭代上限，不包含 PPF、重新评分或建树。原始方案 A 调用另一套 PPF 和原 ICP，仅有历史主测结果 16/480。</p>
+<p id="pooled"></p><p id="robustness"></p></section>
+<section id="findings"><h2>五个方向分别带来什么变化？</h2><div class="cols" id="cards"></div>
+<p id="routing"></p><div class="scroll" id="effects"></div><p class="note">深度消融使用相同的四个候选、三步试探结果和最终评分。仅保留掩码内或掩码外深度会改变可用证据。两种约束的作用会相互影响，命中变化不能直接相加。</p></section>
+<section id="time"><h2>98 步和 100 步，哪种更快？</h2><p id="recommendation"></p><p id="timing"></p><div class="scroll" id="times"></div>
+<p class="note">Apple M4，按对象均衡抽取主测 100 例，每个对象 5 例。每例实跑一次公共点云处理与 PPF，同一批候选上轮换各策略的运行次序。总耗时为该例实际公共耗时加该组实测后处理耗时，含评分与近邻树构建。排除磁盘读取、模型训练、标注核对和检测分割，不能直接用于估算机器人整机帧率。</p></section>
+<section id="cases"><h2>22 个挽回案例和 9 个新增失败</h2>
+<p>切换实例，对比原联合评分 C 和组合方案 F。候选序号按 PPF 票数排列。表中分数只看输入观测，右侧误差仅用于事后评估。</p>
+<div class="flex"><select id="pick" aria-label="变化实例"></select><label><input id="only" type="checkbox" checked> 只看参加试探的候选</label></div>
+<div id="caseNote"></div><div id="trail" class="scroll"></div>
+<p class="note">绿色行表示 F 最终输出所在候选，★ 表示 C 最终选择。潜力分为 2 × 三步评分 − 初始评分。空白阶段以横线表示。若回退到初始位姿，就用对应初始误差判断命中。</p></section>
+<section id="gen"><h2>如果前 20 个候选全都不够好</h2><p>原鲁棒链路的 186 个实例在 20 个候选中找不到达标位姿。加入第二种 PPF 模型采样密度后，合并两路候选再做 10→4 筛选，可以在其中命中 25 个。两路均按相同深度、掩码和场景采样计算。</p>
+<p id="obstruction"></p><div class="scroll" id="route"></div><p class="note">仅在已分析过的主测上做探索。按需追加的规则为第一路最高初始评分低于 0.65 或无候选。表中匹配时间取自旧缓存，仅为均值，不包含训练、筛选、ICP 或评分。两路全算组最多做 800 步。</p></section>
+<section id="protocol"><h2>怎样理解这些数字</h2>
+<p>已知物体编号、CAD 和参考可见掩码，使用深度图与相机内参。MSSD 考虑物体对称性，严格小于物体直径的 10% 计成功。全表为同实例配对比较。主测 C → F 变化 +2.71 个百分点，按 12 个场景配对重采样 10,000 次的 95% 区间为 +0.21 至 +5.20。E → F 仅 +0.63 个百分点，区间 −2.58 至 +3.19。</p>
+<p>这批实验采用单阈值与参考掩码。旧主测及复核面板多次用于分析。新图像只涉及两个开发场景。扩展组沿用旧图像，新增目标与原目标可能共享遮挡和深度噪声。所有扩展对照均为探索性结果，区间未按多重比较校正。</p></section></main>
+<footer>离线报告　 ·　 <a href="REPORT.md">文字与统计说明</a>　 ·　 <a href="progress/test/flips.csv">主测变化清单</a>　 ·　 <a href="audit/all_paired.csv">全量配对结果</a>　 ·　 <a href="../../experiments/RESEARCH2.md">复现说明</a></footer>
+<script>
+const data=__RESULTS__, get=id=>document.getElementById(id), pct=x=>(x*100).toFixed(2)+'%',num=(x,n=2)=>x===null?'—':Number(x).toFixed(n);
+const grid=(id,head,body)=>get(id).innerHTML='<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+body.map(([cls,...row])=>'<tr class="'+cls+'">'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const panel=get('panel');for(const [key,v] of Object.entries(data.panels))panel.add(new Option(v.title,key));
+function update(){const p=data.panels[panel.value];get('explain').textContent=p.text;
+get('graph').innerHTML=p.rows.filter(r=>['C','Z','E','H','F','I','G','Z20'].includes(r.arm)).map(r=>'<div class="bar">'+r.arm+'<span><i style="width:'+pct(r.hits/r.n)+'"></i></span><strong>'+pct(r.hits/r.n)+'</strong></div>').join('');
+grid('summary',['实验组','选择方式与求解器','迭代上限','命中','召回率','严重遮挡命中','严重遮挡召回率'],p.rows.map(r=>[['F','H','I'].includes(r.arm)?'emph':'',r.arm,r.label,r.cap,r.hits+'/'+r.n,pct(r.hits/r.n),r.severe_hits+'/'+r.severe_n,r.severe_n?pct(r.severe_hits/r.severe_n):'—']))}
+panel.value='all';panel.onchange=update;update();
+for(const id of ['robustness','routing','obstruction','recommendation'])get(id).textContent=data[id];
+get('pooled').textContent=data.pooled;get('cards').innerHTML=data.cards.map(([h,t])=>'<article><h3>'+h+'</h3><p>'+t+'</p></article>').join('');
+grid('effects',['固定试探，改后 17 步','主测 480','复核 400','留出 304','新帧 205'],data.effects);
+get('timing').textContent=data.timing;grid('times',['组别','中位数 (秒)','P90 (秒)','后处理中位数 (秒)','位姿选择与误差一致'],data.times);
+grid('route',['PPF 来源','步数上限','主测命中','严重遮挡','原 186 例','调用密集匹配','匹配均值 (秒)'],data.route);
+const pick=get('pick');data.cases.forEach((c,i)=>pick.add(new Option((c.change==='gained'?'挽回':'新增失败')+'　'+c.key+'　物体 '+c.object,i)));
+function show(){const c=data.cases[pick.value];get('caseNote').textContent='可见比例 '+pct(c.visibility)+'　达标阈值 '+num(c.threshold)+' mm　｜　'+['C','E','F'].map(a=>a+' #'+c[a+'_rank']+' '+(c[a+'_stage']==='pre'?'回退':'优化')+' '+num(c[a+'_error'])+' mm').join('　');
+grid('trail',['PPF 名次','投票','C 入选','初始分','三步分','潜力分','续跑','末步分','初始误差 mm','三步误差 mm','末步误差 mm'],data.trails.filter(t=>t.key===c.key&&(!get('only').checked||t.trial)).map(t=>[t.rank==c.F_rank?'emph':t.trial?'':'skip',t.rank+(t.rank==c.C_rank?' ★':''),t.votes,t.C_kept?'是':'—',num(t.s0,3),num(t.s3,3),num(t.potential,3),t.kept?'是':'—',num(t.s20,3),num(t.mssd0),num(t.mssd3),num(t.mssd20)]))}
+pick.onchange=show;get('only').onchange=show;show();
+</script></body></html>

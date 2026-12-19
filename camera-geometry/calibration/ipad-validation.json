@@ -1,0 +1,418 @@
+{
+  "source_report": "calibration/ipad-empty-detections/report.json",
+  "image_width": 4032,
+  "image_height": 3024,
+  "grid_spacing_mm": {
+    "x": 22.0,
+    "y": 23.7
+  },
+  "axis_orientation": "horizontal-x",
+  "star_point_interval_intersections": 6,
+  "usable_view_count": 19,
+  "skipped_views": [],
+  "folds": [
+    {
+      "fold": 0,
+      "training_files": [
+        "/Users/spark/Downloads/IMG_0743.JPG",
+        "/Users/spark/Downloads/IMG_0745.JPG",
+        "/Users/spark/Downloads/IMG_0747.JPG",
+        "/Users/spark/Downloads/IMG_0749.JPG",
+        "/Users/spark/Downloads/IMG_0751.JPG",
+        "/Users/spark/Downloads/IMG_0753.JPG",
+        "/Users/spark/Downloads/IMG_0755.JPG",
+        "/Users/spark/Downloads/IMG_0757.JPG",
+        "/Users/spark/Downloads/IMG_0759.JPG"
+      ],
+      "heldout_count": 10,
+      "training_count": 9,
+      "training_rms_px": 1.4571264444200407,
+      "camera_matrix": [
+        [
+          3664.062062394426,
+          0.0,
+          1974.235956900971
+        ],
+        [
+          0.0,
+          3377.067076164372,
+          1535.3423122914442
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.15484754389651426,
+        0.3092784747419357,
+        0.007078781978208932,
+        -0.001974718470665795,
+        -2.6445541767452534
+      ],
+      "focal_length_px": {
+        "fx": 3664.062062394426,
+        "fy": 3377.067076164372
+      },
+      "heldout_views": [
+        {
+          "file": "/Users/spark/Downloads/IMG_0742.JPG",
+          "leave_one_star_out_errors_px": [
+            2.28607177734375,
+            2.5556259155273438,
+            0.3765641748905182,
+            3.444519281387329,
+            0.8292902708053589,
+            0.7284424901008606,
+            1.9947630167007446,
+            2.47993803024292,
+            4.7730231285095215
+          ],
+          "leave_one_star_out_rms_px": 2.5362512663708228,
+          "all_nine_fitted_pose_rms_px": 1.783378005027771
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0744.JPG",
+          "leave_one_star_out_errors_px": [
+            3.36181640625,
+            0.9724390506744385,
+            0.662965714931488,
+            3.743972063064575,
+            0.7952911257743835,
+            0.7495415210723877,
+            1.7044888734817505,
+            2.425356388092041,
+            2.5408060550689697
+          ],
+          "leave_one_star_out_rms_px": 2.189417208348047,
+          "all_nine_fitted_pose_rms_px": 1.48380708694458
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0746.JPG",
+          "leave_one_star_out_errors_px": [
+            3.095366954803467,
+            1.6317963600158691,
+            0.39322084188461304,
+            3.7728450298309326,
+            1.2877286672592163,
+            1.6958826780319214,
+            1.9253954887390137,
+            1.980707049369812,
+            4.254954814910889
+          ],
+          "leave_one_star_out_rms_px": 2.5144535534829173,
+          "all_nine_fitted_pose_rms_px": 1.7216529846191406
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0748.JPG",
+          "leave_one_star_out_errors_px": [
+            1.8446242809295654,
+            4.396805286407471,
+            3.938321113586426,
+            5.850508213043213,
+            2.308821439743042,
+            1.160757064819336,
+            4.30354642868042,
+            1.3166530132293701,
+            11.08381175994873
+          ],
+          "leave_one_star_out_rms_px": 4.969421367659521,
+          "all_nine_fitted_pose_rms_px": 3.5980348587036133
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0750.JPG",
+          "leave_one_star_out_errors_px": [
+            1.5187097787857056,
+            1.8360249996185303,
+            2.8072612285614014,
+            1.805187463760376,
+            0.4955240488052368,
+            1.1733849048614502,
+            3.571354627609253,
+            1.640155553817749,
+            2.313504457473755
+          ],
+          "leave_one_star_out_rms_px": 2.087961466907707,
+          "all_nine_fitted_pose_rms_px": 1.4123338460922241
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0752.JPG",
+          "leave_one_star_out_errors_px": [
+            1.062409520149231,
+            2.1126739978790283,
+            2.1077864170074463,
+            2.0224740505218506,
+            0.15969353914260864,
+            1.977368950843811,
+            3.690582275390625,
+            1.8982511758804321,
+            1.472391128540039
+          ],
+          "leave_one_star_out_rms_px": 2.0399469209418326,
+          "all_nine_fitted_pose_rms_px": 1.4066804647445679
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0754.JPG",
+          "leave_one_star_out_errors_px": [
+            0.918138861656189,
+            2.097536325454712,
+            1.6117075681686401,
+            1.762786626815796,
+            1.2306623458862305,
+            3.208306074142456,
+            4.136270523071289,
+            2.0951650142669678,
+            1.764045238494873
+          ],
+          "leave_one_star_out_rms_px": 2.294091907931057,
+          "all_nine_fitted_pose_rms_px": 1.6455779075622559
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0756.JPG",
+          "leave_one_star_out_errors_px": [
+            0.4923866391181946,
+            1.8854271173477173,
+            1.2040129899978638,
+            1.67139732837677,
+            0.8027380704879761,
+            2.4782721996307373,
+            2.5166938304901123,
+            1.964678406715393,
+            1.2875182628631592
+          ],
+          "leave_one_star_out_rms_px": 1.7216958754321618,
+          "all_nine_fitted_pose_rms_px": 1.2553186416625977
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0758.JPG",
+          "leave_one_star_out_errors_px": [
+            2.564432382583618,
+            1.382826805114746,
+            1.9726113080978394,
+            2.3390443325042725,
+            0.7126186490058899,
+            2.535935163497925,
+            0.2930217385292053,
+            1.5628610849380493,
+            2.623823404312134
+          ],
+          "leave_one_star_out_rms_px": 1.9494297012060826,
+          "all_nine_fitted_pose_rms_px": 1.2149786949157715
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0760.JPG",
+          "leave_one_star_out_errors_px": [
+            3.0624260902404785,
+            0.0935957133769989,
+            1.6554131507873535,
+            1.6236217021942139,
+            0.9767520427703857,
+            0.3490947484970093,
+            0.7593986392021179,
+            1.1826168298721313,
+            1.5051507949829102
+          ],
+          "leave_one_star_out_rms_px": 1.493705806190493,
+          "all_nine_fitted_pose_rms_px": 0.9197754263877869
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "training_files": [
+        "/Users/spark/Downloads/IMG_0742.JPG",
+        "/Users/spark/Downloads/IMG_0744.JPG",
+        "/Users/spark/Downloads/IMG_0746.JPG",
+        "/Users/spark/Downloads/IMG_0748.JPG",
+        "/Users/spark/Downloads/IMG_0750.JPG",
+        "/Users/spark/Downloads/IMG_0752.JPG",
+        "/Users/spark/Downloads/IMG_0754.JPG",
+        "/Users/spark/Downloads/IMG_0756.JPG",
+        "/Users/spark/Downloads/IMG_0758.JPG",
+        "/Users/spark/Downloads/IMG_0760.JPG"
+      ],
+      "heldout_count": 9,
+      "training_count": 10,
+      "training_rms_px": 1.709986207738388,
+      "camera_matrix": [
+        [
+          3632.1183351791033,
+          0.0,
+          1989.0681758223059
+        ],
+        [
+          0.0,
+          3350.2517154207917,
+          1551.0574911780343
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion_coefficients": [
+        0.12174917604713138,
+        0.7969734138936618,
+        0.00856345446344667,
+        -0.0014300794050533636,
+        -4.32425725583989
+      ],
+      "focal_length_px": {
+        "fx": 3632.1183351791033,
+        "fy": 3350.2517154207917
+      },
+      "heldout_views": [
+        {
+          "file": "/Users/spark/Downloads/IMG_0743.JPG",
+          "leave_one_star_out_errors_px": [
+            2.475501775741577,
+            0.5531197190284729,
+            1.6067241430282593,
+            2.42744517326355,
+            0.8284934759140015,
+            1.525275468826294,
+            3.531912088394165,
+            2.827721118927002,
+            0.49927401542663574
+          ],
+          "leave_one_star_out_rms_px": 2.0720535699519185,
+          "all_nine_fitted_pose_rms_px": 1.340737223625183
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0745.JPG",
+          "leave_one_star_out_errors_px": [
+            1.5575989484786987,
+            0.7888500094413757,
+            0.8124455809593201,
+            3.7711095809936523,
+            1.2764276266098022,
+            1.2439874410629272,
+            3.525055408477783,
+            2.4405484199523926,
+            2.921537160873413
+          ],
+          "leave_one_star_out_rms_px": 2.309982634865224,
+          "all_nine_fitted_pose_rms_px": 1.5018960237503052
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0747.JPG",
+          "leave_one_star_out_errors_px": [
+            2.735179901123047,
+            0.1931573748588562,
+            1.8217042684555054,
+            4.677494525909424,
+            1.3307291269302368,
+            0.9611680507659912,
+            4.599446773529053,
+            2.3092243671417236,
+            3.1427369117736816
+          ],
+          "leave_one_star_out_rms_px": 2.8240040028421816,
+          "all_nine_fitted_pose_rms_px": 1.7747820615768433
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0749.JPG",
+          "leave_one_star_out_errors_px": [
+            1.5718950033187866,
+            2.268930196762085,
+            2.6904311180114746,
+            2.1985676288604736,
+            0.9393960237503052,
+            2.772773504257202,
+            3.195034980773926,
+            2.029364585876465,
+            3.130927801132202
+          ],
+          "leave_one_star_out_rms_px": 2.4127216812532324,
+          "all_nine_fitted_pose_rms_px": 1.5928140878677368
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0751.JPG",
+          "leave_one_star_out_errors_px": [
+            2.0756494998931885,
+            2.8803348541259766,
+            3.8611257076263428,
+            3.0392091274261475,
+            1.091629147529602,
+            2.068732738494873,
+            3.9583327770233154,
+            2.4412124156951904,
+            1.678545355796814
+          ],
+          "leave_one_star_out_rms_px": 2.7216513339300383,
+          "all_nine_fitted_pose_rms_px": 1.7327362298965454
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0753.JPG",
+          "leave_one_star_out_errors_px": [
+            1.3293418884277344,
+            3.010077953338623,
+            3.8782291412353516,
+            1.93413245677948,
+            1.0394407510757446,
+            2.2516708374023438,
+            3.25831937789917,
+            2.012890577316284,
+            2.790605068206787
+          ],
+          "leave_one_star_out_rms_px": 2.54330401250349,
+          "all_nine_fitted_pose_rms_px": 1.557350516319275
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0755.JPG",
+          "leave_one_star_out_errors_px": [
+            1.503350853919983,
+            2.66149640083313,
+            1.4712364673614502,
+            2.348672866821289,
+            1.1772085428237915,
+            3.4288828372955322,
+            3.828380823135376,
+            2.007951498031616,
+            3.031104564666748
+          ],
+          "leave_one_star_out_rms_px": 2.539541716145854,
+          "all_nine_fitted_pose_rms_px": 1.7177327871322632
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0757.JPG",
+          "leave_one_star_out_errors_px": [
+            1.638388991355896,
+            0.9105361104011536,
+            1.0506843328475952,
+            4.446144104003906,
+            0.9945688843727112,
+            1.8716174364089966,
+            4.311247825622559,
+            2.3518130779266357,
+            2.6569366455078125
+          ],
+          "leave_one_star_out_rms_px": 2.583168671223551,
+          "all_nine_fitted_pose_rms_px": 1.6240445375442505
+        },
+        {
+          "file": "/Users/spark/Downloads/IMG_0759.JPG",
+          "leave_one_star_out_errors_px": [
+            3.189502716064453,
+            0.635208010673523,
+            1.4415955543518066,
+            1.6327484846115112,
+            1.365607500076294,
+            2.9047820568084717,
+            1.3724368810653687,
+            0.6943567395210266,
+            4.4590582847595215
+          ],
+          "leave_one_star_out_rms_px": 2.306320779747709,
+          "all_nine_fitted_pose_rms_px": 1.2598457336425781
+        }
+      ]
+    }
+  ],
+  "heldout_point_count": 171,
+  "leave_one_star_out_rms_px": 2.521129835659828,
+  "all_nine_fitted_pose_rms_px": 1.68920165260155,
+  "limitations": "Similar training and held-out images limit generalization. Low prediction error does not establish camera matrix or distortion certainty; varied independent views and reviewed detections are needed."
+}
