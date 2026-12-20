@@ -1,0 +1,3441 @@
+{
+  "summary": {
+    "ppf_top1": {
+      "mean_add_mm": 9.56,
+      "median_add_mm": 7.69,
+      "mean_trans_mm": 14.5,
+      "recall_0.1d_pct": 78.0,
+      "recall_0.2d_pct": 97.0
+    },
+    "ppf_base_icp": {
+      "mean_add_mm": 9.24,
+      "median_add_mm": 6.97,
+      "mean_trans_mm": 16.27,
+      "recall_0.1d_pct": 80.0,
+      "recall_0.2d_pct": 97.0
+    },
+    "ppf_imp_icp_top1": {
+      "mean_add_mm": 8.3,
+      "median_add_mm": 6.05,
+      "mean_trans_mm": 12.95,
+      "recall_0.1d_pct": 82.0,
+      "recall_0.2d_pct": 97.0
+    },
+    "ppf_imp_icp_topk": {
+      "mean_add_mm": 6.25,
+      "median_add_mm": 5.35,
+      "mean_trans_mm": 10.4,
+      "recall_0.1d_pct": 90.0,
+      "recall_0.2d_pct": 100.0
+    },
+    "ppf_imp_icp_2d3d": {
+      "mean_add_mm": 6.08,
+      "median_add_mm": 4.94,
+      "mean_trans_mm": 9.94,
+      "recall_0.1d_pct": 94.0,
+      "recall_0.2d_pct": 100.0
+    }
+  },
+  "records": [
+    {
+      "scene": 1,
+      "frame": 1,
+      "inst": 0,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.964,
+      "ppf_top1": {
+        "add_mm": 4.39,
+        "rot_deg": 154.23,
+        "trans_mm": 10.0
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.32,
+        "rot_deg": 152.16,
+        "trans_mm": 22.12
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.59,
+        "rot_deg": 127.4,
+        "trans_mm": 3.34
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.59,
+        "rot_deg": 127.4,
+        "trans_mm": 3.34
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.52,
+        "rot_deg": 122.78,
+        "trans_mm": 1.81
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 1,
+      "inst": 1,
+      "obj_id": 25,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.974,
+      "ppf_top1": {
+        "add_mm": 12.21,
+        "rot_deg": 59.07,
+        "trans_mm": 11.91
+      },
+      "ppf_base_icp": {
+        "add_mm": 11.26,
+        "rot_deg": 57.85,
+        "trans_mm": 6.45
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 12.9,
+        "rot_deg": 53.99,
+        "trans_mm": 13.93
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 12.9,
+        "rot_deg": 53.99,
+        "trans_mm": 13.93
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 8.82,
+        "rot_deg": 159.02,
+        "trans_mm": 16.9
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 1,
+      "inst": 2,
+      "obj_id": 29,
+      "symmetric": true,
+      "diameter": 134.23,
+      "visib_fract": 0.95,
+      "ppf_top1": {
+        "add_mm": 14.71,
+        "rot_deg": 53.73,
+        "trans_mm": 12.83
+      },
+      "ppf_base_icp": {
+        "add_mm": 12.45,
+        "rot_deg": 29.38,
+        "trans_mm": 14.38
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 13.71,
+        "rot_deg": 49.62,
+        "trans_mm": 4.43
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 13.71,
+        "rot_deg": 49.62,
+        "trans_mm": 4.43
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 12.16,
+        "rot_deg": 163.52,
+        "trans_mm": 12.78
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 1,
+      "inst": 3,
+      "obj_id": 30,
+      "symmetric": true,
+      "diameter": 88.75,
+      "visib_fract": 0.99,
+      "ppf_top1": {
+        "add_mm": 7.95,
+        "rot_deg": 177.39,
+        "trans_mm": 10.16
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.05,
+        "rot_deg": 177.4,
+        "trans_mm": 5.91
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.31,
+        "rot_deg": 179.52,
+        "trans_mm": 4.91
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.31,
+        "rot_deg": 179.52,
+        "trans_mm": 4.91
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.58,
+        "rot_deg": 179.85,
+        "trans_mm": 5.13
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 181,
+      "inst": 0,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.96,
+      "ppf_top1": {
+        "add_mm": 4.52,
+        "rot_deg": 148.8,
+        "trans_mm": 11.2
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.27,
+        "rot_deg": 153.15,
+        "trans_mm": 20.97
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.95,
+        "rot_deg": 146.14,
+        "trans_mm": 14.45
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.29,
+        "rot_deg": 168.41,
+        "trans_mm": 19.77
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.28,
+        "rot_deg": 33.05,
+        "trans_mm": 9.1
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 181,
+      "inst": 1,
+      "obj_id": 25,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.955,
+      "ppf_top1": {
+        "add_mm": 19.69,
+        "rot_deg": 142.3,
+        "trans_mm": 27.16
+      },
+      "ppf_base_icp": {
+        "add_mm": 13.18,
+        "rot_deg": 161.73,
+        "trans_mm": 19.26
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 14.84,
+        "rot_deg": 162.19,
+        "trans_mm": 20.04
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.49,
+        "rot_deg": 178.6,
+        "trans_mm": 17.09
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.09,
+        "rot_deg": 173.99,
+        "trans_mm": 16.37
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 181,
+      "inst": 2,
+      "obj_id": 29,
+      "symmetric": true,
+      "diameter": 134.23,
+      "visib_fract": 0.992,
+      "ppf_top1": {
+        "add_mm": 11.59,
+        "rot_deg": 172.54,
+        "trans_mm": 10.72
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.83,
+        "rot_deg": 178.67,
+        "trans_mm": 10.56
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.69,
+        "rot_deg": 179.84,
+        "trans_mm": 8.41
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.69,
+        "rot_deg": 179.84,
+        "trans_mm": 8.41
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.69,
+        "rot_deg": 179.84,
+        "trans_mm": 8.41
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 181,
+      "inst": 3,
+      "obj_id": 30,
+      "symmetric": true,
+      "diameter": 88.75,
+      "visib_fract": 0.962,
+      "ppf_top1": {
+        "add_mm": 7.3,
+        "rot_deg": 178.73,
+        "trans_mm": 8.69
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.11,
+        "rot_deg": 175.45,
+        "trans_mm": 5.21
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.12,
+        "rot_deg": 178.28,
+        "trans_mm": 4.5
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.12,
+        "rot_deg": 178.28,
+        "trans_mm": 4.5
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.12,
+        "rot_deg": 178.28,
+        "trans_mm": 4.5
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 347,
+      "inst": 0,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.981,
+      "ppf_top1": {
+        "add_mm": 4.31,
+        "rot_deg": 112.01,
+        "trans_mm": 9.03
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.33,
+        "rot_deg": 104.27,
+        "trans_mm": 12.7
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.05,
+        "rot_deg": 111.26,
+        "trans_mm": 8.29
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.65,
+        "rot_deg": 121.63,
+        "trans_mm": 7.67
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.65,
+        "rot_deg": 121.63,
+        "trans_mm": 7.67
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 347,
+      "inst": 1,
+      "obj_id": 25,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.998,
+      "ppf_top1": {
+        "add_mm": 9.51,
+        "rot_deg": 37.84,
+        "trans_mm": 9.68
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.03,
+        "rot_deg": 7.24,
+        "trans_mm": 4.88
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.56,
+        "rot_deg": 3.15,
+        "trans_mm": 2.91
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.56,
+        "rot_deg": 3.15,
+        "trans_mm": 2.91
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.56,
+        "rot_deg": 3.15,
+        "trans_mm": 2.91
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 347,
+      "inst": 2,
+      "obj_id": 29,
+      "symmetric": true,
+      "diameter": 134.23,
+      "visib_fract": 0.83,
+      "ppf_top1": {
+        "add_mm": 16.31,
+        "rot_deg": 164.8,
+        "trans_mm": 17.58
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.9,
+        "rot_deg": 178.96,
+        "trans_mm": 16.39
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 12.73,
+        "rot_deg": 174.1,
+        "trans_mm": 13.4
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 9.9,
+        "rot_deg": 177.71,
+        "trans_mm": 8.19
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 9.9,
+        "rot_deg": 177.71,
+        "trans_mm": 8.19
+      }
+    },
+    {
+      "scene": 1,
+      "frame": 347,
+      "inst": 3,
+      "obj_id": 30,
+      "symmetric": true,
+      "diameter": 88.75,
+      "visib_fract": 0.765,
+      "ppf_top1": {
+        "add_mm": 3.16,
+        "rot_deg": 89.63,
+        "trans_mm": 2.64
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.28,
+        "rot_deg": 84.45,
+        "trans_mm": 12.96
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.15,
+        "rot_deg": 75.74,
+        "trans_mm": 3.98
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.02,
+        "rot_deg": 178.87,
+        "trans_mm": 7.23
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.02,
+        "rot_deg": 178.87,
+        "trans_mm": 7.23
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 3,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.95,
+      "ppf_top1": {
+        "add_mm": 5.04,
+        "rot_deg": 11.49,
+        "trans_mm": 6.23
+      },
+      "ppf_base_icp": {
+        "add_mm": 3.45,
+        "rot_deg": 6.42,
+        "trans_mm": 3.63
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.47,
+        "rot_deg": 3.07,
+        "trans_mm": 2.47
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.47,
+        "rot_deg": 3.07,
+        "trans_mm": 2.47
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.47,
+        "rot_deg": 3.07,
+        "trans_mm": 2.47
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 3,
+      "inst": 1,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.961,
+      "ppf_top1": {
+        "add_mm": 4.31,
+        "rot_deg": 173.82,
+        "trans_mm": 1.3
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.15,
+        "rot_deg": 168.58,
+        "trans_mm": 13.34
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.22,
+        "rot_deg": 177.39,
+        "trans_mm": 2.4
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.22,
+        "rot_deg": 177.39,
+        "trans_mm": 2.4
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.22,
+        "rot_deg": 177.39,
+        "trans_mm": 2.4
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 3,
+      "inst": 2,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.95,
+      "ppf_top1": {
+        "add_mm": 7.85,
+        "rot_deg": 15.27,
+        "trans_mm": 10.14
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.73,
+        "rot_deg": 10.06,
+        "trans_mm": 9.1
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.32,
+        "rot_deg": 1.71,
+        "trans_mm": 2.14
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.32,
+        "rot_deg": 1.71,
+        "trans_mm": 2.14
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.32,
+        "rot_deg": 1.71,
+        "trans_mm": 2.14
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 173,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.985,
+      "ppf_top1": {
+        "add_mm": 4.32,
+        "rot_deg": 175.02,
+        "trans_mm": 3.36
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.22,
+        "rot_deg": 179.64,
+        "trans_mm": 10.11
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.88,
+        "rot_deg": 179.33,
+        "trans_mm": 1.98
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.88,
+        "rot_deg": 179.33,
+        "trans_mm": 1.98
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.88,
+        "rot_deg": 179.33,
+        "trans_mm": 1.98
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 173,
+      "inst": 1,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.953,
+      "ppf_top1": {
+        "add_mm": 7.76,
+        "rot_deg": 79.01,
+        "trans_mm": 11.89
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.15,
+        "rot_deg": 91.12,
+        "trans_mm": 12.88
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 8.4,
+        "rot_deg": 89.29,
+        "trans_mm": 13.46
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.03,
+        "rot_deg": 176.09,
+        "trans_mm": 4.24
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.03,
+        "rot_deg": 176.09,
+        "trans_mm": 4.24
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 173,
+      "inst": 2,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.985,
+      "ppf_top1": {
+        "add_mm": 7.66,
+        "rot_deg": 12.67,
+        "trans_mm": 11.54
+      },
+      "ppf_base_icp": {
+        "add_mm": 8.69,
+        "rot_deg": 16.39,
+        "trans_mm": 13.97
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 1.61,
+        "rot_deg": 1.06,
+        "trans_mm": 1.54
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 1.61,
+        "rot_deg": 1.06,
+        "trans_mm": 1.54
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 1.61,
+        "rot_deg": 1.06,
+        "trans_mm": 1.54
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 338,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.992,
+      "ppf_top1": {
+        "add_mm": 6.88,
+        "rot_deg": 149.86,
+        "trans_mm": 6.74
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.88,
+        "rot_deg": 173.47,
+        "trans_mm": 7.78
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.69,
+        "rot_deg": 176.74,
+        "trans_mm": 3.44
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.69,
+        "rot_deg": 176.74,
+        "trans_mm": 3.44
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.69,
+        "rot_deg": 176.74,
+        "trans_mm": 3.44
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 338,
+      "inst": 1,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.945,
+      "ppf_top1": {
+        "add_mm": 5.63,
+        "rot_deg": 27.45,
+        "trans_mm": 1.51
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.61,
+        "rot_deg": 4.63,
+        "trans_mm": 12.31
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.59,
+        "rot_deg": 21.62,
+        "trans_mm": 5.94
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.27,
+        "rot_deg": 9.48,
+        "trans_mm": 2.6
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.27,
+        "rot_deg": 9.48,
+        "trans_mm": 2.6
+      }
+    },
+    {
+      "scene": 2,
+      "frame": 338,
+      "inst": 2,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.866,
+      "ppf_top1": {
+        "add_mm": 6.6,
+        "rot_deg": 8.99,
+        "trans_mm": 8.43
+      },
+      "ppf_base_icp": {
+        "add_mm": 11.24,
+        "rot_deg": 31.64,
+        "trans_mm": 23.37
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.54,
+        "rot_deg": 2.29,
+        "trans_mm": 2.34
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.54,
+        "rot_deg": 2.29,
+        "trans_mm": 2.34
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.54,
+        "rot_deg": 2.29,
+        "trans_mm": 2.34
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 5,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.936,
+      "ppf_top1": {
+        "add_mm": 7.01,
+        "rot_deg": 177.6,
+        "trans_mm": 4.73
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.9,
+        "rot_deg": 177.49,
+        "trans_mm": 8.81
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.77,
+        "rot_deg": 179.01,
+        "trans_mm": 1.54
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.77,
+        "rot_deg": 179.01,
+        "trans_mm": 1.54
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.77,
+        "rot_deg": 179.01,
+        "trans_mm": 1.54
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 5,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.949,
+      "ppf_top1": {
+        "add_mm": 13.69,
+        "rot_deg": 177.27,
+        "trans_mm": 26.54
+      },
+      "ppf_base_icp": {
+        "add_mm": 17.32,
+        "rot_deg": 178.32,
+        "trans_mm": 44.17
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 15.05,
+        "rot_deg": 169.62,
+        "trans_mm": 30.5
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 15.05,
+        "rot_deg": 169.62,
+        "trans_mm": 30.5
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 15.05,
+        "rot_deg": 169.62,
+        "trans_mm": 30.5
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 5,
+      "inst": 2,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.874,
+      "ppf_top1": {
+        "add_mm": 7.14,
+        "rot_deg": 153.6,
+        "trans_mm": 12.9
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.42,
+        "rot_deg": 173.63,
+        "trans_mm": 13.01
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 16.94,
+        "rot_deg": 166.15,
+        "trans_mm": 38.54
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.94,
+        "rot_deg": 140.61,
+        "trans_mm": 14.17
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.94,
+        "rot_deg": 140.61,
+        "trans_mm": 14.17
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 5,
+      "inst": 3,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.912,
+      "ppf_top1": {
+        "add_mm": 8.24,
+        "rot_deg": 173.84,
+        "trans_mm": 13.66
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.58,
+        "rot_deg": 176.47,
+        "trans_mm": 12.04
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 7.1,
+        "rot_deg": 174.75,
+        "trans_mm": 13.67
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.19,
+        "rot_deg": 105.39,
+        "trans_mm": 9.27
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.45,
+        "rot_deg": 123.15,
+        "trans_mm": 11.02
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 5,
+      "inst": 4,
+      "obj_id": 18,
+      "symmetric": false,
+      "diameter": 110.98,
+      "visib_fract": 0.981,
+      "ppf_top1": {
+        "add_mm": 9.32,
+        "rot_deg": 9.62,
+        "trans_mm": 8.07
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.26,
+        "rot_deg": 2.2,
+        "trans_mm": 4.2
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.49,
+        "rot_deg": 5.84,
+        "trans_mm": 3.38
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.49,
+        "rot_deg": 5.84,
+        "trans_mm": 3.38
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.49,
+        "rot_deg": 5.84,
+        "trans_mm": 3.38
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 163,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.971,
+      "ppf_top1": {
+        "add_mm": 8.39,
+        "rot_deg": 88.13,
+        "trans_mm": 12.83
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.76,
+        "rot_deg": 88.29,
+        "trans_mm": 9.0
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.91,
+        "rot_deg": 84.15,
+        "trans_mm": 3.52
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.91,
+        "rot_deg": 84.15,
+        "trans_mm": 3.52
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.91,
+        "rot_deg": 84.15,
+        "trans_mm": 3.52
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 163,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.989,
+      "ppf_top1": {
+        "add_mm": 12.6,
+        "rot_deg": 139.56,
+        "trans_mm": 12.97
+      },
+      "ppf_base_icp": {
+        "add_mm": 13.46,
+        "rot_deg": 167.01,
+        "trans_mm": 23.54
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 11.6,
+        "rot_deg": 179.78,
+        "trans_mm": 16.95
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.43,
+        "rot_deg": 179.87,
+        "trans_mm": 11.68
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.43,
+        "rot_deg": 179.87,
+        "trans_mm": 11.68
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 163,
+      "inst": 2,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.654,
+      "ppf_top1": {
+        "add_mm": 5.8,
+        "rot_deg": 69.12,
+        "trans_mm": 13.04
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.35,
+        "rot_deg": 32.84,
+        "trans_mm": 16.53
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.6,
+        "rot_deg": 48.67,
+        "trans_mm": 14.21
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.31,
+        "rot_deg": 178.68,
+        "trans_mm": 13.63
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.31,
+        "rot_deg": 178.68,
+        "trans_mm": 13.63
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 163,
+      "inst": 3,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.539,
+      "ppf_top1": {
+        "add_mm": 8.18,
+        "rot_deg": 165.37,
+        "trans_mm": 14.3
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.94,
+        "rot_deg": 144.96,
+        "trans_mm": 5.24
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.96,
+        "rot_deg": 155.89,
+        "trans_mm": 2.8
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.98,
+        "rot_deg": 125.12,
+        "trans_mm": 9.11
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.96,
+        "rot_deg": 155.89,
+        "trans_mm": 2.8
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 163,
+      "inst": 4,
+      "obj_id": 18,
+      "symmetric": false,
+      "diameter": 110.98,
+      "visib_fract": 0.943,
+      "ppf_top1": {
+        "add_mm": 24.38,
+        "rot_deg": 43.5,
+        "trans_mm": 9.35
+      },
+      "ppf_base_icp": {
+        "add_mm": 21.25,
+        "rot_deg": 33.38,
+        "trans_mm": 11.77
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 11.62,
+        "rot_deg": 16.36,
+        "trans_mm": 7.35
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 11.62,
+        "rot_deg": 16.36,
+        "trans_mm": 7.35
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.85,
+        "rot_deg": 3.23,
+        "trans_mm": 6.7
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 323,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.359,
+      "ppf_top1": {
+        "add_mm": 10.25,
+        "rot_deg": 107.05,
+        "trans_mm": 21.22
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.33,
+        "rot_deg": 90.03,
+        "trans_mm": 11.6
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 7.86,
+        "rot_deg": 96.89,
+        "trans_mm": 9.71
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.78,
+        "rot_deg": 81.26,
+        "trans_mm": 21.44
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.78,
+        "rot_deg": 81.26,
+        "trans_mm": 21.44
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 323,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.944,
+      "ppf_top1": {
+        "add_mm": 8.3,
+        "rot_deg": 172.22,
+        "trans_mm": 9.42
+      },
+      "ppf_base_icp": {
+        "add_mm": 9.86,
+        "rot_deg": 177.91,
+        "trans_mm": 16.12
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.41,
+        "rot_deg": 179.41,
+        "trans_mm": 3.29
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.41,
+        "rot_deg": 179.41,
+        "trans_mm": 3.29
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.41,
+        "rot_deg": 179.41,
+        "trans_mm": 3.29
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 323,
+      "inst": 2,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.94,
+      "ppf_top1": {
+        "add_mm": 9.36,
+        "rot_deg": 142.53,
+        "trans_mm": 23.95
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.12,
+        "rot_deg": 136.6,
+        "trans_mm": 16.62
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 7.2,
+        "rot_deg": 140.36,
+        "trans_mm": 15.36
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.2,
+        "rot_deg": 140.36,
+        "trans_mm": 15.36
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.2,
+        "rot_deg": 140.36,
+        "trans_mm": 15.36
+      }
+    },
+    {
+      "scene": 3,
+      "frame": 323,
+      "inst": 3,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.946,
+      "ppf_top1": {
+        "add_mm": 3.15,
+        "rot_deg": 19.56,
+        "trans_mm": 1.94
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.72,
+        "rot_deg": 13.85,
+        "trans_mm": 11.32
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.42,
+        "rot_deg": 3.0,
+        "trans_mm": 2.78
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.42,
+        "rot_deg": 3.0,
+        "trans_mm": 2.78
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.42,
+        "rot_deg": 3.0,
+        "trans_mm": 2.78
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 0,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.94,
+      "ppf_top1": {
+        "add_mm": 4.58,
+        "rot_deg": 10.8,
+        "trans_mm": 5.28
+      },
+      "ppf_base_icp": {
+        "add_mm": 3.3,
+        "rot_deg": 3.63,
+        "trans_mm": 3.86
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.33,
+        "rot_deg": 2.75,
+        "trans_mm": 2.53
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.33,
+        "rot_deg": 2.75,
+        "trans_mm": 2.53
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.33,
+        "rot_deg": 2.75,
+        "trans_mm": 2.53
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 0,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.658,
+      "ppf_top1": {
+        "add_mm": 12.35,
+        "rot_deg": 179.49,
+        "trans_mm": 11.02
+      },
+      "ppf_base_icp": {
+        "add_mm": 15.72,
+        "rot_deg": 172.79,
+        "trans_mm": 30.57
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 13.82,
+        "rot_deg": 175.91,
+        "trans_mm": 25.1
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 9.86,
+        "rot_deg": 178.09,
+        "trans_mm": 21.36
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 9.86,
+        "rot_deg": 178.09,
+        "trans_mm": 21.36
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 0,
+      "inst": 2,
+      "obj_id": 26,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.987,
+      "ppf_top1": {
+        "add_mm": 11.56,
+        "rot_deg": 40.19,
+        "trans_mm": 14.94
+      },
+      "ppf_base_icp": {
+        "add_mm": 2.38,
+        "rot_deg": 2.81,
+        "trans_mm": 2.72
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.12,
+        "rot_deg": 3.37,
+        "trans_mm": 3.55
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.12,
+        "rot_deg": 3.37,
+        "trans_mm": 3.55
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.12,
+        "rot_deg": 3.37,
+        "trans_mm": 3.55
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 0,
+      "inst": 3,
+      "obj_id": 28,
+      "symmetric": true,
+      "diameter": 124.78,
+      "visib_fract": 0.966,
+      "ppf_top1": {
+        "add_mm": 6.63,
+        "rot_deg": 176.84,
+        "trans_mm": 2.47
+      },
+      "ppf_base_icp": {
+        "add_mm": 8.19,
+        "rot_deg": 179.46,
+        "trans_mm": 16.19
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 8.67,
+        "rot_deg": 178.54,
+        "trans_mm": 12.65
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.84,
+        "rot_deg": 174.98,
+        "trans_mm": 8.37
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.84,
+        "rot_deg": 174.98,
+        "trans_mm": 8.37
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 170,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.969,
+      "ppf_top1": {
+        "add_mm": 3.51,
+        "rot_deg": 7.49,
+        "trans_mm": 4.14
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.18,
+        "rot_deg": 3.21,
+        "trans_mm": 4.95
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.5,
+        "rot_deg": 3.3,
+        "trans_mm": 2.42
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.5,
+        "rot_deg": 3.3,
+        "trans_mm": 2.42
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.5,
+        "rot_deg": 3.3,
+        "trans_mm": 2.42
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 170,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.758,
+      "ppf_top1": {
+        "add_mm": 11.12,
+        "rot_deg": 163.7,
+        "trans_mm": 10.46
+      },
+      "ppf_base_icp": {
+        "add_mm": 15.22,
+        "rot_deg": 167.17,
+        "trans_mm": 30.54
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.4,
+        "rot_deg": 179.26,
+        "trans_mm": 16.48
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.4,
+        "rot_deg": 179.26,
+        "trans_mm": 16.48
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.4,
+        "rot_deg": 179.26,
+        "trans_mm": 16.48
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 170,
+      "inst": 2,
+      "obj_id": 26,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.987,
+      "ppf_top1": {
+        "add_mm": 11.82,
+        "rot_deg": 171.86,
+        "trans_mm": 16.51
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.49,
+        "rot_deg": 177.53,
+        "trans_mm": 7.83
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.97,
+        "rot_deg": 171.28,
+        "trans_mm": 13.1
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 1.84,
+        "rot_deg": 1.17,
+        "trans_mm": 2.13
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 1.84,
+        "rot_deg": 1.17,
+        "trans_mm": 2.13
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 170,
+      "inst": 3,
+      "obj_id": 28,
+      "symmetric": true,
+      "diameter": 124.78,
+      "visib_fract": 0.994,
+      "ppf_top1": {
+        "add_mm": 6.89,
+        "rot_deg": 168.56,
+        "trans_mm": 13.11
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.01,
+        "rot_deg": 174.05,
+        "trans_mm": 8.9
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.97,
+        "rot_deg": 178.5,
+        "trans_mm": 2.32
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.97,
+        "rot_deg": 178.5,
+        "trans_mm": 2.32
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.97,
+        "rot_deg": 178.5,
+        "trans_mm": 2.32
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 316,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.575,
+      "ppf_top1": {
+        "add_mm": 9.39,
+        "rot_deg": 143.88,
+        "trans_mm": 11.11
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.28,
+        "rot_deg": 173.78,
+        "trans_mm": 11.49
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.2,
+        "rot_deg": 179.62,
+        "trans_mm": 3.48
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.2,
+        "rot_deg": 179.62,
+        "trans_mm": 3.48
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.2,
+        "rot_deg": 179.62,
+        "trans_mm": 3.48
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 316,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.856,
+      "ppf_top1": {
+        "add_mm": 19.27,
+        "rot_deg": 166.24,
+        "trans_mm": 42.17
+      },
+      "ppf_base_icp": {
+        "add_mm": 15.03,
+        "rot_deg": 171.75,
+        "trans_mm": 31.79
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 13.59,
+        "rot_deg": 175.46,
+        "trans_mm": 23.76
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.7,
+        "rot_deg": 172.17,
+        "trans_mm": 18.87
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.7,
+        "rot_deg": 172.17,
+        "trans_mm": 18.87
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 316,
+      "inst": 2,
+      "obj_id": 26,
+      "symmetric": true,
+      "diameter": 108.8,
+      "visib_fract": 0.997,
+      "ppf_top1": {
+        "add_mm": 11.42,
+        "rot_deg": 44.99,
+        "trans_mm": 12.1
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.48,
+        "rot_deg": 4.09,
+        "trans_mm": 7.14
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.19,
+        "rot_deg": 47.71,
+        "trans_mm": 10.73
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.19,
+        "rot_deg": 47.71,
+        "trans_mm": 10.73
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.19,
+        "rot_deg": 47.71,
+        "trans_mm": 10.73
+      }
+    },
+    {
+      "scene": 4,
+      "frame": 316,
+      "inst": 3,
+      "obj_id": 28,
+      "symmetric": true,
+      "diameter": 124.78,
+      "visib_fract": 0.969,
+      "ppf_top1": {
+        "add_mm": 6.87,
+        "rot_deg": 165.98,
+        "trans_mm": 9.43
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.39,
+        "rot_deg": 169.7,
+        "trans_mm": 9.31
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.2,
+        "rot_deg": 178.09,
+        "trans_mm": 2.4
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.2,
+        "rot_deg": 178.09,
+        "trans_mm": 2.4
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.2,
+        "rot_deg": 178.09,
+        "trans_mm": 2.4
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 7,
+      "inst": 0,
+      "obj_id": 1,
+      "symmetric": true,
+      "diameter": 63.52,
+      "visib_fract": 0.962,
+      "ppf_top1": {
+        "add_mm": 4.95,
+        "rot_deg": 156.03,
+        "trans_mm": 16.88
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.8,
+        "rot_deg": 157.75,
+        "trans_mm": 22.06
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.56,
+        "rot_deg": 145.97,
+        "trans_mm": 22.41
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.56,
+        "rot_deg": 145.97,
+        "trans_mm": 22.41
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.16,
+        "rot_deg": 134.4,
+        "trans_mm": 18.28
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 7,
+      "inst": 1,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 1.0,
+      "ppf_top1": {
+        "add_mm": 3.72,
+        "rot_deg": 15.31,
+        "trans_mm": 5.5
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.37,
+        "rot_deg": 17.35,
+        "trans_mm": 6.66
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 1.94,
+        "rot_deg": 49.05,
+        "trans_mm": 2.17
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 1.94,
+        "rot_deg": 49.05,
+        "trans_mm": 2.17
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 1.94,
+        "rot_deg": 49.05,
+        "trans_mm": 2.17
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 7,
+      "inst": 2,
+      "obj_id": 9,
+      "symmetric": true,
+      "diameter": 144.55,
+      "visib_fract": 0.932,
+      "ppf_top1": {
+        "add_mm": 10.98,
+        "rot_deg": 178.31,
+        "trans_mm": 24.58
+      },
+      "ppf_base_icp": {
+        "add_mm": 9.5,
+        "rot_deg": 178.57,
+        "trans_mm": 20.15
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.77,
+        "rot_deg": 175.54,
+        "trans_mm": 23.08
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.77,
+        "rot_deg": 175.54,
+        "trans_mm": 23.08
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.32,
+        "rot_deg": 175.98,
+        "trans_mm": 14.7
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 7,
+      "inst": 3,
+      "obj_id": 10,
+      "symmetric": true,
+      "diameter": 90.21,
+      "visib_fract": 0.981,
+      "ppf_top1": {
+        "add_mm": 8.21,
+        "rot_deg": 78.31,
+        "trans_mm": 19.22
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.72,
+        "rot_deg": 90.52,
+        "trans_mm": 20.4
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.77,
+        "rot_deg": 58.38,
+        "trans_mm": 18.24
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.54,
+        "rot_deg": 22.38,
+        "trans_mm": 10.54
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.54,
+        "rot_deg": 22.38,
+        "trans_mm": 10.54
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 7,
+      "inst": 4,
+      "obj_id": 27,
+      "symmetric": true,
+      "diameter": 152.5,
+      "visib_fract": 0.668,
+      "ppf_top1": {
+        "add_mm": 28.21,
+        "rot_deg": 160.22,
+        "trans_mm": 44.65
+      },
+      "ppf_base_icp": {
+        "add_mm": 17.48,
+        "rot_deg": 166.04,
+        "trans_mm": 16.33
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 19.28,
+        "rot_deg": 157.47,
+        "trans_mm": 16.49
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.9,
+        "rot_deg": 5.08,
+        "trans_mm": 4.29
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.9,
+        "rot_deg": 5.08,
+        "trans_mm": 4.29
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 149,
+      "inst": 0,
+      "obj_id": 1,
+      "symmetric": true,
+      "diameter": 63.52,
+      "visib_fract": 0.964,
+      "ppf_top1": {
+        "add_mm": 7.4,
+        "rot_deg": 154.94,
+        "trans_mm": 25.76
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.48,
+        "rot_deg": 166.07,
+        "trans_mm": 20.05
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.21,
+        "rot_deg": 152.25,
+        "trans_mm": 22.68
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.15,
+        "rot_deg": 176.11,
+        "trans_mm": 9.43
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.15,
+        "rot_deg": 176.11,
+        "trans_mm": 9.43
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 149,
+      "inst": 1,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.996,
+      "ppf_top1": {
+        "add_mm": 14.99,
+        "rot_deg": 157.85,
+        "trans_mm": 18.57
+      },
+      "ppf_base_icp": {
+        "add_mm": 15.12,
+        "rot_deg": 136.08,
+        "trans_mm": 15.98
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 14.69,
+        "rot_deg": 171.94,
+        "trans_mm": 18.3
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.82,
+        "rot_deg": 158.13,
+        "trans_mm": 13.55
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 14.82,
+        "rot_deg": 164.72,
+        "trans_mm": 18.56
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 149,
+      "inst": 2,
+      "obj_id": 9,
+      "symmetric": true,
+      "diameter": 144.55,
+      "visib_fract": 0.931,
+      "ppf_top1": {
+        "add_mm": 12.16,
+        "rot_deg": 69.08,
+        "trans_mm": 19.66
+      },
+      "ppf_base_icp": {
+        "add_mm": 9.68,
+        "rot_deg": 109.59,
+        "trans_mm": 20.43
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.16,
+        "rot_deg": 91.67,
+        "trans_mm": 22.49
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 9.98,
+        "rot_deg": 178.09,
+        "trans_mm": 21.42
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 9.7,
+        "rot_deg": 137.96,
+        "trans_mm": 26.17
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 149,
+      "inst": 3,
+      "obj_id": 10,
+      "symmetric": true,
+      "diameter": 90.21,
+      "visib_fract": 0.94,
+      "ppf_top1": {
+        "add_mm": 7.72,
+        "rot_deg": 142.82,
+        "trans_mm": 17.28
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.68,
+        "rot_deg": 157.85,
+        "trans_mm": 23.16
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 7.72,
+        "rot_deg": 171.05,
+        "trans_mm": 22.0
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.26,
+        "rot_deg": 170.55,
+        "trans_mm": 13.24
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.26,
+        "rot_deg": 170.55,
+        "trans_mm": 13.24
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 149,
+      "inst": 4,
+      "obj_id": 27,
+      "symmetric": true,
+      "diameter": 152.5,
+      "visib_fract": 0.725,
+      "ppf_top1": {
+        "add_mm": 8.15,
+        "rot_deg": 17.15,
+        "trans_mm": 6.51
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.87,
+        "rot_deg": 3.14,
+        "trans_mm": 11.55
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.16,
+        "rot_deg": 5.02,
+        "trans_mm": 2.41
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.16,
+        "rot_deg": 5.02,
+        "trans_mm": 2.41
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.16,
+        "rot_deg": 5.02,
+        "trans_mm": 2.41
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 332,
+      "inst": 0,
+      "obj_id": 1,
+      "symmetric": true,
+      "diameter": 63.52,
+      "visib_fract": 0.994,
+      "ppf_top1": {
+        "add_mm": 4.78,
+        "rot_deg": 135.18,
+        "trans_mm": 11.35
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.51,
+        "rot_deg": 147.55,
+        "trans_mm": 10.18
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.78,
+        "rot_deg": 157.94,
+        "trans_mm": 8.02
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.78,
+        "rot_deg": 157.94,
+        "trans_mm": 8.02
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.78,
+        "rot_deg": 157.94,
+        "trans_mm": 8.02
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 332,
+      "inst": 1,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.857,
+      "ppf_top1": {
+        "add_mm": 9.69,
+        "rot_deg": 156.35,
+        "trans_mm": 5.46
+      },
+      "ppf_base_icp": {
+        "add_mm": 8.91,
+        "rot_deg": 154.4,
+        "trans_mm": 13.32
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 8.24,
+        "rot_deg": 176.44,
+        "trans_mm": 7.15
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 8.24,
+        "rot_deg": 176.44,
+        "trans_mm": 7.15
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 8.24,
+        "rot_deg": 176.44,
+        "trans_mm": 7.15
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 332,
+      "inst": 2,
+      "obj_id": 9,
+      "symmetric": true,
+      "diameter": 144.55,
+      "visib_fract": 0.968,
+      "ppf_top1": {
+        "add_mm": 8.74,
+        "rot_deg": 167.3,
+        "trans_mm": 14.97
+      },
+      "ppf_base_icp": {
+        "add_mm": 9.27,
+        "rot_deg": 179.17,
+        "trans_mm": 20.47
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 8.59,
+        "rot_deg": 175.98,
+        "trans_mm": 17.87
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 8.59,
+        "rot_deg": 175.98,
+        "trans_mm": 17.87
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 8.59,
+        "rot_deg": 175.98,
+        "trans_mm": 17.87
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 332,
+      "inst": 3,
+      "obj_id": 10,
+      "symmetric": true,
+      "diameter": 90.21,
+      "visib_fract": 0.958,
+      "ppf_top1": {
+        "add_mm": 5.89,
+        "rot_deg": 179.54,
+        "trans_mm": 7.3
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.91,
+        "rot_deg": 175.38,
+        "trans_mm": 15.04
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.74,
+        "rot_deg": 171.68,
+        "trans_mm": 10.19
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.74,
+        "rot_deg": 171.68,
+        "trans_mm": 10.19
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.74,
+        "rot_deg": 171.68,
+        "trans_mm": 10.19
+      }
+    },
+    {
+      "scene": 5,
+      "frame": 332,
+      "inst": 4,
+      "obj_id": 27,
+      "symmetric": true,
+      "diameter": 152.5,
+      "visib_fract": 0.607,
+      "ppf_top1": {
+        "add_mm": 14.23,
+        "rot_deg": 174.67,
+        "trans_mm": 23.84
+      },
+      "ppf_base_icp": {
+        "add_mm": 9.23,
+        "rot_deg": 176.63,
+        "trans_mm": 15.14
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 24.9,
+        "rot_deg": 172.51,
+        "trans_mm": 39.82
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 20.35,
+        "rot_deg": 150.31,
+        "trans_mm": 15.4
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 20.35,
+        "rot_deg": 150.31,
+        "trans_mm": 15.4
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 2,
+      "inst": 0,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.952,
+      "ppf_top1": {
+        "add_mm": 7.33,
+        "rot_deg": 90.53,
+        "trans_mm": 10.16
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.53,
+        "rot_deg": 91.55,
+        "trans_mm": 13.94
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 7.45,
+        "rot_deg": 90.09,
+        "trans_mm": 12.81
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.45,
+        "rot_deg": 90.09,
+        "trans_mm": 12.81
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.45,
+        "rot_deg": 90.09,
+        "trans_mm": 12.81
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 2,
+      "inst": 1,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.61,
+      "ppf_top1": {
+        "add_mm": 12.98,
+        "rot_deg": 173.32,
+        "trans_mm": 25.79
+      },
+      "ppf_base_icp": {
+        "add_mm": 13.25,
+        "rot_deg": 178.71,
+        "trans_mm": 28.35
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 12.0,
+        "rot_deg": 177.56,
+        "trans_mm": 21.14
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 11.22,
+        "rot_deg": 178.55,
+        "trans_mm": 19.04
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 11.22,
+        "rot_deg": 178.55,
+        "trans_mm": 19.04
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 2,
+      "inst": 2,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.938,
+      "ppf_top1": {
+        "add_mm": 5.05,
+        "rot_deg": 39.67,
+        "trans_mm": 10.26
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.64,
+        "rot_deg": 32.55,
+        "trans_mm": 8.05
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.05,
+        "rot_deg": 16.15,
+        "trans_mm": 7.21
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.83,
+        "rot_deg": 5.47,
+        "trans_mm": 6.44
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.83,
+        "rot_deg": 5.47,
+        "trans_mm": 6.44
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 2,
+      "inst": 3,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.865,
+      "ppf_top1": {
+        "add_mm": 5.86,
+        "rot_deg": 169.62,
+        "trans_mm": 7.91
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.91,
+        "rot_deg": 177.6,
+        "trans_mm": 5.65
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.93,
+        "rot_deg": 175.02,
+        "trans_mm": 4.72
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.6,
+        "rot_deg": 13.77,
+        "trans_mm": 5.5
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.88,
+        "rot_deg": 94.61,
+        "trans_mm": 4.36
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 2,
+      "inst": 4,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.897,
+      "ppf_top1": {
+        "add_mm": 4.12,
+        "rot_deg": 145.22,
+        "trans_mm": 6.84
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.91,
+        "rot_deg": 142.85,
+        "trans_mm": 6.59
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.24,
+        "rot_deg": 161.24,
+        "trans_mm": 2.16
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.24,
+        "rot_deg": 161.24,
+        "trans_mm": 2.16
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.24,
+        "rot_deg": 161.24,
+        "trans_mm": 2.16
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 139,
+      "inst": 0,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.967,
+      "ppf_top1": {
+        "add_mm": 6.91,
+        "rot_deg": 89.46,
+        "trans_mm": 8.46
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.4,
+        "rot_deg": 102.2,
+        "trans_mm": 13.17
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.79,
+        "rot_deg": 92.04,
+        "trans_mm": 3.43
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.94,
+        "rot_deg": 4.87,
+        "trans_mm": 3.24
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.94,
+        "rot_deg": 4.87,
+        "trans_mm": 3.24
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 139,
+      "inst": 1,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.601,
+      "ppf_top1": {
+        "add_mm": 11.84,
+        "rot_deg": 161.06,
+        "trans_mm": 13.27
+      },
+      "ppf_base_icp": {
+        "add_mm": 13.66,
+        "rot_deg": 153.08,
+        "trans_mm": 22.81
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.93,
+        "rot_deg": 179.72,
+        "trans_mm": 17.58
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.93,
+        "rot_deg": 179.72,
+        "trans_mm": 17.58
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 10.93,
+        "rot_deg": 179.72,
+        "trans_mm": 17.58
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 139,
+      "inst": 2,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.944,
+      "ppf_top1": {
+        "add_mm": 4.39,
+        "rot_deg": 101.53,
+        "trans_mm": 6.42
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.27,
+        "rot_deg": 103.2,
+        "trans_mm": 4.59
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.08,
+        "rot_deg": 95.64,
+        "trans_mm": 8.07
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.06,
+        "rot_deg": 12.69,
+        "trans_mm": 7.23
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.06,
+        "rot_deg": 12.69,
+        "trans_mm": 7.23
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 139,
+      "inst": 3,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.881,
+      "ppf_top1": {
+        "add_mm": 4.08,
+        "rot_deg": 24.81,
+        "trans_mm": 4.07
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.33,
+        "rot_deg": 9.95,
+        "trans_mm": 7.62
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.81,
+        "rot_deg": 15.26,
+        "trans_mm": 2.16
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.81,
+        "rot_deg": 15.26,
+        "trans_mm": 2.16
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.81,
+        "rot_deg": 15.26,
+        "trans_mm": 2.16
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 139,
+      "inst": 4,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.904,
+      "ppf_top1": {
+        "add_mm": 4.06,
+        "rot_deg": 89.55,
+        "trans_mm": 2.64
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.18,
+        "rot_deg": 88.29,
+        "trans_mm": 9.14
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.3,
+        "rot_deg": 85.69,
+        "trans_mm": 4.62
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.3,
+        "rot_deg": 85.69,
+        "trans_mm": 4.62
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.73,
+        "rot_deg": 179.02,
+        "trans_mm": 4.65
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 321,
+      "inst": 0,
+      "obj_id": 6,
+      "symmetric": true,
+      "diameter": 108.27,
+      "visib_fract": 0.983,
+      "ppf_top1": {
+        "add_mm": 8.99,
+        "rot_deg": 123.72,
+        "trans_mm": 9.32
+      },
+      "ppf_base_icp": {
+        "add_mm": 8.11,
+        "rot_deg": 177.28,
+        "trans_mm": 15.23
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 9.91,
+        "rot_deg": 127.69,
+        "trans_mm": 12.06
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.35,
+        "rot_deg": 92.52,
+        "trans_mm": 10.35
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.35,
+        "rot_deg": 92.52,
+        "trans_mm": 10.35
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 321,
+      "inst": 1,
+      "obj_id": 7,
+      "symmetric": true,
+      "diameter": 178.62,
+      "visib_fract": 0.813,
+      "ppf_top1": {
+        "add_mm": 12.6,
+        "rot_deg": 179.8,
+        "trans_mm": 25.08
+      },
+      "ppf_base_icp": {
+        "add_mm": 12.75,
+        "rot_deg": 173.64,
+        "trans_mm": 28.02
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 11.32,
+        "rot_deg": 176.12,
+        "trans_mm": 20.74
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 11.32,
+        "rot_deg": 176.12,
+        "trans_mm": 20.74
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 11.32,
+        "rot_deg": 176.12,
+        "trans_mm": 20.74
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 321,
+      "inst": 3,
+      "obj_id": 11,
+      "symmetric": true,
+      "diameter": 76.6,
+      "visib_fract": 0.591,
+      "ppf_top1": {
+        "add_mm": 9.86,
+        "rot_deg": 99.18,
+        "trans_mm": 27.28
+      },
+      "ppf_base_icp": {
+        "add_mm": 14.31,
+        "rot_deg": 124.47,
+        "trans_mm": 38.91
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 13.33,
+        "rot_deg": 119.43,
+        "trans_mm": 37.57
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 12.98,
+        "rot_deg": 173.85,
+        "trans_mm": 37.67
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.52,
+        "rot_deg": 159.84,
+        "trans_mm": 7.36
+      }
+    },
+    {
+      "scene": 6,
+      "frame": 321,
+      "inst": 4,
+      "obj_id": 12,
+      "symmetric": true,
+      "diameter": 86.01,
+      "visib_fract": 0.76,
+      "ppf_top1": {
+        "add_mm": 4.5,
+        "rot_deg": 14.9,
+        "trans_mm": 4.56
+      },
+      "ppf_base_icp": {
+        "add_mm": 3.17,
+        "rot_deg": 2.69,
+        "trans_mm": 5.05
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.71,
+        "rot_deg": 6.18,
+        "trans_mm": 4.58
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.71,
+        "rot_deg": 6.18,
+        "trans_mm": 4.58
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.71,
+        "rot_deg": 6.18,
+        "trans_mm": 4.58
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 3,
+      "inst": 0,
+      "obj_id": 1,
+      "symmetric": true,
+      "diameter": 63.52,
+      "visib_fract": 0.954,
+      "ppf_top1": {
+        "add_mm": 5.75,
+        "rot_deg": 155.96,
+        "trans_mm": 18.05
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.68,
+        "rot_deg": 166.77,
+        "trans_mm": 32.64
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.88,
+        "rot_deg": 160.47,
+        "trans_mm": 20.09
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.76,
+        "rot_deg": 112.81,
+        "trans_mm": 25.12
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.76,
+        "rot_deg": 112.81,
+        "trans_mm": 25.12
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 3,
+      "inst": 1,
+      "obj_id": 3,
+      "symmetric": true,
+      "diameter": 65.35,
+      "visib_fract": 0.962,
+      "ppf_top1": {
+        "add_mm": 4.31,
+        "rot_deg": 59.97,
+        "trans_mm": 9.19
+      },
+      "ppf_base_icp": {
+        "add_mm": 5.02,
+        "rot_deg": 59.15,
+        "trans_mm": 12.2
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 2.54,
+        "rot_deg": 48.5,
+        "trans_mm": 2.33
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.54,
+        "rot_deg": 48.5,
+        "trans_mm": 2.33
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.54,
+        "rot_deg": 48.5,
+        "trans_mm": 2.33
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 3,
+      "inst": 2,
+      "obj_id": 13,
+      "symmetric": true,
+      "diameter": 58.13,
+      "visib_fract": 0.875,
+      "ppf_top1": {
+        "add_mm": 3.59,
+        "rot_deg": 21.79,
+        "trans_mm": 6.13
+      },
+      "ppf_base_icp": {
+        "add_mm": 3.73,
+        "rot_deg": 27.35,
+        "trans_mm": 7.02
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.65,
+        "rot_deg": 24.11,
+        "trans_mm": 7.01
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.76,
+        "rot_deg": 53.38,
+        "trans_mm": 7.01
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.76,
+        "rot_deg": 53.38,
+        "trans_mm": 7.01
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 3,
+      "inst": 3,
+      "obj_id": 14,
+      "symmetric": true,
+      "diameter": 71.95,
+      "visib_fract": 0.989,
+      "ppf_top1": {
+        "add_mm": 4.77,
+        "rot_deg": 56.67,
+        "trans_mm": 7.05
+      },
+      "ppf_base_icp": {
+        "add_mm": 3.29,
+        "rot_deg": 56.34,
+        "trans_mm": 4.07
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.91,
+        "rot_deg": 57.22,
+        "trans_mm": 4.66
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.91,
+        "rot_deg": 57.22,
+        "trans_mm": 4.66
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.91,
+        "rot_deg": 57.22,
+        "trans_mm": 4.66
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 3,
+      "inst": 4,
+      "obj_id": 15,
+      "symmetric": true,
+      "diameter": 68.57,
+      "visib_fract": 0.945,
+      "ppf_top1": {
+        "add_mm": 4.29,
+        "rot_deg": 170.14,
+        "trans_mm": 5.71
+      },
+      "ppf_base_icp": {
+        "add_mm": 2.91,
+        "rot_deg": 168.68,
+        "trans_mm": 3.63
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.25,
+        "rot_deg": 177.0,
+        "trans_mm": 6.89
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.25,
+        "rot_deg": 177.0,
+        "trans_mm": 6.89
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.25,
+        "rot_deg": 177.0,
+        "trans_mm": 6.89
+      }
+    },
+    {
+      "scene": 7,
+      "frame": 342,
+      "inst": 6,
+      "obj_id": 17,
+      "symmetric": true,
+      "diameter": 112.84,
+      "visib_fract": 0.771,
+      "ppf_top1": {
+        "add_mm": 4.58,
+        "rot_deg": 135.64,
+        "trans_mm": 2.47
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.35,
+        "rot_deg": 135.62,
+        "trans_mm": 9.6
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.01,
+        "rot_deg": 130.84,
+        "trans_mm": 2.95
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.01,
+        "rot_deg": 130.84,
+        "trans_mm": 2.95
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.01,
+        "rot_deg": 130.84,
+        "trans_mm": 2.95
+      }
+    },
+    {
+      "scene": 8,
+      "frame": 1,
+      "inst": 1,
+      "obj_id": 20,
+      "symmetric": true,
+      "diameter": 98.89,
+      "visib_fract": 0.354,
+      "ppf_top1": {
+        "add_mm": 12.71,
+        "rot_deg": 149.46,
+        "trans_mm": 47.35
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.6,
+        "rot_deg": 137.43,
+        "trans_mm": 38.51
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 12.23,
+        "rot_deg": 153.7,
+        "trans_mm": 48.49
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 9.85,
+        "rot_deg": 166.62,
+        "trans_mm": 35.03
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 9.85,
+        "rot_deg": 166.62,
+        "trans_mm": 35.03
+      }
+    },
+    {
+      "scene": 8,
+      "frame": 155,
+      "inst": 1,
+      "obj_id": 20,
+      "symmetric": true,
+      "diameter": 98.89,
+      "visib_fract": 0.53,
+      "ppf_top1": {
+        "add_mm": 10.74,
+        "rot_deg": 84.2,
+        "trans_mm": 41.36
+      },
+      "ppf_base_icp": {
+        "add_mm": 11.63,
+        "rot_deg": 73.41,
+        "trans_mm": 36.83
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 8.66,
+        "rot_deg": 93.3,
+        "trans_mm": 31.11
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 8.66,
+        "rot_deg": 93.3,
+        "trans_mm": 31.11
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 8.66,
+        "rot_deg": 93.3,
+        "trans_mm": 31.11
+      }
+    },
+    {
+      "scene": 8,
+      "frame": 333,
+      "inst": 1,
+      "obj_id": 20,
+      "symmetric": true,
+      "diameter": 98.89,
+      "visib_fract": 0.68,
+      "ppf_top1": {
+        "add_mm": 10.37,
+        "rot_deg": 96.21,
+        "trans_mm": 26.36
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.56,
+        "rot_deg": 102.28,
+        "trans_mm": 35.35
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 10.65,
+        "rot_deg": 74.59,
+        "trans_mm": 36.37
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 10.65,
+        "rot_deg": 74.59,
+        "trans_mm": 36.37
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 8.48,
+        "rot_deg": 143.57,
+        "trans_mm": 31.19
+      }
+    },
+    {
+      "scene": 8,
+      "frame": 333,
+      "inst": 2,
+      "obj_id": 21,
+      "symmetric": false,
+      "diameter": 92.25,
+      "visib_fract": 0.688,
+      "ppf_top1": {
+        "add_mm": 48.13,
+        "rot_deg": 176.42,
+        "trans_mm": 23.56
+      },
+      "ppf_base_icp": {
+        "add_mm": 49.15,
+        "rot_deg": 168.02,
+        "trans_mm": 22.53
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 50.12,
+        "rot_deg": 165.66,
+        "trans_mm": 24.91
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.24,
+        "rot_deg": 3.1,
+        "trans_mm": 4.3
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.24,
+        "rot_deg": 3.1,
+        "trans_mm": 4.3
+      }
+    },
+    {
+      "scene": 8,
+      "frame": 333,
+      "inst": 4,
+      "obj_id": 23,
+      "symmetric": true,
+      "diameter": 142.59,
+      "visib_fract": 0.36,
+      "ppf_top1": {
+        "add_mm": 76.96,
+        "rot_deg": 148.7,
+        "trans_mm": 105.42
+      },
+      "ppf_base_icp": {
+        "add_mm": 84.82,
+        "rot_deg": 169.34,
+        "trans_mm": 129.49
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 67.09,
+        "rot_deg": 151.29,
+        "trans_mm": 102.73
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 13.31,
+        "rot_deg": 168.6,
+        "trans_mm": 48.34
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 13.31,
+        "rot_deg": 168.6,
+        "trans_mm": 48.34
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 167,
+      "inst": 4,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.823,
+      "ppf_top1": {
+        "add_mm": 4.67,
+        "rot_deg": 152.01,
+        "trans_mm": 18.45
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.25,
+        "rot_deg": 151.26,
+        "trans_mm": 3.22
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.99,
+        "rot_deg": 130.41,
+        "trans_mm": 16.51
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.88,
+        "rot_deg": 151.65,
+        "trans_mm": 2.54
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.88,
+        "rot_deg": 151.65,
+        "trans_mm": 2.54
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 167,
+      "inst": 5,
+      "obj_id": 3,
+      "symmetric": true,
+      "diameter": 65.35,
+      "visib_fract": 0.794,
+      "ppf_top1": {
+        "add_mm": 5.02,
+        "rot_deg": 157.14,
+        "trans_mm": 14.89
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.48,
+        "rot_deg": 161.68,
+        "trans_mm": 6.07
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.73,
+        "rot_deg": 175.09,
+        "trans_mm": 14.16
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.25,
+        "rot_deg": 31.29,
+        "trans_mm": 6.21
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.25,
+        "rot_deg": 31.29,
+        "trans_mm": 6.21
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 167,
+      "inst": 8,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.791,
+      "ppf_top1": {
+        "add_mm": 13.89,
+        "rot_deg": 103.62,
+        "trans_mm": 22.61
+      },
+      "ppf_base_icp": {
+        "add_mm": 16.67,
+        "rot_deg": 115.65,
+        "trans_mm": 34.33
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 13.88,
+        "rot_deg": 93.26,
+        "trans_mm": 20.45
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.46,
+        "rot_deg": 122.1,
+        "trans_mm": 2.48
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.46,
+        "rot_deg": 122.1,
+        "trans_mm": 2.48
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 319,
+      "inst": 3,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.653,
+      "ppf_top1": {
+        "add_mm": 4.27,
+        "rot_deg": 106.49,
+        "trans_mm": 16.9
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.57,
+        "rot_deg": 84.23,
+        "trans_mm": 19.89
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.0,
+        "rot_deg": 101.42,
+        "trans_mm": 18.69
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.46,
+        "rot_deg": 155.79,
+        "trans_mm": 19.37
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.46,
+        "rot_deg": 155.79,
+        "trans_mm": 19.37
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 319,
+      "inst": 4,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.684,
+      "ppf_top1": {
+        "add_mm": 2.91,
+        "rot_deg": 94.66,
+        "trans_mm": 3.1
+      },
+      "ppf_base_icp": {
+        "add_mm": 4.16,
+        "rot_deg": 96.44,
+        "trans_mm": 7.65
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.25,
+        "rot_deg": 87.67,
+        "trans_mm": 9.61
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.49,
+        "rot_deg": 24.68,
+        "trans_mm": 7.87
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.49,
+        "rot_deg": 24.68,
+        "trans_mm": 7.87
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 319,
+      "inst": 8,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.61,
+      "ppf_top1": {
+        "add_mm": 15.73,
+        "rot_deg": 129.42,
+        "trans_mm": 19.34
+      },
+      "ppf_base_icp": {
+        "add_mm": 13.98,
+        "rot_deg": 121.06,
+        "trans_mm": 20.52
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 14.15,
+        "rot_deg": 126.16,
+        "trans_mm": 17.98
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 11.52,
+        "rot_deg": 32.35,
+        "trans_mm": 24.32
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 11.52,
+        "rot_deg": 32.35,
+        "trans_mm": 24.32
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 319,
+      "inst": 9,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.776,
+      "ppf_top1": {
+        "add_mm": 3.05,
+        "rot_deg": 20.05,
+        "trans_mm": 3.96
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.74,
+        "rot_deg": 43.77,
+        "trans_mm": 20.86
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.83,
+        "rot_deg": 22.25,
+        "trans_mm": 5.96
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 7.43,
+        "rot_deg": 160.23,
+        "trans_mm": 17.82
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 7.43,
+        "rot_deg": 160.23,
+        "trans_mm": 17.82
+      }
+    },
+    {
+      "scene": 9,
+      "frame": 319,
+      "inst": 11,
+      "obj_id": 4,
+      "symmetric": true,
+      "diameter": 80.73,
+      "visib_fract": 0.555,
+      "ppf_top1": {
+        "add_mm": 14.1,
+        "rot_deg": 110.67,
+        "trans_mm": 26.49
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.06,
+        "rot_deg": 101.18,
+        "trans_mm": 15.1
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 11.75,
+        "rot_deg": 143.34,
+        "trans_mm": 21.02
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 1.91,
+        "rot_deg": 86.75,
+        "trans_mm": 2.2
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 1.91,
+        "rot_deg": 86.75,
+        "trans_mm": 2.2
+      }
+    },
+    {
+      "scene": 10,
+      "frame": 325,
+      "inst": 4,
+      "obj_id": 23,
+      "symmetric": true,
+      "diameter": 142.59,
+      "visib_fract": 0.606,
+      "ppf_top1": {
+        "add_mm": 6.94,
+        "rot_deg": 176.12,
+        "trans_mm": 9.82
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.92,
+        "rot_deg": 176.56,
+        "trans_mm": 8.48
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.14,
+        "rot_deg": 179.23,
+        "trans_mm": 2.34
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 2.58,
+        "rot_deg": 1.59,
+        "trans_mm": 2.78
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 2.58,
+        "rot_deg": 1.59,
+        "trans_mm": 2.78
+      }
+    },
+    {
+      "scene": 11,
+      "frame": 354,
+      "inst": 0,
+      "obj_id": 5,
+      "symmetric": true,
+      "diameter": 108.69,
+      "visib_fract": 0.779,
+      "ppf_top1": {
+        "add_mm": 4.39,
+        "rot_deg": 173.96,
+        "trans_mm": 3.52
+      },
+      "ppf_base_icp": {
+        "add_mm": 7.03,
+        "rot_deg": 179.2,
+        "trans_mm": 11.26
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 3.01,
+        "rot_deg": 179.86,
+        "trans_mm": 2.78
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 3.01,
+        "rot_deg": 179.86,
+        "trans_mm": 2.78
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 3.01,
+        "rot_deg": 179.86,
+        "trans_mm": 2.78
+      }
+    },
+    {
+      "scene": 11,
+      "frame": 354,
+      "inst": 1,
+      "obj_id": 8,
+      "symmetric": true,
+      "diameter": 217.16,
+      "visib_fract": 0.778,
+      "ppf_top1": {
+        "add_mm": 10.83,
+        "rot_deg": 168.61,
+        "trans_mm": 20.29
+      },
+      "ppf_base_icp": {
+        "add_mm": 10.25,
+        "rot_deg": 178.79,
+        "trans_mm": 17.29
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 4.72,
+        "rot_deg": 178.36,
+        "trans_mm": 2.32
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 4.72,
+        "rot_deg": 178.36,
+        "trans_mm": 2.32
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 4.72,
+        "rot_deg": 178.36,
+        "trans_mm": 2.32
+      }
+    },
+    {
+      "scene": 12,
+      "frame": 319,
+      "inst": 0,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.802,
+      "ppf_top1": {
+        "add_mm": 4.31,
+        "rot_deg": 174.69,
+        "trans_mm": 23.85
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.91,
+        "rot_deg": 178.54,
+        "trans_mm": 24.66
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 6.29,
+        "rot_deg": 176.61,
+        "trans_mm": 29.89
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 6.29,
+        "rot_deg": 176.61,
+        "trans_mm": 29.89
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 6.29,
+        "rot_deg": 176.61,
+        "trans_mm": 29.89
+      }
+    },
+    {
+      "scene": 12,
+      "frame": 319,
+      "inst": 1,
+      "obj_id": 2,
+      "symmetric": true,
+      "diameter": 66.15,
+      "visib_fract": 0.784,
+      "ppf_top1": {
+        "add_mm": 4.52,
+        "rot_deg": 59.68,
+        "trans_mm": 10.52
+      },
+      "ppf_base_icp": {
+        "add_mm": 6.89,
+        "rot_deg": 58.97,
+        "trans_mm": 20.32
+      },
+      "ppf_imp_icp_top1": {
+        "add_mm": 5.41,
+        "rot_deg": 78.0,
+        "trans_mm": 12.83
+      },
+      "ppf_imp_icp_topk": {
+        "add_mm": 5.41,
+        "rot_deg": 78.0,
+        "trans_mm": 12.83
+      },
+      "ppf_imp_icp_2d3d": {
+        "add_mm": 5.41,
+        "rot_deg": 78.0,
+        "trans_mm": 12.83
+      }
+    }
+  ]
+}

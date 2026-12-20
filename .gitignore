@@ -5,3 +5,7 @@ __pycache__/
 *.pt
 .idea/
 .vscode/
+tless/
+*.zip
+*.bak.pptx
+results/PPF_ICP_Improvement_Report.pptx
