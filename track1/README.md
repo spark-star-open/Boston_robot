@@ -2,7 +2,7 @@
 
 从单张桌面照片中找出各个物体，估计掩膜中心和主轴，再画出平行夹爪候选。对应第一讲第 45 页的位姿估计、HSV 对比和 YOLO 分割练习。原入口 `python pose_estimation.py` 仍可运行，也可使用 `python -m track1`。
 
-[返回项目首页](../README.md) · [查看验证与改进](../benchmarks/README.md)
+[返回项目首页](../README.md) · [查看验证与改进](benchmarks/README.md)
 
 验证记录涵盖调参集和测试集的划分、相接物体、小物体、类别评分及夹爪筛查。
 
@@ -21,15 +21,16 @@ track1/
   benchmark_fixtures.py       生成受控测试场景及参考掩膜
   benchmark.py                使用固定配置评估数据集拆分
   coco_smoke.py               用公开标注照片验证 YOLO 类别评分
-benchmarks/                  实验配置、复现方法和结果
-images/                      三张生成的单支黑笔图片
-  tabletop/                  两张旧实验桌面照片和半自动参考掩膜
-tests/                       分割、几何、评估及命令行回归测试
+  benchmarks/                实验配置、复现方法和结果
+  images/                    三张生成的单支黑笔图片
+    tabletop/                两张旧实验桌面照片和半自动参考掩膜
+  examples/                  彩色物体实验与 YOLO 标注示例
+  tests/                     分割、几何、评估及命令行回归测试
 results/                     本次实验的产物及本地运行输出
 yolo11n-seg.pt               首次运行下载的权重，按需生成
 ```
 
-桌面照片和参考掩膜来自同一课程项目早期的 `Boston_robot/data/`，已复制到仓库的 `images/tabletop/` 目录。`light.jpg` 和 `dark.jpg` 各有一个绿色目标和一个黑色目标。部分参考轮廓包含阴影，光照和拍摄构图也同时变化。三张 `generated_*.png` 是生成图，用于检查流程在不同视角的表现，没有人工像素标注。
+桌面照片和参考掩膜来自同一课程项目早期的 `Boston_robot/legacy/data/`，已复制到仓库的 `track1/images/tabletop/` 目录。`light.jpg` 和 `dark.jpg` 各有一个绿色目标和一个黑色目标。部分参考轮廓包含阴影，光照和拍摄构图也同时变化。三张 `generated_*.png` 是生成图，用于检查流程在不同视角的表现，没有人工像素标注。
 
 ## 安装与运行
 
@@ -52,7 +53,7 @@ python -m pip install -r requirements-yolo.txt
 灰度和 HSV 均可加 `--split-touching`。分割器尝试按前景内部间距较大的区域拆开弱相接的连通块。种子不明确、拆出的子块不连通或太小时会保留原块。宽边贴合、重度遮挡等场景仍可能合并或分裂成错误实例。
 
 ```bash
-python -m track1 images/generated_top.png --mode dark --threshold 128 \
+python -m track1 track1/images/generated_top.png --mode dark --threshold 128 \
   --output results/pen/gray.png --mask-output results/pen/gray_union.png \
   --json-output results/pen/gray.json --instances-dir results/pen/instances
 ```
@@ -62,7 +63,7 @@ python -m track1 images/generated_top.png --mode dark --threshold 128 \
 OpenCV 的 H 为 0–179，S 和 V 为 0–255。可以用一对 `--hsv-lower`、`--hsv-upper` 选择一种颜色，也可以用多个 `--hsv-band` 取并集。每个 band 先写下界 H、S、V，再写上界。如果 H 下界大于上界，范围跨过 179/0，适合红色。低饱和或很暗的物体主要依赖 V，过宽的 V 区间也会选中阴影。
 
 ```bash
-python -m track1 images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-size 5 \
+python -m track1 track1/images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-size 5 \
   --hsv-band 35 65 40 85 255 255 --hsv-band 0 0 0 179 255 118 \
   --output results/light/hsv.png --mask-output results/light/hsv_union.png \
   --json-output results/light/hsv.json --instances-dir results/light/instances
@@ -73,7 +74,7 @@ python -m track1 images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-si
 默认使用官方 COCO 预训练 `yolo11n-seg.pt`。首次运行可能联网下载，也可通过 `--model /path/to/weights.pt` 指定可信的本地分割权重。每个预测保留单独掩膜、类别 ID、类别名和置信度。`--classes` 接受模型的类别编号，`--conf` 是最低置信度，`--device cpu` 可在没有 GPU 的机器上复现。模型类别会影响覆盖范围，普通黑笔和软糖等物体可能漏检或被标成其他类别。 [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11/) · [预测参数与返回结构](https://docs.ultralytics.com/modes/predict/)
 
 ```bash
-python -m track1 images/generated_top.png --mode yolo --device cpu \
+python -m track1 track1/images/generated_top.png --mode yolo --device cpu \
   --output results/pen/yolo.png --mask-output results/pen/yolo_union.png \
   --json-output results/pen/yolo.json --instances-dir results/pen/instances
 ```
@@ -94,7 +95,7 @@ python -m track1 images/generated_top.png --mode yolo --device cpu \
 
 ```bash
 for scene in light dark; do
-  image="images/tabletop/$scene.jpg"
+  image="track1/images/tabletop/$scene.jpg"
   out="results/tabletop/$scene"
   python -m track1 "$image" --mode dark --threshold 128 --min-area 900 --kernel-size 5 \
     --output "$out/gray.png" --mask-output "$out/gray_union.png" \
@@ -107,7 +108,7 @@ for scene in light dark; do
     --output "$out/yolo.png" --mask-output "$out/yolo_union.png" \
     --json-output "$out/yolo.json" --instances-dir "$out/instances"
   for method in gray hsv yolo; do
-    python -m track1.evaluation "images/tabletop/ground_truth/$scene.json" "$out/$method.json" \
+    python -m track1.evaluation "track1/images/tabletop/ground_truth/$scene.json" "$out/$method.json" \
       --iou-threshold 0.5 > "$out/${method}_metrics.json"
   done
 done
@@ -115,7 +116,7 @@ done
 
 IoU 为掩膜交集像素数除以并集像素数。评估按 IoU 门槛做一对一的几何匹配，统计匹配、额外预测和漏检数。匹配只看掩膜重合程度，YOLO 类别是否正确需单独核查。均值只在成功匹配的实例上计算，角度误差取模 180° 后的最短差，欠缺角度的实例不参与角度均值。评估 JSON 还记录了中心和角度分别用了几个样本。平均 IoU 应与召回率一起看，漏检较多时，已匹配实例的高 IoU 只能说明它们的轮廓接近参考。
 
-自己的标注可以按 `images/tabletop/ground_truth/light.json` 写。填写原图像素宽高，每个物体保存一张与原图同尺寸的 0/255 PNG，并填写相对 JSON 文件的 `mask_path`。评估端会为未提供 `pose` 的参考实例从掩膜估计参考中心和角度。有可信类别时可另填 `category`，评估 JSON 会给出轮廓匹配后的类别结果、漏检和未匹配预测。颜色备注留在 `label`。
+自己的标注可以按 `track1/images/tabletop/ground_truth/light.json` 写。填写原图像素宽高，每个物体保存一张与原图同尺寸的 0/255 PNG，并填写相对 JSON 文件的 `mask_path`。评估端会为未提供 `pose` 的参考实例从掩膜估计参考中心和角度。有可信类别时可另填 `category`，评估 JSON 会给出轮廓匹配后的类别结果、漏检和未匹配预测。颜色备注留在 `label`。
 
 ### 本次实测
 
@@ -138,7 +139,7 @@ IoU 为掩膜交集像素数除以并集像素数。评估按 IoU 门槛做一�
 ## 回归测试
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s track1/tests -v
 ```
 
-59 项测试在 OpenCV 4.14 和 5.0 的环境均通过，Ruff 和 ty 检查通过。YOLO 实测环境为 Python 3.13、OpenCV 4.14.0、NumPy 2.5.5、Ultralytics 8.4.216、PyTorch 2.15.0，使用官方 YOLO11n 分割权重和 CPU。
+在 OpenCV 4.14 下，60 项测试全部通过，包括从其他目录加载基准配置和样例照片的回归测试。此前的 59 项测试也在 OpenCV 5.0 下通过。Ruff 和 ty 检查通过。YOLO 实测环境为 Python 3.13、OpenCV 4.14.0、NumPy 2.5.5、Ultralytics 8.4.216、PyTorch 2.15.0，使用官方 YOLO11n 分割权重和 CPU。

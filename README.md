@@ -9,7 +9,7 @@ Boston Robot is a collection of robot vision experiments for locating objects, p
   * [Candidate selection experiments](#candidate-selection) compare ways to choose which poses to refine.
 
 <div align="center">
-  <a href="#tabletop-segmentation-and-grasp-proposals"><img src="color_object_experiment/hsv/scene_01_hsv.jpg" width="32%" alt="Color contours and principal axes on a synthetic tabletop scene"></a>
+  <a href="#tabletop-segmentation-and-grasp-proposals"><img src="track1/examples/color_object_experiment/hsv/scene_01_hsv.jpg" width="32%" alt="Color contours and principal axes on a synthetic tabletop scene"></a>
   <a href="#candidate-selection"><img src="docs/images/tless-registration.gif" width="32%" alt="Rotating view of observed depth points in cyan and a registered CAD model in orange"></a>
   <a href="#camera-calibration-and-projection"><img src="docs/images/go-projection.jpg" width="32%" alt="A red wireframe cube projected onto a Go board"></a>
 </div>
@@ -45,7 +45,7 @@ For YOLO segmentation, also install [requirements-yolo.txt](requirements-yolo.tx
 The pipeline segments a photograph by intensity, HSV color range, or YOLO instance masks. Principal component analysis estimates the center and major axis of each mask. The grasp check looks for opposing contacts and tests the fingers for collisions with nearby masks and the image boundary.
 
 <div align="center">
-  <img src="images/tabletop/light.jpg" width="32%" alt="Original tabletop photograph">
+  <img src="track1/images/tabletop/light.jpg" width="32%" alt="Original tabletop photograph">
   <img src="docs/images/tabletop-mask.png" width="32%" alt="Binary foreground mask">
   <img src="docs/images/tabletop-pose.jpg" width="32%" alt="Estimated object axes and proposed parallel-jaw grasps">
 </div>
@@ -55,7 +55,7 @@ The pipeline segments a photograph by intensity, HSV color range, or YOLO instan
 From the repository root, segment the green and black objects in the photograph above.
 
 ```bash
-python -m track1 images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-size 5 \
+python -m track1 track1/images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-size 5 \
   --hsv-band 35 65 40 85 255 255 --hsv-band 0 0 0 179 255 118 \
   --output results/demo/pose.jpg --mask-output results/demo/mask.png \
   --json-output results/demo/poses.json
@@ -67,7 +67,7 @@ Expect two objects. In `pose.jpg`, blue lines mark the major axes and red lines 
 
 On seven synthetic test images with 17 objects, enabling `--split-touching` increased grayscale matches from 14 to 16 at the same 100-pixel minimum area. The occluded pair still merged into a single mask.
 
-[Segmentation code](track1/segmentation.py) · [Grasp checks](track1/grasp_check.py) · [Benchmark settings](benchmarks/profiles.json)
+[Segmentation code](track1/segmentation.py) · [Grasp checks](track1/grasp_check.py) · [Benchmark settings](track1/benchmarks/profiles.json)
 
 ## Camera Calibration and Projection
 
@@ -121,12 +121,21 @@ The mask index selects the first annotated instance. This baseline uses ICP fitn
 
 ## Tests
 
-Run `python -m unittest discover -s tests` in the repository root and again inside `camera-geometry/` with the first environment. Run `python -m pytest tests` inside `ppf_icp/` with the second environment.
+From the repository root, use the NumPy and OpenCV environment for the first two suites.
+
+```bash
+python -m unittest discover -s track1/tests
+(cd camera-geometry && python -m unittest discover -s tests)
+```
+
+For the registration suite, run `python -m pytest tests` inside `ppf_icp/` using its own environment.
 
 ## Additional Documentation
 
+The three implementations live in [track1/](track1/), [camera-geometry/](camera-geometry/), and [ppf_icp/](ppf_icp/). [Project reports](docs/reports/) and [earlier implementations](legacy/README.md) are kept separately.
+
 The original experiment notes are in Chinese.
 
-* [Tabletop segmentation](track1/README.md) · [Benchmark results](benchmarks/README.md) · [HSV and YOLO comparison](color_object_experiment/README.md) · [YOLO annotations](yolo_manual_demo/README.txt)
+* [Tabletop segmentation](track1/README.md) · [Benchmark results](track1/benchmarks/README.md) · [HSV and YOLO comparison](track1/examples/color_object_experiment/README.md) · [YOLO annotations](track1/examples/yolo_manual_demo/README.txt)
 * [Camera model](camera-geometry/camera-model.md) · [Calibration guide](camera-geometry/README.md)
 * [PPF and ICP](ppf_icp/README.md) · [Candidate selection results](ppf_icp/experiments/RESULTS.md) · [Study protocol](ppf_icp/experiments/README.md) · [Iteration budgets](ppf_icp/experiments/RESEARCH2.md) · [S7 experiments](ppf_icp/study3/README.md)

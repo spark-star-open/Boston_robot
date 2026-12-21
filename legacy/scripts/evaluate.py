@@ -1,9 +1,9 @@
 """Compare predicted masks against the hand-labelled ground truth.
 
-    python metrics.py [--gt DIR] [--pred DIR]
+    python legacy/scripts/evaluate.py [--gt DIR] [--pred DIR]
 
-Ground truth : track1_assets/gt/<image>_<object>.png        (white = object)
-Predictions  : track1_assets/repro/<image>_<method>_<object>_mask.png
+Ground truth : legacy/data/ground_truth/<image>_<object>.png        (white = object)
+Predictions  : legacy/outputs/repro/<image>_<method>_<object>_mask.png
 Methods      : rgb, hsv  (add more names once YOLO masks exist)
 
 Reported per row:  IoU, |Δcentre| in px, |Δangle| in degrees

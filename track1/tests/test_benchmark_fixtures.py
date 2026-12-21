@@ -1,11 +1,14 @@
 import json
 import tempfile
 import unittest
+from contextlib import chdir, redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 import cv2 as cv
 import numpy as np
 
+from track1.benchmark import main as benchmark
 from track1.benchmark_fixtures import generate
 from track1.evaluation import read_report
 
@@ -26,6 +29,20 @@ class BenchmarkFixtureTests(unittest.TestCase):
 
     def _truth(self, scene_id):
         return read_report(self.root / self.scenes[scene_id]["ground_truth"])[1]
+
+    def test_bundled_profiles_and_photos_work_outside_repo_root(self):
+        with chdir(self.root), redirect_stdout(StringIO()):
+            result = benchmark(
+                [str(self.manifest), "--split", "tune", "--output-dir", "run"]
+            )
+        self.assertEqual(result, 0)
+        summary = json.loads(
+            (self.root / "run/tune/summary.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            {row["scene"] for row in summary["scenes"]}, {"legacy_light", "legacy_dark"}
+        )
+        self.assertIn("gray_split", summary["totals_by_profile"])
 
     def test_holdout_groups_and_images_are_disjoint(self):
         tuning = [scene for scene in self.scenes.values() if scene["split"] == "tune"]

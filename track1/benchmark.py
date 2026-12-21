@@ -228,7 +228,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument(
-        "--profiles", type=Path, default=Path("benchmarks/profiles.json")
+        "--profiles",
+        type=Path,
+        default=Path(__file__).resolve().parent / "benchmarks" / "profiles.json",
     )
     parser.add_argument("--split", choices=SPLITS, required=True)
     parser.add_argument(

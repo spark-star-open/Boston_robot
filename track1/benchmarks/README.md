@@ -4,6 +4,8 @@
 
 ## 固定配置后跑测试
 
+从仓库根目录运行以下命令。若本地场景清单仍引用旧的 `images/` 路径，请先用下方命令重新生成清单。
+
 ```bash
 source .venv/bin/activate
 python -m track1.benchmark_fixtures --output-dir results/track1_v2/fixtures
@@ -20,7 +22,7 @@ python -m track1.benchmark results/track1_v2/fixtures/scenes.json --split test \
 ## 接入新实拍
 
 1. 固定相机、桌面、物体位置和曝光设置，单独改变照明。同一布置的亮暗照写成相同 `group`。小物体、相接和遮挡各拍一组，避免从同一拍摄序列抽帧分到两边。
-2. 沿可见物体边界制作与图像等大的单通道 PNG。背景和投下的阴影为 0，物体可见区域为 255。挡住的区域留在前景物体的掩膜；类别已知时填写 `category`。每场景的参考 JSON 参照 `images/tabletop/ground_truth/light.json`。
+2. 沿可见物体边界制作与图像等大的单通道 PNG。背景和投下的阴影为 0，物体可见区域为 255。挡住的区域留在前景物体的掩膜；类别已知时填写 `category`。每场景的参考 JSON 参照 `track1/images/tabletop/ground_truth/light.json`。
 3. 以现有 `scenes.json` 为例添加条目，`id` 写唯一文件名式标识，`group` 写拍摄布置标识，`split` 填 `tune` 或 `test`，另外填写 `condition`、`image` 和 `ground_truth`。两个路径可以相对于场景清单。程序拒绝跨集重复的 `group` 和内容完全相同的图像，裁剪或重编码的衍生图仍须人为归到同组。
 4. 只用 `tune` 调整面积和色段。记录冻结配置的 SHA-256，再运行 `test`。按场景核对漏检、额外预测、匹配 IoU 和轴角误差。IoU 和角度均值只统计有对应数值的匹配目标。
 

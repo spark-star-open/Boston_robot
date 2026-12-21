@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class CliTests(unittest.TestCase):

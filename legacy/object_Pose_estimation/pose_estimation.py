@@ -1,9 +1,11 @@
+from pathlib import Path
+
 import cv2 as cv
 import numpy as np
 
 
 # 1. 读取图片
-image = cv.imread("object_Pose_estimation/images/headphone.JPG")
+image = cv.imread(str(Path(__file__).resolve().parent / "images" / "headphone.JPG"))
 
 if image is None:
     print("图片读取失败，请检查文件路径。")

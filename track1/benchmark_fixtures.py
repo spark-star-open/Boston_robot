@@ -174,7 +174,7 @@ def _save_fixture(output_dir, fixture):
 def generate(output_dir: Path) -> Path:
     """Produce a scene list with source-separated tuning and controlled test frames."""
     output_dir = output_dir.resolve()
-    tabletop = Path(__file__).resolve().parents[1] / "images" / "tabletop"
+    tabletop = Path(__file__).resolve().parent / "images" / "tabletop"
     scenes = [
         {
             "id": f"legacy_{name}",
