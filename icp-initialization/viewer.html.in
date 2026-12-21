@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICP 从多远能对准？ · Track 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122e3c;background:#f5f6f3;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:32px 38px}header{border-top:4px solid #123b42;padding-top:16px}h1{font-size:clamp(26px,4vw,44px);line-height:1.23;margin:12px 0;letter-spacing:-.035em}h2{font-size:24px;margin:0 0 10px}h3{font-size:17px;margin:0}p{margin:7px 0}small,footer,.sub{color:#49636a;font-size:13px}b{font-weight:650}.eyebrow{font:700 12px/1.5 Consolas,monospace;color:#08766c;letter-spacing:1.6px}section{margin:22px 0 30px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:14px 0}label{font-size:13px;font-weight:600}select,button{color:#153b48;background:white;cursor:pointer;font:inherit;border:1px solid #c3d1ce;border-radius:6px;padding:7px 9px;max-width:100%}select{margin-left:6px}button:hover,select:hover{border-color:#00867a}article{background:white;border:1px solid #dae2df;border-radius:10px;padding:17px}table{width:100%;border-spacing:3px;table-layout:fixed;font:14px/1.45 Consolas,monospace;font-variant-numeric:tabular-nums;text-align:center}td,th{padding:0}th{font-size:13px;color:#547078;font-weight:500}td button{font-weight:600;border:0;border-radius:4px;width:100%;padding:9px 0}td button:hover,td button.sel{outline:2px solid #d87826;outline-offset:0}th:first-child{width:34px}strong{color:#006d64}.readout{font-size:26px;font-weight:700;letter-spacing:-1px}.readout span{font-size:13px;font-weight:500;letter-spacing:0}.note{border-left:3px solid #bf6f21;background:#fff8eb;padding:12px 18px;margin-top:14px}.inspection{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}.view{border-radius:10px;background:#0e2634;position:relative;overflow:hidden}canvas{display:block;width:100%;height:320px;touch-action:none;cursor:grab}.legend{display:flex;justify-content:center;gap:18px;color:#dfebf1;padding:12px 10px 0;font-size:13px;flex-wrap:wrap}.legend b{margin-right:5px}#errors{font-size:14px;margin:13px 0;border-collapse:collapse}#errors th,#errors td{border-bottom:1px solid #d2dfdc;padding:8px 2px}#errors tr.active{background:#dbf2ec}#errors td:first-child,#errors th:first-child{width:28%;text-align:left}#errors button{padding:5px;border:1px solid #b8cfca;font-family:system-ui,"Microsoft YaHei"}a{color:#00665c}details{background:white;padding:16px 20px;border-radius:8px;margin:16px 0}summary{font-weight:600;cursor:pointer}footer{border-top:1px solid #bdcfcc;padding:14px 0}#paired{font-size:15px}.stat{color:#00675c}.gray{font-size:12px;color:#53656c}#example{max-width:95%}
+@media(max-width:840px){main{padding:22px 16px}.grid,.inspection{grid-template-columns:1fr}.row{gap:10px}article{padding:12px}.readout{font-size:23px}canvas{height:280px}}
+@media print{body{background:white}main{padding:0}.grid{grid-template-columns:repeat(3,1fr)}.inspection{grid-template-columns:1fr 1fr}article{padding:6px}*{print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+<main><header><div class="eyebrow">TRACK 1 &nbsp; / &nbsp; T-LESS &nbsp; / &nbsp; RIGID ICP</div>
+<h1>初始姿态偏了，ICP 还能对准吗？</h1>
+<p>对同一片深度点云，比较三种输入处理方式。每次都从相同的初始位置与角度出发，用同一个点到点 ICP 求解。</p>
+<p id="scope" class="sub"></p></header>
+<section><div class="row">
+<label>掩码<select id="mask"><option value="0">原始可见掩码</option><option value="1">向外扩张 3 像素</option></select></label>
+<label>物体<select id="obj"><option value="0">全部</option></select></label>
+<label>可见比例<select id="vis"><option value="-1">全部</option><option value="0">40% 至不足 80%</option><option value="1">80% 及以上</option></select></label>
+<label>达标条件<select id="level"><option value="2">≤ 5° 且 ≤ 5 mm</option><option value="1">≤ 10° 且 ≤ 10 mm</option></select></label>
+</div>
+<p class="sub">横向看初始平移偏差（毫米），纵向看初始旋转偏差（度）。格内是达标率，颜色越深越高。点击任意格可同步比较三组。</p>
+<div class="grid" id="maps"></div><div class="note" id="paired"></div>
+</section>
+<section><div class="eyebrow">CASE INSPECTOR &nbsp; / &nbsp; 3D</div><h2>同一个物体，三种配准结果</h2>
+<p class="sub">单例区独立于上方统计筛选，展示每个视图的第一个扰动方向。拖动点云旋转视角，点击表中方法切换估计姿态。</p>
+<div class="row"><label>视图<select id="example"></select></label><label>初始偏差<select id="off"><option value="10">5° / 10 mm</option><option value="20">5° / 20 mm</option></select></label><label>输入<select id="obs"><option value="wide">扩张掩码</option><option value="clean">原始掩码</option></select></label><button id="reset">重置视角</button></div>
+<div class="inspection"><div class="view"><div class="legend"><span><b style="color:#51d7c4">●</b> 深度观测</span><span><b style="color:#f2f6fd">●</b> 真值模型</span><span><b style="color:#ffac51">●</b> 估计模型</span></div><canvas id="plot" aria-label="可拖动的 3D 点云对齐结果"></canvas></div>
+<div><p id="which"></p><table id="errors"></table><p class="sub">保留点数指送入 ICP 的观测点。为便于比较，左图青色始终显示过滤前的输入。白色与橙色点来自相同的 CAD 采样。</p><p class="sub">图中采用正交投影，以真值模型中心为原点。为突出物体，远处离群点可能在画面外。</p></div></div></section>
+<details><summary>实验如何复现，结论有哪些限制？</summary>
+<p>从 T-LESS PrimeSense 深度图、相机内参和可见掩码反投影出观测点。只选模型元数据未标出对称性的物体 18、21、22。给真值姿态加入已知旋转与平移，测试局部配准。这里已知物体身份，掩码来自标注，扩张是人为模拟的边界误差。</p>
+<p>每个非零条件下，每个视图有三个随机方向，三种方法共享相同方向。完全正确的起点只运行一次。各组使用最多 512 个观测点和 4,096 个 CAD 表面点，刚体 ICP 最多迭代 35 次。过滤后少于 30 个点时记为失败。</p>
+<p>达标要求角度和位移误差同时落在所选阈值内。阈值由本实验设定。一个视图的多次扰动是重复测量，不能当作独立图像。这里评估的是给定起点后的局部精配准。</p>
+<p>项目包中 study.py 可直接读取 sample 复跑，report.py 从逐次结果重建此页面。整个实验可在 CPU 上运行。</p></details>
+<footer>数据由 <a href="https://cmp.felk.cvut.cz/t-less/">Hodaň 等，T-LESS，WACV 2017</a> 提供，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 抽样、变换和展示。求解器为 <a href="https://github.com/mikedh/trimesh/blob/5.2.5/trimesh/registration.py">Trimesh 5.2.5 · registration.icp</a>。</footer></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), names=['直接 ICP','深度中位数过滤','模型距离过滤'];
+const tags=Object.keys(data.details), deg=[0,5,15,30,50], mm=[0,5,10,20,30];
+const notes=['保留所有正深度观测点。','剔除与中位深度相差超过一个物体直径的点。','在初始姿态下，剔除离 CAD 采样点超过 0.15 倍物体直径的点。'];
+$('scope').textContent=tags.length+' 个真实视图 · '+(data.grid.length*3).toLocaleString('en-US')+' 次配对试验 · Trimesh 点到点配准 · 已知物体与标注掩码';
+for(const n of Object.keys(data.models))$('obj').add(new Option('物体 '+n,n));
+let angle=5,dist=10;
+function show(){
+const rows=data.grid.filter(r=>(!+$('obj').value||r[0]===+$('obj').value)&&(+$('vis').value<0||r[1]===+$('vis').value)&&r[4]===+$('mask').value),lev=+$('level').value;
+const selected=rows.filter(r=>r[2]===angle&&r[3]===dist);
+const count=(g,j)=>g.filter(r=>r[j+5]>=lev).length;
+$('maps').innerHTML=names.map((name,j)=>{
+let n=count(selected,j),den=selected.length, t='<article><h3>'+name+'</h3><div class="readout">'+(den?(100*n/den).toFixed(1)+'%':'—')+' <span>'+n+' / '+den+' 次达标</span></div><table><tr><th>°/mm</th>'+mm.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+for(let a of deg){t+='<tr><th>'+a+'°</th>';
+for(let d of mm){
+let g=rows.filter(r=>r[2]===a&&r[3]===d),s=count(g,j),f=g.length?s/g.length:0;
+let color='hsl(173 59% '+(96-69*Math.sqrt(f))+'%)';
+t+='<td><button data-a="'+a+'" data-d="'+d+'" title="'+a+'° / '+d+' mm · '+s+' / '+g.length+'" class="'+(angle===a&&dist===d?'sel':'')+'" style="background:'+color+';color:'+(f>.78?'white':'#113643')+'">'+(g.length?Math.round(f*100)+'%':'—')+'</button></td>'}
+t+='</tr>'}
+return t+'</table><p class="sub">'+notes[j]+'</p></article>'}).join('');
+const win=selected.filter(r=>r[5]<lev&&r[7]>=lev).length, loss=selected.filter(r=>r[5]>=lev&&r[7]<lev).length,fail=selected.filter(r=>r[7]===-1).length;
+$('paired').innerHTML='<b>起点偏差 '+angle+'° / '+dist+' mm</b>　'+(selected.length?'与直接 ICP 相比，模型距离过滤让 <b>'+win+'</b> 次由失败变为达标，<b>'+loss+'</b> 次由达标变为失败。'+(fail?'其中 '+fail+' 次因过滤后点数不足而计入失败。':'')+'':'当前筛选没有样本。');
+}
+$('maps').onclick=e=>{let b=e.target.closest('button');if(b){angle=+b.dataset.a;dist=+b.dataset.d;show()}};
+for(let id of ['mask','obj','vis','level'])$(id).onchange=show;show();
+for(const tag of tags){let s=data.details[tag].meta;$('example').add(new Option('物体 '+s.obj+' · 场景 '+s.scene+' · 帧 '+s.frame,tag))}
+$('example').value=tags.includes('o18_s07_f0342_i07')?'o18_s07_f0342_i07':tags[0];
+let method=2,yaw=.4,pitch=-.32,drag=null;
+function view(){
+let d=data.details[$('example').value], info=d.meta, mode=$('obs').value, [origin,rr]=d[mode+$('off').value];
+$('which').textContent='标注可见比例 '+(100*info.visibility).toFixed(1)+'% · 物体直径 '+info.diameter_mm.toFixed(1)+' mm';
+let t='<tr><th>方法</th><th>保留点数</th><th>旋转误差</th><th>平移误差</th></tr>';
+for(let j=-1;j<3;j++){
+let [n,a,b]=j<0?['—',5,+$('off').value]:rr[j];
+t+='<tr class="'+(method===j?'active':'')+'"><td><button data-m="'+j+'">'+['初始姿态','直接 ICP','深度过滤','模型过滤'][j+1]+'</button></td><td>'+n+'</td><td>'+(a===null?'未拟合':a.toFixed(2)+'°')+'</td><td>'+(b===null?'—':b.toFixed(2)+' mm')+'</td></tr>'}
+$('errors').innerHTML=t;
+const g=$('plot'),ctx=g.getContext('2d'),w=g.clientWidth,h=g.clientHeight,factor=window.devicePixelRatio||1;
+g.width=w*factor;g.height=h*factor;ctx.scale(factor,factor);
+let r=method===-1?origin:rr[method][3],mat=d.gt,mc=data.models[info.obj],sc=Math.min(w,h)/(1.53*info.diameter_mm);
+function paint(points,tr,color,size){
+ctx.fillStyle=color;
+for(let p of points){
+let v=tr?tr.map(row=>row[0]*p[0]+row[1]*p[1]+row[2]*p[2]+row[3]):p;
+let x=v[0]-mat[0][3],y=v[1]-mat[1][3],z=v[2]-mat[2][3],zz=z*Math.cos(yaw)-x*Math.sin(yaw);
+let u=w/2+sc*(x*Math.cos(yaw)+z*Math.sin(yaw)),v2=h/2+sc*(y*Math.cos(pitch)-zz*Math.sin(pitch));
+ctx.fillRect(u-size/2,v2-size/2,size,size)}}
+paint(mc,mat,'#e7eff67f',1.7);if(r)paint(mc,r,'#ffaf50c4',2.0);paint(d.obs[+(mode==='wide')],null,'#4adec6dc',2.7);
+if(!r){ctx.font='14px sans-serif';ctx.fillStyle='#ffe192';ctx.fillText('不足 30 个点，没有估计姿态',15,22)}
+}
+$('errors').onclick=e=>{if(e.target.dataset.m!==undefined){method=+e.target.dataset.m;view()}};
+for(let id of ['obs','off','example'])$(id).onchange=view;
+$('reset').onclick=()=>{yaw=.4;pitch=-.32;view()};
+let cv=$('plot');cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch-=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];view()}};
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=()=>drag=null;window.onresize=view; view()
+</script></html>
