@@ -1,18 +1,34 @@
-# Boston Robot · 机器人视觉与位姿估计
+# Tabletop Object Perception and 6D Pose Estimation
 
-用一张桌面照片估计物体的中心和朝向，用围棋盘检验相机标定精度，用 T-LESS 深度图比较三维位姿的筛选方法。
+Boston Robot is a collection of robot vision experiments for locating objects, proposing grasps, and estimating 3D poses. The repository includes three implementations in Python.
 
-[二维分割与抓取候选](track1/README.md) · [相机标定与投影](camera-geometry/README.md) · [三维位姿估计](ppf_icp/README.md) · [ICP 实验报告](ppf_icp/experiments/RESULTS.md)
+* [Tabletop Segmentation and Grasp Proposals](#tabletop-segmentation-and-grasp-proposals) — find object contours, estimate their principal axes, and check parallel-jaw grasps in the image plane.
+  * [Segmentation benchmarks](#segmentation-benchmarks) compare area thresholds and splitting strategies for touching objects.
+* [Camera Calibration and Projection](#camera-calibration-and-projection) — estimate camera intrinsics from a Go board and project a virtual cube onto a photograph.
+* [6D Object Pose Estimation](#6d-object-pose-estimation) — align a CAD model to a depth observation using point pair features (PPF) and iterative closest point (ICP).
+  * [Candidate selection experiments](#candidate-selection) compare ways to choose which poses to refine.
 
-| 桌面原图 | HSV 前景掩膜 | 主轴与夹爪候选 |
-| :---: | :---: | :---: |
-| ![浅色桌面上的绿色软糖和黑色橡皮](images/tabletop/light.jpg) | ![分割出的两个白色目标区域](docs/images/tabletop-mask.png) | ![两个物体的轮廓、主轴和夹爪位置](docs/images/tabletop-pose.jpg) |
+<div align="center">
+  <a href="#tabletop-segmentation-and-grasp-proposals"><img src="color_object_experiment/hsv/scene_01_hsv.jpg" width="32%" alt="Color contours and principal axes on a synthetic tabletop scene"></a>
+  <a href="#candidate-selection"><img src="docs/images/tless-registration.gif" width="32%" alt="Rotating view of observed depth points in cyan and a registered CAD model in orange"></a>
+  <a href="#camera-calibration-and-projection"><img src="docs/images/go-projection.jpg" width="32%" alt="A red wireframe cube projected onto a Go board"></a>
+</div>
 
-图中绿色轮廓标出物体边界，蓝线表示长轴，红线表示平行夹爪候选。夹爪只经过图像平面筛查，实机抓取还需要深度、标定和碰撞检查。
+*Left to right — HSV segmentation on a synthetic scene, a fixed pose viewed from different angles, and a 100 mm cube projected onto a real board.*
 
-## 复现上图
+### Selecting Pose Hypotheses Under a Fixed ICP Budget ([Code](ppf_icp/experiments/shortlist.py) · [Example](#candidate-selection))
 
-以下命令适用于 macOS 和 Linux，已用 Python 3.13 验证。样例照片随仓库提供，只需安装 NumPy 和 OpenCV。
+**Abstract.** A point pair feature matcher can return more poses than a robot has time to refine. We compared two ways to select up to five candidates for ICP. On 304 held-out T-LESS images, scoring the initial poses against the observed depth and mask yielded **197 successful estimates**, compared with **163** when ranking by PPF votes. Median runtime rose from 0.629 to 0.703 seconds per image. Refining up to 20 candidates yielded 210 successes at 1.310 seconds per image.
+
+Each trial used a known object ID and a ground-truth visibility mask. We counted a pose as successful when its symmetry-aware maximum surface distance (MSSD) was below 10% of the model diameter. Timings exclude training and disk I/O.
+
+#### Data
+
+The point-cloud animation and [side-by-side comparison](#candidate-selection) use the CAD model and masked depth samples for object 2 in scene 1, frame 1 of [T-LESS](https://cmp.felk.cvut.cz/t-less/) (Hodan et al., WACV 2017, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The animation rotates the viewpoint around a fixed pose. Cyan marks measured points and orange marks the model surface.
+
+## Requirements and Dependencies
+
+The tabletop and projection demos use the included images, NumPy, and OpenCV. Run the following in a macOS or Linux shell with Python 3.13.
 
 ```bash
 git clone https://github.com/spark-star-open/Boston_robot.git
@@ -20,49 +36,97 @@ cd Boston_robot
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
 
+For YOLO segmentation, also install [requirements-yolo.txt](requirements-yolo.txt). The [3D demo](#6d-object-pose-estimation) uses a separate Python 3.10–3.12 environment with Open3D and OpenCV contrib.
+
+## Tabletop Segmentation and Grasp Proposals
+
+The pipeline segments a photograph by intensity, HSV color range, or YOLO instance masks. Principal component analysis estimates the center and major axis of each mask. The grasp check looks for opposing contacts and tests the fingers for collisions with nearby masks and the image boundary.
+
+<div align="center">
+  <img src="images/tabletop/light.jpg" width="32%" alt="Original tabletop photograph">
+  <img src="docs/images/tabletop-mask.png" width="32%" alt="Binary foreground mask">
+  <img src="docs/images/tabletop-pose.jpg" width="32%" alt="Estimated object axes and proposed parallel-jaw grasps">
+</div>
+
+### Quick Start
+
+From the repository root, segment the green and black objects in the photograph above.
+
+```bash
 python -m track1 images/tabletop/light.jpg --mode hsv --min-area 900 --kernel-size 5 \
   --hsv-band 35 65 40 85 255 255 --hsv-band 0 0 0 179 255 118 \
   --output results/demo/pose.jpg --mask-output results/demo/mask.png \
   --json-output results/demo/poses.json
 ```
 
-终端应显示 `Found 2 object(s)`。在 `results/demo/` 中打开 `pose.jpg` 查看标注，或读取 `poses.json` 中的 `pose.center` 和 `pose.angle_deg`。中心坐标以左上角为原点，主轴角从水平向右方向顺时针计算，范围为 0° 到 180°，不含 180°。
+Expect two objects. In `pose.jpg`, blue lines mark the major axes and red lines show proposed grasps. In `poses.json`, `pose.center` is in pixels from the top left and `pose.angle_deg` is clockwise from the positive x-axis, modulo 180°. Physical grasping requires depth, calibration, and 3D collision checks.
 
-## 实验结果
+### Segmentation Benchmarks
 
-### 两个相接的物体能分开吗？
+On seven synthetic test images with 17 objects, enabling `--split-touching` increased grayscale matches from 14 to 16 at the same 100-pixel minimum area. The occluded pair still merged into a single mask.
 
-在 7 张合成测试图的 17 个目标上，灰度分割保持 100 像素的最小面积阈值，开启 `--split-touching` 后，匹配数从 **14 增至 16**。两组窄接触物体都成功分开，遮挡样例仍有两个物体合并成一个。
+[Segmentation code](track1/segmentation.py) · [Grasp checks](track1/grasp_check.py) · [Benchmark settings](benchmarks/profiles.json)
 
-[测试配置与逐项对比](benchmarks/README.md) · [HSV 与 YOLO 对照](color_object_experiment/README.md) · [YOLO 标注示例](yolo_manual_demo/README.txt)
+## Camera Calibration and Projection
 
-### 围棋盘标定的误差有多大？
+Nine star points on a Go board provide known planar correspondences. The demo estimates the board pose from the undistorted photograph and projects the eight corners of a cube using the matching camera matrix.
 
-在 19 张横向照片上，每次用 8 个星位估计棋盘姿态，预测剩余 1 个星位。171 次预测的均方根误差为 **1.432 像素**。这组星位未覆盖画面最外侧 10% 的区域，无法据此判断图像边缘的畸变或三维定位精度。
+![A cube in world coordinates and its perspective projection using the default camera model](camera-geometry/projection/cube_projection.png)
 
-[相机模型](camera-geometry/camera-model.md) · [立方体投影示例](camera-geometry/projection/cube_projection.png) · [逐点验证记录](camera-geometry/calibration/go-validation-landscape.json)
+### Quick Start
 
-### 最多能精配准 5 个候选时，应该选哪几个？
+The diagram above uses the default camera model. To project the cube onto the real board in the opening gallery, run the following from the repository root.
 
-在 T-LESS 的 304 张留出图上，先给点对特征（PPF）生成的候选位姿评分，再选出最多 5 个交给迭代最近点算法（ICP）精配准。与直接按票数筛选相比，**多了 34 个达标实例**，单图中位耗时增加了 74 毫秒。
+```bash
+python camera-geometry/projection/project_cube.py --estimate-go-pose \
+  --calibration camera-geometry/calibration/go-pose-undistorted-camera.json \
+  --image camera-geometry/calibration/go-pose-undistorted-2812.jpg \
+  --cube-size 100 --output results/demo/go-cube.jpg
+```
 
-| 筛选方法 | 达标实例 | 单图中位耗时 |
-| --- | ---: | ---: |
-| 按 PPF 票数选 5 个 | 163 / 304 | 0.629 秒 |
-| 按初始位姿评分选 5 个 | 197 / 304 | 0.703 秒 |
-| 按 PPF 票数选 20 个 | 210 / 304 | 1.310 秒 |
+### Evaluation
 
-实验使用已知物体类别、真值可见掩膜和深度图。考虑模型对称性后的最大表面距离（MSSD）小于物体直径的 10% 计为达标。计时复用已训练的模型，不含读盘时间。
+Across 19 landscape photographs, each trial estimated the board pose from eight star points and predicted the ninth. The root mean square error was **1.432 pixels over 171 predictions**. None of the points fell in the outermost 10% of the image, so edge distortion remains untested in this split.
 
-[候选筛选与误差分析](ppf_icp/experiments/RESULTS.md) · [迭代预算实验](ppf_icp/experiments/RESEARCH2.md) · [S7 与收敛预测](ppf_icp/study3/README.md)
+[Calibration code](camera-geometry/calibration/calibrate_go_board.py) · [Projection code](camera-geometry/projection/project_cube.py) · [Per-point errors](camera-geometry/calibration/go-validation-landscape.json)
 
-## 环境与测试
+## 6D Object Pose Estimation
 
-| 模块 | 运行环境 | 测试命令 |
-| --- | --- | --- |
-| [Track 1](track1/README.md) | 根目录环境，YOLO 另装 [可选依赖](requirements-yolo.txt) | `python -m unittest discover -s tests` |
-| [相机几何](camera-geometry/README.md) | 可复用根目录环境 | `(cd camera-geometry && python -m unittest discover -s tests)` |
-| [PPF + ICP](ppf_icp/README.md) | 在 `ppf_icp/` 使用独立的 Python 3.10–3.12 环境并安装测试依赖 | 在该目录运行 `PYTHONPATH=src python -m pytest tests` |
+The single-frame demo back-projects masked depth pixels into a point cloud, generates poses with PPF, and refines them with point-to-plane ICP. The output is a 4 × 4 model-to-camera transformation with translation in millimeters.
 
-三维实验需要另行准备 T-LESS 数据。研究脚本引用的本地测量归档和 `results/` 输出未随仓库发布。各实验的输入要求见[复现说明](ppf_icp/experiments/README.md)。
+### Candidate Selection
+
+![Side views of two ICP results on the same frame. Candidate 2 has a 77.42 mm error and candidate 3 has a 3.53 mm error.](docs/images/icp-candidates.png)
+
+In this frame, the candidate with the highest ICP fitness puts much of the model in front of the measured surface. A joint score combining geometry, silhouette overlap, depth agreement, and coverage selects candidate 3, shown in the animation above. This example compares poses **after** refinement. The 304-image study selects which poses to send to ICP **before** refinement.
+
+### Quick Start
+
+1. Download the base archive, object models, and PrimeSense test subset for T-LESS from [BOP](https://bop.felk.cvut.cz/datasets/#T-LESS). Extract the base archive into `ppf_icp/data/` and the other two archives into `ppf_icp/data/tless/`. Check that `models_cad/` and `test_primesense/` are directly under `tless/`.
+2. In a new shell, start at the repository root and run the baseline for object 2 in scene 1. Building the PPF model can take several minutes on a CPU.
+
+```bash
+cd ppf_icp
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+python -m ppf_icp --data data/tless run \
+  --scene 1 --image 1 --object 2 --model-type cad --mask-index 0 \
+  --output results/demo/pose.json
+```
+
+The mask index selects the first annotated instance. This baseline uses ICP fitness and a different CAD sampling density from the archived example, so its result can differ from the animation. The [research scripts](ppf_icp/experiments/) require additional measurement archives that are not included in the repository.
+
+## Tests
+
+Run `python -m unittest discover -s tests` in the repository root and again inside `camera-geometry/` with the first environment. Run `python -m pytest tests` inside `ppf_icp/` with the second environment.
+
+## Additional Documentation
+
+The original experiment notes are in Chinese.
+
+* [Tabletop segmentation](track1/README.md) · [Benchmark results](benchmarks/README.md) · [HSV and YOLO comparison](color_object_experiment/README.md) · [YOLO annotations](yolo_manual_demo/README.txt)
+* [Camera model](camera-geometry/camera-model.md) · [Calibration guide](camera-geometry/README.md)
+* [PPF and ICP](ppf_icp/README.md) · [Candidate selection results](ppf_icp/experiments/RESULTS.md) · [Study protocol](ppf_icp/experiments/README.md) · [Iteration budgets](ppf_icp/experiments/RESEARCH2.md) · [S7 experiments](ppf_icp/study3/README.md)
