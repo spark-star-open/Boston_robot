@@ -1,0 +1,4 @@
+comparison,n,both_correct,recovered_wrong_to_right,lost_right_to_wrong,both_wrong,left_accuracy_pct,right_accuracy_pct,net_risk_diff_pp,recovery_rate_pct,recovery_denominator_coarse_wrong,loss_rate_pct,loss_denominator_coarse_correct,mcnemar_exact_two_sided_p
+plain_vs_ppf,600,2,44,0,554,0.33333333333333337,7.666666666666666,7.333333333333333,7.357859531772576,598,0.0,2,1.1368683772161603e-13
+trimmed_vs_ppf,600,2,20,0,578,0.33333333333333337,3.6666666666666665,3.3333333333333335,3.3444816053511706,598,0.0,2,1.9073486328125e-06
+trimmed_vs_plain,600,11,11,35,543,7.666666666666666,3.6666666666666665,-4.0,1.9855595667870036,554,76.08695652173914,46,0.0005355850721002753

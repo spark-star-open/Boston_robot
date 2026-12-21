@@ -1,0 +1,10 @@
+[project]
+name = "ppf-icp-tless"
+version = "0.1.0"
+description = "Paired diagnostic study of PPF coarse pose followed by ICP on real T-LESS data"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

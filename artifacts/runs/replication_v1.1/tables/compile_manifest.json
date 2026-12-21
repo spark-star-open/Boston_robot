@@ -1,0 +1,22 @@
+{
+  "sample": "replication",
+  "expected_n": 600,
+  "raw_records": 600,
+  "unique_success_ids": 600,
+  "missing_n": 0,
+  "missing_ids": [],
+  "extra_ids": [],
+  "failures_n": 0,
+  "successful_frac_of_requested": 1.0,
+  "endpoint_rows": 1800,
+  "trajectory_rows": 25129,
+  "source_sha256": {
+    "records.jsonl": "248c028e98a7163079557af9c4f58c429d0f353349c7f13220b4f82cd1eaf6ec"
+  },
+  "output_sha256": {
+    "instances.csv": "039ad226359d8c0a4b3dfddf31bfdc4895e0927432fb9752149ec4789c97e8ca",
+    "endpoints.csv": "607344853ae3baa3f2fa7fb88d0c007f31e3a9eacfa4cd2ca3c2b837c0786ab2",
+    "trajectories.csv": "a25d935f4140d53ea9b093482054915385508eb33f3fae3652bee3e8410eca9f",
+    "endpoints_wide.csv": "1a832f331fe183086a2857360de826189f2b4f690f3ca3b840e88b59faead9eb"
+  }
+}

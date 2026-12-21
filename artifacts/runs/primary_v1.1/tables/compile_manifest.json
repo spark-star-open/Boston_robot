@@ -1,0 +1,22 @@
+{
+  "sample": "primary",
+  "expected_n": 600,
+  "raw_records": 600,
+  "unique_success_ids": 600,
+  "missing_n": 0,
+  "missing_ids": [],
+  "extra_ids": [],
+  "failures_n": 0,
+  "successful_frac_of_requested": 1.0,
+  "endpoint_rows": 1800,
+  "trajectory_rows": 25124,
+  "source_sha256": {
+    "records.jsonl": "d808cce71bd7ef3c3de8fdd41103d143a4186ab88cf889d2cb14b0a24ce4cf7d"
+  },
+  "output_sha256": {
+    "instances.csv": "a26853eab62c445afc583d75e81ed890f3dd4e71cde86e1b25b1216bccf55994",
+    "endpoints.csv": "bc59ec34a156e7092d9464aad8e7da4b086eeb6993b572e6ab0d7dc848233b5a",
+    "trajectories.csv": "6869d170e7e1f422dded9c03ad83ba943cade24d90cc504113c63f0430d311a7",
+    "endpoints_wide.csv": "cd06ee7bc761ccc3a569e4020da4dfdd70701e14a3740d3763e34a04648333dd"
+  }
+}

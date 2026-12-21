@@ -1,0 +1,7 @@
+dimension,group,n,ppf_correct_n,ppf_recall_pct,plain_correct_n,plain_recall_pct,trimmed_correct_n,trimmed_recall_pct,plain_recovered_n,plain_lost_n,plain_net_pp
+symmetry_type,continuous,241,2,0.8298755186721992,13,5.394190871369295,9,3.7344398340248963,11,0,4.564315352697096
+symmetry_type,discrete,317,0,0.0,33,10.410094637223976,13,4.100946372239748,33,0,10.410094637223976
+symmetry_type,none,42,0,0.0,0,0.0,0,0.0,0,0,0.0
+visibility_group,high_>=0.8,460,2,0.43478260869565216,41,8.91304347826087,16,3.4782608695652173,39,0,8.478260869565217
+visibility_group,low_<0.5,40,0,0.0,1,2.5,0,0.0,1,0,2.5
+visibility_group,mid_0.5-0.8,100,0,0.0,4,4.0,6,6.0,4,0,4.0

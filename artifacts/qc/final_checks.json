@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "records": 600,
+    "valid_se3_endpoints": true,
+    "finite_endpoint_metrics": true,
+    "plain_rms_nonincreasing_all": true,
+    "summary_counts_recomputed_match": true
+  },
+  "replication": {
+    "records": 600,
+    "valid_se3_endpoints": true,
+    "finite_endpoint_metrics": true,
+    "plain_rms_nonincreasing_all": true,
+    "summary_counts_recomputed_match": true
+  }
+}

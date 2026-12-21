@@ -1,0 +1,11 @@
+metric,value
+PPF only correct n/600,2.0
+PPF only recall %,0.33333333333333337
+PPF+plain ICP correct n/600,46.0
+PPF+plain ICP recall %,7.666666666666666
+PPF+trimmed ICP correct n/600,22.0
+plain recovered,44.0
+plain lost,0.0
+plain net risk difference pp,7.333333333333333
+decoupled residual-down true-up,177.0
+AUROC final RMS for plain correctness,0.7820593313451578

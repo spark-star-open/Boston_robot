@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-12-20T11:17:24.888276+00:00",
+  "note": "Hashes recorded before formal PPF/ICP result computation.",
+  "files": {
+    "configs/primary.json": "3e054d276d387c41df863435c2e65b9e4167ee53f82db4b5c3c6aeec8a4aa4cf",
+    "report/PROTOCOL.md": "02fac71821d69a4de1d5b13eba4149d499baa7024c0e6d438a7933f25d5eaec1",
+    "scripts/select_cases.py": "c7d45a65316228d9e76264b1432b073b087ecb79ea43d8b95a1f8dc3c20bb31b",
+    "src/ppf_icp/geometry.py": "7fcdf0ed558ea4e86ce4d98b88c0b012aff0ca87ed1badaf8f69ef54bbe36d1c",
+    "src/ppf_icp/icp.py": "8f3aa153b70c01c51c527964e348ac12f7dce086fb0bf274976806c19c381609",
+    "src/ppf_icp/metrics.py": "00293361d8fc2de2d1644db4df9c74f181ebba51c88f57d4fa9bb573a7b3abfb",
+    "src/ppf_icp/io_tless.py": "8fffee74172c6ba166499cd5dc9f8eeb776c3cbbe44aa96c6a68a300beaa41f8",
+    "src/ppf_icp/ppf.py": "17cfae09d98199df23372bddeb0a58a9e5449bb54ed2f01a843af81127096e67",
+    "src/ppf_icp/ply.py": "d30aea9f209f35744ceeb339fda59d586acc3e8e21aea2152576d355caa995d7",
+    "src/ppf_icp/pipeline.py": "0a9d9acc2222f176ac8a4a3e91d0964a0da34ff845216d9c0dcaa991901cf938"
+  }
+}

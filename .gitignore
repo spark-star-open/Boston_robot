@@ -1,0 +1,27 @@
+# Local-only raw/extracted research data; download with scripts/download_data.py.
+data/raw/
+data/tless/
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ruff_cache/
+
+# Re-run outputs and local logs are not part of the published final snapshot
+logs/
+artifacts/runs/repro_*/
+artifacts/analysis/repro_*/
+artifacts/runs/primary_invalid_attempt1/
+artifacts/analysis/invalid_attempt1_partial/
+artifacts/analysis/debug_v1.1_partial/
+artifacts/smoke_invalid_attempt1/
+artifacts/smoke_v1.1/
+figures/repro_primary/
+
+# Original local input files, drafts and OS junk
+c109b7278f1eba70608a919f6604cae0.png
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-12-20T12:03:28.401557+00:00",
+  "protocol_pre_run_sha256": "02fac71821d69a4de1d5b13eba4149d499baa7024c0e6d438a7933f25d5eaec1",
+  "protocol_current_sha256": "64c9b5d7e6d49efd0fc04be1670e80c47d9a143d13f5604e5f284d69b16d8fc4",
+  "reason": "v1.2 wording-only editorial revision requested by the author for content purity; no experimental setting, data, code, result, hypothesis or analysis was changed.",
+  "pre_run_manifest": "configs/FREEZE_MANIFEST.json (historical, left byte-for-byte intact)",
+  "note": "The historical pre-run manifest hashes the original protocol wording. The current protocol wording is covered by artifacts/FINAL_MANIFEST.json and this file. All measurement code/config/sample files still match the pre-run manifest."
+}

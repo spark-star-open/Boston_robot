@@ -1,0 +1,5 @@
+coarse_stratum,n,coarse_correct_n,coarse_wrong_n,recovered_n,recovery_rate_pct_within_coarse_wrong,lost_n,plain_correct_n,plain_recall_pct
+coarse_correct_<=0.10,2,2,0,0,,0,2,100.0
+near_0.10-0.25,44,0,44,20,45.45454545454545,0,20,45.45454545454545
+mid_0.25-0.50,104,0,104,20,19.230769230769234,0,20,19.230769230769234
+far_>0.50,450,0,450,4,0.8888888888888888,0,4,0.8888888888888888

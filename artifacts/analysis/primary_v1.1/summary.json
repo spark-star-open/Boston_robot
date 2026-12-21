@@ -1,0 +1,341 @@
+{
+  "run": "artifacts\\runs\\primary_v1.1",
+  "n_cases": 600,
+  "n_scenes": 20,
+  "n_objects": 30,
+  "bootstrap_replicates": 20000,
+  "seed": 20261220,
+  "plain_vs_ppf": {
+    "n": 600,
+    "both_correct": 2,
+    "recovered_wrong_to_right": 44,
+    "lost_right_to_wrong": 0,
+    "both_wrong": 554,
+    "left_accuracy_pct": 0.33333333333333337,
+    "right_accuracy_pct": 7.666666666666666,
+    "net_risk_diff_pp": 7.333333333333333,
+    "recovery_rate_pct": 7.357859531772576,
+    "recovery_denominator_coarse_wrong": 598,
+    "loss_rate_pct": 0.0,
+    "loss_denominator_coarse_correct": 2,
+    "net_risk_diff_pp_ci95": [
+      4.5,
+      10.5
+    ],
+    "right_accuracy_pct_ci95": [
+      5.0,
+      10.666666666666668
+    ],
+    "recovery_rate_pct_ci95": [
+      4.530201342281879,
+      10.5
+    ],
+    "loss_rate_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "mcnemar_exact_two_sided_p": 1.1368683772161603e-13
+  },
+  "trimmed_vs_ppf": {
+    "n": 600,
+    "both_correct": 2,
+    "recovered_wrong_to_right": 20,
+    "lost_right_to_wrong": 0,
+    "both_wrong": 578,
+    "left_accuracy_pct": 0.33333333333333337,
+    "right_accuracy_pct": 3.6666666666666665,
+    "net_risk_diff_pp": 3.3333333333333335,
+    "recovery_rate_pct": 3.3444816053511706,
+    "recovery_denominator_coarse_wrong": 598,
+    "loss_rate_pct": 0.0,
+    "loss_denominator_coarse_correct": 2,
+    "net_risk_diff_pp_ci95": [
+      1.6666666666666667,
+      5.666666666666666
+    ],
+    "right_accuracy_pct_ci95": [
+      2.0,
+      5.833333333333333
+    ],
+    "recovery_rate_pct_ci95": [
+      1.6666666666666667,
+      5.666666666666666
+    ],
+    "loss_rate_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "mcnemar_exact_two_sided_p": 1.9073486328125e-06
+  },
+  "trimmed_vs_plain": {
+    "n": 600,
+    "both_correct": 11,
+    "recovered_wrong_to_right": 11,
+    "lost_right_to_wrong": 35,
+    "both_wrong": 543,
+    "left_accuracy_pct": 7.666666666666666,
+    "right_accuracy_pct": 3.6666666666666665,
+    "net_risk_diff_pp": -4.0,
+    "recovery_rate_pct": 1.9855595667870036,
+    "recovery_denominator_coarse_wrong": 554,
+    "loss_rate_pct": 76.08695652173914,
+    "loss_denominator_coarse_correct": 46,
+    "net_risk_diff_pp_ci95": [
+      -7.166666666666667,
+      -1.0
+    ],
+    "right_accuracy_pct_ci95": [
+      1.8333333333333333,
+      5.833333333333333
+    ],
+    "recovery_rate_pct_ci95": [
+      0.7547169811320755,
+      3.36459368993172
+    ],
+    "loss_rate_pct_ci95": [
+      60.0,
+      89.47368421052632
+    ],
+    "mcnemar_exact_two_sided_p": 0.0005355850721002753
+  },
+  "secondary_adds_plain_vs_ppf": {
+    "n": 600,
+    "both_correct": 403,
+    "recovered_wrong_to_right": 95,
+    "lost_right_to_wrong": 43,
+    "both_wrong": 59,
+    "left_accuracy_pct": 74.33333333333333,
+    "right_accuracy_pct": 83.0,
+    "net_risk_diff_pp": 8.666666666666668,
+    "recovery_rate_pct": 61.68831168831169,
+    "recovery_denominator_coarse_wrong": 154,
+    "loss_rate_pct": 9.641255605381167,
+    "loss_denominator_coarse_correct": 446,
+    "net_risk_diff_pp_ci95": [
+      5.666666666666666,
+      11.666666666666666
+    ],
+    "right_accuracy_pct_ci95": [
+      79.5,
+      86.66666666666667
+    ],
+    "recovery_rate_pct_ci95": [
+      54.437869822485204,
+      68.83116883116884
+    ],
+    "loss_rate_pct_ci95": [
+      6.843267108167771,
+      12.785388127853881
+    ],
+    "mcnemar_exact_two_sided_p": 1.1299603475746222e-05
+  },
+  "secondary_adds_trimmed_vs_ppf": {
+    "n": 600,
+    "both_correct": 441,
+    "recovered_wrong_to_right": 90,
+    "lost_right_to_wrong": 5,
+    "both_wrong": 64,
+    "left_accuracy_pct": 74.33333333333333,
+    "right_accuracy_pct": 88.5,
+    "net_risk_diff_pp": 14.166666666666666,
+    "recovery_rate_pct": 58.44155844155844,
+    "recovery_denominator_coarse_wrong": 154,
+    "loss_rate_pct": 1.1210762331838564,
+    "loss_denominator_coarse_correct": 446,
+    "net_risk_diff_pp_ci95": [
+      10.666666666666668,
+      17.666666666666668
+    ],
+    "right_accuracy_pct_ci95": [
+      84.0,
+      92.16666666666666
+    ],
+    "recovery_rate_pct_ci95": [
+      50.331125827814574,
+      66.66666666666666
+    ],
+    "loss_rate_pct_ci95": [
+      0.0,
+      3.255813953488372
+    ],
+    "mcnemar_exact_two_sided_p": 3.093195048615164e-21
+  },
+  "secondary_adds_trimmed_vs_plain": {
+    "n": 600,
+    "both_correct": 473,
+    "recovered_wrong_to_right": 58,
+    "lost_right_to_wrong": 25,
+    "both_wrong": 44,
+    "left_accuracy_pct": 83.0,
+    "right_accuracy_pct": 88.5,
+    "net_risk_diff_pp": 5.5,
+    "recovery_rate_pct": 56.86274509803921,
+    "recovery_denominator_coarse_wrong": 102,
+    "loss_rate_pct": 5.020080321285141,
+    "loss_denominator_coarse_correct": 498,
+    "net_risk_diff_pp_ci95": [
+      1.3333333333333335,
+      9.333333333333334
+    ],
+    "right_accuracy_pct_ci95": [
+      84.0,
+      92.16666666666666
+    ],
+    "recovery_rate_pct_ci95": [
+      45.19230769230769,
+      67.67676767676768
+    ],
+    "loss_rate_pct_ci95": [
+      2.708323259187621,
+      8.196803278688517
+    ],
+    "mcnemar_exact_two_sided_p": 0.0003783427631607787
+  },
+  "basin_strata": [
+    {
+      "coarse_stratum": "coarse_correct_<=0.10",
+      "n": 2,
+      "coarse_correct_n": 2,
+      "coarse_wrong_n": 0,
+      "recovered_n": 0,
+      "recovery_rate_pct_within_coarse_wrong": NaN,
+      "lost_n": 0,
+      "plain_correct_n": 2,
+      "plain_recall_pct": 100.0
+    },
+    {
+      "coarse_stratum": "near_0.10-0.25",
+      "n": 44,
+      "coarse_correct_n": 0,
+      "coarse_wrong_n": 44,
+      "recovered_n": 20,
+      "recovery_rate_pct_within_coarse_wrong": 45.45454545454545,
+      "lost_n": 0,
+      "plain_correct_n": 20,
+      "plain_recall_pct": 45.45454545454545
+    },
+    {
+      "coarse_stratum": "mid_0.25-0.50",
+      "n": 104,
+      "coarse_correct_n": 0,
+      "coarse_wrong_n": 104,
+      "recovered_n": 20,
+      "recovery_rate_pct_within_coarse_wrong": 19.230769230769234,
+      "lost_n": 0,
+      "plain_correct_n": 20,
+      "plain_recall_pct": 19.230769230769234
+    },
+    {
+      "coarse_stratum": "far_>0.50",
+      "n": 450,
+      "coarse_correct_n": 0,
+      "coarse_wrong_n": 450,
+      "recovered_n": 4,
+      "recovery_rate_pct_within_coarse_wrong": 0.8888888888888888,
+      "lost_n": 0,
+      "plain_correct_n": 4,
+      "plain_recall_pct": 0.8888888888888888
+    }
+  ],
+  "plain_residual_vs_truth": {
+    "spearman_rms_vs_mssd_at_coarse": {
+      "rho": 0.36965497126380903,
+      "p": 7.274711457967523e-21
+    },
+    "spearman_rms_vs_mssd_after_plain": {
+      "rho": 0.3931899255275708,
+      "p": 1.2788001318144381e-23
+    },
+    "spearman_delta_rms_vs_delta_mssd": {
+      "rho": -0.34422084505790285,
+      "p": 3.931737587881014e-18
+    },
+    "n_rms_down": 600,
+    "n_true_mssd_up_strict": 177,
+    "n_decoupled_rms_down_true_up": 177,
+    "decoupled_pct": 29.5,
+    "median_rms_drop_mm": 3.85366657328,
+    "median_mssd_delta_mm_all": -7.3288269752899975,
+    "median_mssd_delta_mm_among_true_up": 7.460671446500001,
+    "max_mssd_delta_mm": 124.0181185666,
+    "all_lost_had_rms_down": true,
+    "auroc_final_rms_for_plain_correct": 0.7820593313451578,
+    "auroc_initial_rms_for_ppf_correct": 0.9598662207357859,
+    "auroc_final_rms_ci95": [
+      0.7056149036283546,
+      0.8566971833584737
+    ],
+    "spearman_after_ci95": [
+      0.30324301175926927,
+      0.4814155609866015
+    ]
+  },
+  "trimmed_residual_vs_truth": {
+    "auroc_final_trim_rms_for_trimmed_correct": 0.6385655866624724,
+    "n_trim_rms_down": 516,
+    "n_trim_true_up": 171
+  },
+  "subgroups_note": "Exploratory, unadjusted; small cells and correlated instances. Not confirmatory.",
+  "exploratory_gate": {
+    "method": "Exploratory abstention-only confidence gate: one leave-one-scene-out L2 logistic regression (alpha=1, equivalent to old C=1) predicts whether the plain-ICP result is correct from GT-free inputs/diagnostics; low probability means abstain. No pose is changed.",
+    "plain_fold_identifiable": true,
+    "n_features_plain": 11,
+    "features_plain": [
+      "log_initial_rms",
+      "log_rms_drop",
+      "log_final_rms",
+      "log_final_trim_rms",
+      "log_final_median",
+      "log_final_p90",
+      "rotation_travel_deg",
+      "log_translation_travel",
+      "log_scene_points",
+      "depth_valid_fraction",
+      "continuous_symmetry"
+    ],
+    "auroc_plain_oof": 0.8498273426463663,
+    "brier_plain_oof": 0.05211919537866557,
+    "always_ppf_accuracy_pct": 0.33333333333333337,
+    "always_plain_accuracy_pct": 7.666666666666666,
+    "action_gate_with_coarse_fallback_evaluated": false,
+    "action_gate_reason": "Only a very small number of coarse poses are correct; the pre-ICP correctness classifier cannot be identified on held-out scenes. No coarse-vs-ICP action policy is claimed.",
+    "auroc_plain_oof_ci95": [
+      0.7601726023965597,
+      0.9113404378583416
+    ],
+    "at_coverage_ge_0.5": {
+      "probability_threshold": 0.02796288447902931,
+      "coverage": 0.5,
+      "n_accepted": 300,
+      "selective_accuracy": 0.13666666666666666
+    },
+    "at_coverage_ge_0.7": {
+      "probability_threshold": 0.010858002537932886,
+      "coverage": 0.7,
+      "n_accepted": 420,
+      "selective_accuracy": 0.10476190476190476
+    },
+    "at_coverage_ge_0.8": {
+      "probability_threshold": 0.0037902361991502096,
+      "coverage": 0.8,
+      "n_accepted": 480,
+      "selective_accuracy": 0.09583333333333334
+    },
+    "at_coverage_ge_0.9": {
+      "probability_threshold": 4.985715096394224e-05,
+      "coverage": 0.9,
+      "n_accepted": 540,
+      "selective_accuracy": 0.08518518518518518
+    },
+    "at_coverage_ge_1.0": {
+      "probability_threshold": 1.875303172859226e-11,
+      "coverage": 1.0,
+      "n_accepted": 600,
+      "selective_accuracy": 0.07666666666666666
+    }
+  },
+  "trimmed_vs_plain_details": {
+    "trimmed_recovered_over_plain": 11,
+    "trimmed_lost_vs_plain": 35
+  }
+}

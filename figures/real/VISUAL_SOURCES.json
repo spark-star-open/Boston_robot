@@ -1,0 +1,82 @@
+{
+  "note": "All photos are original real T-LESS images. Curated examples are for illustration, not prevalence estimates; aggregate statistics use all 600 primary cases.",
+  "sources": [
+    {
+      "type": "real_rgb_gallery",
+      "selection_note": "6 curated real frames, all belonging to the frozen primary sample; chosen for visual variety only, not for outcome-based claims.",
+      "frames": [
+        {
+          "scene_id": 3,
+          "im_id": 179,
+          "highlighted_obj_id": 8,
+          "gt_id": 1,
+          "rgb": "data/tless/test_primesense/000003/rgb/000179.png",
+          "rgb_sha256": "739fefba49b12446c34d73a5a97fd96573efa447d60c47dae152a9c8e97e35fe"
+        },
+        {
+          "scene_id": 7,
+          "im_id": 81,
+          "highlighted_obj_id": 17,
+          "gt_id": 6,
+          "rgb": "data/tless/test_primesense/000007/rgb/000081.png",
+          "rgb_sha256": "59525717c7168d89b5a491c464aefa4c01e4bdbcac70ed973cd53f4174ee277c"
+        },
+        {
+          "scene_id": 11,
+          "im_id": 106,
+          "highlighted_obj_id": 8,
+          "gt_id": 1,
+          "rgb": "data/tless/test_primesense/000011/rgb/000106.png",
+          "rgb_sha256": "9fda3d46c55308dac3da9630342cdd78b0b5a11c2e0f3f1107cd6abdb9cc7935"
+        },
+        {
+          "scene_id": 14,
+          "im_id": 181,
+          "highlighted_obj_id": 23,
+          "gt_id": 4,
+          "rgb": "data/tless/test_primesense/000014/rgb/000181.png",
+          "rgb_sha256": "842896ad70a85ed0f11b34ac5dfe08b97d665862fd56cb1807de37c0a9bd4974"
+        },
+        {
+          "scene_id": 17,
+          "im_id": 200,
+          "highlighted_obj_id": 7,
+          "gt_id": 5,
+          "rgb": "data/tless/test_primesense/000017/rgb/000200.png",
+          "rgb_sha256": "9aabdff5dbd738261f40ce2f68fe31e190b8e86fe3407b281e8912d72c9a0d96"
+        },
+        {
+          "scene_id": 20,
+          "im_id": 234,
+          "highlighted_obj_id": 2,
+          "gt_id": 8,
+          "rgb": "data/tless/test_primesense/000020/rgb/000234.png",
+          "rgb_sha256": "6ec1bbe2012e69625e5347a2b35d06907ed9c1b7a580183cd8a39b6ae5d24428"
+        }
+      ]
+    },
+    {
+      "type": "real_rgbd_inputs",
+      "case_id": "s000016_i000161_g000007_o000017",
+      "rgb": "data/tless/test_primesense/000016/rgb/000161.png",
+      "depth_valid_pixels": 21133,
+      "mask_pixels": 21262,
+      "depth_valid_fraction": 0.9939328379268177
+    },
+    {
+      "type": "real_case_recovered",
+      "case_id": "s000004_i000078_g000002_o000026",
+      "selection_note": "Primary-run recovered case with the largest normalized MSSD improvement; used to explain a successful rescue."
+    },
+    {
+      "type": "real_case_failure_trimmed_fix",
+      "case_id": "s000001_i000455_g000002_o000029",
+      "selection_note": "Primary-run case where plain ICP worsens the nearest PPF-near pose and trimmed ICP recovers below threshold; chosen for clear failure/fix mechanism."
+    },
+    {
+      "type": "real_case_failure_unfixed",
+      "case_id": "s000007_i000378_g000000_o000001",
+      "selection_note": "Primary-run near-threshold coarse pose damaged by plain ICP; trimmed improves strongly but remains 0.31 mm over threshold. Chosen to show the remaining limitation."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "s000005_i000239_g000000_o000001",
+  "comparison": "independent smoke process vs formal primary process (different output dirs, PPF detector retrained)",
+  "max_abs_pose_diff": {
+    "ppf": 0.0,
+    "plain": 0.0,
+    "trimmed": 0.0
+  },
+  "mssd_mm_diffs": {
+    "ppf": 0.0,
+    "plain": 0.0,
+    "trimmed": 0.0
+  },
+  "max_abs_plain_rms_diff_mm": 0.0
+}
