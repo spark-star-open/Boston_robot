@@ -2,7 +2,9 @@
 
 这里比较 T-LESS PrimeSense 上的候选生成、可见面配准和候选验证。主实验处理已知类别和真值可见掩码下的单实例位姿，没有训练检测器。原有单帧 CLI 保持原样。
 
-[查看研究结论与局限](RESULTS.md)　[打开离线交互报告](../results/reliability/study/REPORT.html)
+[查看研究结论与局限](RESULTS.md)　[单帧配准指南](../README.md)
+
+离线交互报告保存在本地 `results/reliability/study/REPORT.html`，未随仓库发布。
 
 ## 读结果
 

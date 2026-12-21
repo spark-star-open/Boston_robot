@@ -4,10 +4,10 @@
 
 ## 安装与运行位置
 
-在终端进入本文件夹。建议使用 Python 3 和独立虚拟环境：
+从[仓库根目录](../README.md)开始，使用 Python 3 创建独立虚拟环境。如果已经按首页说明安装了基础依赖，只需执行第一行。
 
 ```bash
-cd '/Users/spark/Documents/ChatGPT/boston robot/camera-geometry'
+cd camera-geometry
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

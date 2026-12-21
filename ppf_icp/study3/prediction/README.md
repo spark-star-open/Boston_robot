@@ -1,6 +1,8 @@
 # 方向 2 · 试跑三步后可否预测 ICP 达标？
 
-[实验报告](../../results/study3/prediction/REPORT.md) · [结果表](../../results/study3/prediction/summary.csv) · [配对区间](../../results/study3/prediction/paired.csv)
+[返回 S7 实验](../README.md) · [预测脚本](pilot.py) · [测试](test_pilot.py)
+
+实验报告 `REPORT.md`、结果表 `summary.csv` 和配对区间 `paired.csv` 位于本地 `ppf_icp/results/study3/prediction/`。
 
 ## 复现
 

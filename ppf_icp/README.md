@@ -19,11 +19,13 @@ ppf_icp/
 └── pyproject.toml
 ```
 
-数据来自给定的三个压缩包，已解压到 `data/tless/`，原始压缩包保留在下载目录。需要重新准备时，分别将 `tless_base.zip` 解压到 `data/`，将 `tless_models.zip` 和 `tless_test_primesense_bop19.zip` 解压到 `data/tless/`。
+[项目首页](../README.md) · [候选筛选实验](experiments/RESULTS.md) · [迭代预算](experiments/RESEARCH2.md) · [S7 实验](study3/README.md)
+
+数据集不随仓库发布。在 `ppf_icp/` 目录下，将 `tless_base.zip` 解压到 `data/`，将 `tless_models.zip` 和 `tless_test_primesense_bop19.zip` 解压到 `data/tless/`。
 
 ## 环境
 
-建议使用 Python 3.10–3.12。Open3D 和 OpenCV contrib 都有平台相关的二进制依赖，建议使用独立环境，避免与其他 OpenCV 包混装。
+以下命令从仓库根目录开始。建议使用 Python 3.10–3.12。Open3D 和 OpenCV contrib 都有平台相关的二进制依赖，建议使用独立环境，避免与其他 OpenCV 包混装。
 
 ```bash
 cd ppf_icp
@@ -58,7 +60,7 @@ python -m ppf_icp --data data/tless run \
 在有图形桌面的电脑上运行以下命令，会重新计算 PPF 和 ICP，不会覆盖已有结果文件：
 
 ```bash
-cd "/Users/spark/Documents/ChatGPT/boston robot/ppf_icp"
+# 在 ppf_icp/ 目录中运行
 PYTHONPATH=src .venv/bin/python -m ppf_icp --data data/tless visualize \
   --scene 1 --image 1 --object 2 --mask-index 0
 ```
