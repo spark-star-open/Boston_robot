@@ -1,0 +1,31 @@
+{
+  "protocol": "Pose-Trust IV-A v1.0",
+  "model": "yoloe-11s-seg.pt",
+  "model_sha256": "8e439445c87338b79d9ce21dec109f4621e26df67e94d26ea1a98c1e64dce3e3",
+  "text_encoder": "mobileclip_blt.ts",
+  "text_encoder_sha256": "a67804d1b0f07b8b9a20c1761ec0847f34660f5fa338ec70e8f3fce68ed95e54",
+  "weights_path": "/Users/spark/Documents/ChatGPT/weights/yoloe-11s-seg.pt",
+  "prompts": [
+    "small object",
+    "object",
+    "item",
+    "component",
+    "part",
+    "device",
+    "tool",
+    "hardware",
+    "industrial part",
+    "appliance",
+    "metal object",
+    "plastic object"
+  ],
+  "conf": 0.1,
+  "imgsz": 640,
+  "unique_images": 334,
+  "target_instances": 480,
+  "detections": 1365,
+  "elapsed_s": 336.6639738082886,
+  "python": "3.13.15",
+  "torch": "2.15.0",
+  "ultralytics": "8.4.216"
+}

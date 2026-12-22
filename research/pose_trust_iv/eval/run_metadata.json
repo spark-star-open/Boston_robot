@@ -1,0 +1,103 @@
+{
+  "protocol": "Pose-Trust IV-A v1.0",
+  "protocol_sha": "5632ef60d8f8efdaa9d38a024d491b30c83dcf1db00512dc585742499e747dd5",
+  "pre_run_commit": "96fc079cd17c630eb80ef7e16c73f5632b6494e8",
+  "pre_run_tag": "pose-trust-iv-protocol-v1",
+  "base_phase3_commit": "35fab9d308adacce8f084f4a2dd8cd922c0bdea5",
+  "branch": "research/pose-trust-iv",
+  "self_review": true,
+  "codex_quota_note": "Codex quota exhausted 21:51; user instructed self-audit; no Codex Phase IV verdict claimed.",
+  "commands": [
+    {
+      "cmd": ".venv/bin/python research/pose_trust_iv/run_detector.py --weights .../weights/yoloe-11s-seg.pt --out .../eval/detections.csv",
+      "role": "334 images x 12 prompts YOLOE detection",
+      "elapsed_s": 336.6639738082886,
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust_iv/evaluate_detection.py",
+      "role": "target recall + image-level diagnostic + gate",
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust_iv/make_figure.py",
+      "role": "figure",
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python -m pytest -q research/pose_trust_iv/tests",
+      "role": "tests",
+      "exit": 0,
+      "note": "3 passed"
+    }
+  ],
+  "detection_meta": {
+    "protocol": "Pose-Trust IV-A v1.0",
+    "model": "yoloe-11s-seg.pt",
+    "model_sha256": "8e439445c87338b79d9ce21dec109f4621e26df67e94d26ea1a98c1e64dce3e3",
+    "text_encoder": "mobileclip_blt.ts",
+    "text_encoder_sha256": "a67804d1b0f07b8b9a20c1761ec0847f34660f5fa338ec70e8f3fce68ed95e54",
+    "weights_path": "/Users/spark/Documents/ChatGPT/weights/yoloe-11s-seg.pt",
+    "prompts": [
+      "small object",
+      "object",
+      "item",
+      "component",
+      "part",
+      "device",
+      "tool",
+      "hardware",
+      "industrial part",
+      "appliance",
+      "metal object",
+      "plastic object"
+    ],
+    "conf": 0.1,
+    "imgsz": 640,
+    "unique_images": 334,
+    "target_instances": 480,
+    "detections": 1365,
+    "elapsed_s": 336.6639738082886,
+    "python": "3.13.15",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216"
+  },
+  "gate": "FAIL_STOP",
+  "union_target_recall": {
+    "0.1": 0.6125,
+    "0.3": 0.3458333333333333,
+    "0.5": 0.29375
+  },
+  "boxes_per_image": {
+    "mean": 4.086826347305389,
+    "median": 4.0,
+    "min": 0,
+    "max": 12,
+    "images_zero": 12
+  },
+  "image_level": {
+    "n_gt_instances": 2131,
+    "gt_recall_at_0.5": 0.325199436884092,
+    "proposal_precision_at_0.5": 0.6652014652014652
+  },
+  "code_sha256": {
+    "protocol.md": "5632ef60d8f8efdaa9d38a024d491b30c83dcf1db00512dc585742499e747dd5",
+    "README.md": "44aba8dd38cadac1a270eac1dcf5d12534d008c0c341787ad9e43b326dd2997f",
+    "REPORT.md": "83d1d7c40ad59901e06a775b2cafda5d37a2bbe36f7a85eca42d69a6fa1fcb12",
+    "REVIEW.md": "04611440db3fa6af2aaed143681e82d582dde2084f50cf29dfc18bf0fb3eb0f2",
+    "run_detector.py": "281e64aec32ec9f77ce0f152558ac8ed599333770694374106dbb6dfcb8b46af",
+    "evaluate_detection.py": "89d36b63a972f86520f7881042803dc61469e4f4e77bc619dba76d826826ff55",
+    "make_figure.py": "1f4216db8204c2d7efcfccd2ac07ed994ebe6f09f96814e5c650b7e64bba862c",
+    "make_manifest.py": "b81c3d37fb73699b47903fb4218f49fff8462cec6d2548cebf477650346302ca",
+    "tests/test_detection_metrics.py": "42d58535ed6838158f9cce1bb3354e9f90e90ad50171b2f44727aa92c0617d93"
+  },
+  "eval_files": [
+    "detection_by_prompt.csv",
+    "detection_image_counts.csv",
+    "detection_meta.json",
+    "detection_summary.json",
+    "detections.csv",
+    "image_detection_summary.csv",
+    "target_detection.csv"
+  ]
+}

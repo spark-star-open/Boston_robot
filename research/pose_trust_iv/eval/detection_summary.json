@@ -1,0 +1,143 @@
+{
+  "protocol": "Pose-Trust IV-A v1.0",
+  "gate": "FAIL_STOP",
+  "gate_rule": "target recall@IoU>=0.5 >= 0.50 required to proceed",
+  "target_n": 480,
+  "unique_images": 334,
+  "detections": 1365,
+  "prompts": [
+    "small object",
+    "object",
+    "item",
+    "component",
+    "part",
+    "device",
+    "tool",
+    "hardware",
+    "industrial part",
+    "appliance",
+    "metal object",
+    "plastic object"
+  ],
+  "union_target_recall": {
+    "0.1": 0.6125,
+    "0.3": 0.3458333333333333,
+    "0.5": 0.29375
+  },
+  "union_best_iou": {
+    "mean": 0.33536240594075367,
+    "median": 0.16004993149044616,
+    "min": 0.0,
+    "max": 0.991034009369457
+  },
+  "boxes_per_image": {
+    "mean": 4.086826347305389,
+    "median": 4.0,
+    "min": 0,
+    "max": 12,
+    "images_zero": 12
+  },
+  "image_level": {
+    "n_gt_instances": 2131,
+    "gt_recall_at_0.5": 0.325199436884092,
+    "proposal_precision_at_0.5": 0.6652014652014652
+  },
+  "per_prompt": [
+    {
+      "prompt": "small object",
+      "target_recall_0.1": 0.14791666666666667,
+      "target_recall_0.3": 0.10208333333333333,
+      "target_recall_0.5": 0.09583333333333334,
+      "mean_best_iou": 0.09984766703366534,
+      "n_detection_boxes": 333
+    },
+    {
+      "prompt": "object",
+      "target_recall_0.1": 0.0,
+      "target_recall_0.3": 0.0,
+      "target_recall_0.5": 0.0,
+      "mean_best_iou": 0.0,
+      "n_detection_boxes": 0
+    },
+    {
+      "prompt": "item",
+      "target_recall_0.1": 0.0,
+      "target_recall_0.3": 0.0,
+      "target_recall_0.5": 0.0,
+      "mean_best_iou": 0.0,
+      "n_detection_boxes": 0
+    },
+    {
+      "prompt": "component",
+      "target_recall_0.1": 0.020833333333333332,
+      "target_recall_0.3": 0.014583333333333334,
+      "target_recall_0.5": 0.010416666666666666,
+      "mean_best_iou": 0.014072864334408911,
+      "n_detection_boxes": 41
+    },
+    {
+      "prompt": "part",
+      "target_recall_0.1": 0.0,
+      "target_recall_0.3": 0.0,
+      "target_recall_0.5": 0.0,
+      "mean_best_iou": 0.0,
+      "n_detection_boxes": 0
+    },
+    {
+      "prompt": "device",
+      "target_recall_0.1": 0.3229166666666667,
+      "target_recall_0.3": 0.16666666666666666,
+      "target_recall_0.5": 0.13958333333333334,
+      "mean_best_iou": 0.17163365826197727,
+      "n_detection_boxes": 514
+    },
+    {
+      "prompt": "tool",
+      "target_recall_0.1": 0.0,
+      "target_recall_0.3": 0.0,
+      "target_recall_0.5": 0.0,
+      "mean_best_iou": 0.0,
+      "n_detection_boxes": 0
+    },
+    {
+      "prompt": "hardware",
+      "target_recall_0.1": 0.2833333333333333,
+      "target_recall_0.3": 0.06666666666666667,
+      "target_recall_0.5": 0.041666666666666664,
+      "mean_best_iou": 0.08807730754872901,
+      "n_detection_boxes": 189
+    },
+    {
+      "prompt": "industrial part",
+      "target_recall_0.1": 0.058333333333333334,
+      "target_recall_0.3": 0.008333333333333333,
+      "target_recall_0.5": 0.00625,
+      "mean_best_iou": 0.01502093742917217,
+      "n_detection_boxes": 37
+    },
+    {
+      "prompt": "appliance",
+      "target_recall_0.1": 0.01875,
+      "target_recall_0.3": 0.004166666666666667,
+      "target_recall_0.5": 0.004166666666666667,
+      "mean_best_iou": 0.007014163191116736,
+      "n_detection_boxes": 28
+    },
+    {
+      "prompt": "metal object",
+      "target_recall_0.1": 0.03958333333333333,
+      "target_recall_0.3": 0.025,
+      "target_recall_0.5": 0.022916666666666665,
+      "mean_best_iou": 0.02447496688960853,
+      "n_detection_boxes": 62
+    },
+    {
+      "prompt": "plastic object",
+      "target_recall_0.1": 0.10625,
+      "target_recall_0.3": 0.08541666666666667,
+      "target_recall_0.5": 0.07916666666666666,
+      "mean_best_iou": 0.07657587252751571,
+      "n_detection_boxes": 161
+    }
+  ]
+}
