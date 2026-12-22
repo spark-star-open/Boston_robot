@@ -100,11 +100,14 @@ def main():
         if sha != r["mask_sha256"]: merror.append((r["key"], "mask_sha"))
         m = cv2.imread(str(p), cv2.IMREAD_UNCHANGED) > 0
         if int(m.sum()) != int(float(r["pred_area"])): merror.append((r["key"], "pred_area", int(m.sum()), r["pred_area"]))
-        if (r["mask_missing"] == "1") != (r["mask_empty"] == "1" and False):
-            pass
         if r["mask_missing"] not in ("0", "1") or r["mask_empty"] not in ("0", "1"):
             merror.append((r["key"], "missing_flag"))
         if r["mask_missing"] == "1" and r["mask_empty"] == "1": merror.append((r["key"], "missing_and_empty"))
+        if r["mask_missing"] == "1" and m.sum() != 0: merror.append((r["key"], "missing_but_nonzero"))
+        # mask shape must match the depth image for this instance
+        dpath = ROOT / "ppf_icp/data/tless" / f"test_primesense/{int(r['scene']):06}/depth/{int(expected[r['key']]['i']):06}.png"
+        dep = cv2.imread(str(dpath), cv2.IMREAD_UNCHANGED)
+        if dep is None or m.shape != dep.shape: merror.append((r["key"], "mask_shape"))
         if r["mask_missing"] == "0" and m.sum() == 0 and r["mask_empty"] != "1": merror.append((r["key"], "empty_flag"))
         if r["mask_missing"] == "0" and m.sum() > 0 and r["mask_empty"] != "0": merror.append((r["key"], "empty_flag2"))
     d = {"ok": not problems and not mism2 and not merror,

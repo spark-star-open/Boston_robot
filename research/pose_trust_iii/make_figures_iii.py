@@ -20,8 +20,8 @@ def curves():
     rows = list(csv.DictReader((E / "predmask_C_scores.csv").open()))
     b = list(csv.DictReader((E / "gt_control_scores.csv").open()))
     def vals(rs):
-        v = [(float(r["score"]), int(r["hit"])) for r in rs if r["rank"] not in ("", "None")]
-        v.sort(key=lambda x: (-x[0], x[1]))
+        v = [(float(r["score"]), int(r["hit"]), r["key"]) for r in rs if r["rank"] not in ("", "None")]
+        v.sort(key=lambda x: (-x[0], x[2]))
         y = np.array([x[1] for x in v]); k = np.arange(1, len(y)+1)
         return k / 480, np.cumsum(1 - y) / k
     return vals(b), vals(rows)

@@ -1,0 +1,157 @@
+{
+  "protocol": "Pose-Trust III v1.1",
+  "protocol_sha256": "bc70f930b975704732121c6fcb2af987f8dfe95bd0665d64a83a87c3fb54e93e",
+  "pre_run_commit": "7ac33fd82fa7f6babfaafbe89ddfb0112a32b21a",
+  "pre_run_tag": "pose-trust-iii-protocol-v1",
+  "phase2_base_commit": "b077d356ef9b5d3c5a1757c1293110b820caac53",
+  "commands": [
+    {
+      "cmd": ".venv/bin/python research/pose_trust_iii/segment_masks.py",
+      "role": "MobileSAM 480 masks (oracle GT visible-mask bbox prompt)",
+      "started_local": "after 21:30:36",
+      "ended_local": "21:34:27",
+      "elapsed_s": 221.022803068161,
+      "exit": 0
+    },
+    {
+      "cmd": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ppf_icp/.venv/bin/python research/pose_trust_iii/run_predmask.py --source gt --workers 6",
+      "role": "480 GT-mask control predictions",
+      "ended_local": "21:33:30",
+      "elapsed_s": 128.3,
+      "exit": 0
+    },
+    {
+      "cmd": "...run_predmask.py --source pred --workers 6",
+      "role": "480 predicted-mask predictions",
+      "started_local": "after 21:34:27",
+      "ended_local": "21:36:00",
+      "elapsed_s": 87.9,
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust_iii/validate_predmask.py",
+      "role": "hard validation (GT control vs Phase II clean; masks SHA/area; pred rows)",
+      "ended_local": "21:36:03",
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust_iii/evaluate_predmask.py",
+      "role": "frozen tau metrics, transitions, paired scene bootstrap",
+      "exit": 0,
+      "note": "post-run point table export; same metrics"
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust_iii/make_figures_iii.py",
+      "role": "figures",
+      "exit": 0
+    },
+    {
+      "cmd": "ppf_icp/.venv/bin/python -m pytest -q research/pose_trust_iii/tests",
+      "role": "tests",
+      "exit": 0,
+      "note": "8 passed"
+    }
+  ],
+  "environments": {
+    "root": {
+      "python": "3.13.15",
+      "torch": "2.15.0",
+      "ultralytics": "8.4.216",
+      "opencv": "4.14.0",
+      "numpy": "2.5.5"
+    },
+    "root_extra": {
+      "torchvision": "0.29.2",
+      "torch_threads_after_first_call": 8,
+      "conf": 0.25,
+      "imgsz": 1024,
+      "mask_threshold": 0.0
+    },
+    "pose": {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "opencv": "4.14.0",
+      "open3d": "0.19.0",
+      "thread_env": "OMP/OPENBLAS/MKL/VECLIB=1 during run_predmask"
+    }
+  },
+  "model": {
+    "model_path": "/Users/spark/Documents/ChatGPT/weights/mobile_sam.pt",
+    "model_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobile_sam.pt",
+    "model_sha256": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+    "runtime": {
+      "python": "3.13.15",
+      "torch": "2.15.0",
+      "ultralytics": "8.4.216",
+      "opencv": "4.14.0",
+      "numpy": "2.5.5"
+    },
+    "actual_after_first_call": {
+      "conf": 0.25,
+      "imgsz": 1024,
+      "torch_threads": 8,
+      "model_mask_threshold": 0.0
+    },
+    "protocol": "Pose-Trust III v1.1",
+    "n": 480,
+    "elapsed_s": 221.022803068161
+  },
+  "validation": {
+    "ok": true,
+    "arm_problems": [],
+    "baseline_control_mismatch_count": 0,
+    "baseline_control_examples": [],
+    "max_abs_score_diff": 0.0,
+    "max_abs_mssd_diff": 0.0,
+    "mask_file_problem_count": 0,
+    "mask_file_problems": [],
+    "expected_n": 480,
+    "gt_control_n": 480,
+    "pred_n": 480,
+    "mask_quality_n": 480,
+    "rule": "GT control equals Phase II clean_predictor_scores: keys/selected/rank/stage/hit exact; finite score<1e-9 mssd<1e-6; empty fields exact; all mask files sha/area valid"
+  },
+  "code_sha256": {
+    "protocol.md": "bc70f930b975704732121c6fcb2af987f8dfe95bd0665d64a83a87c3fb54e93e",
+    "README.md": "62786326222225e1fdd1dd93209a26318a8efd7e318eb15c1413169e2a5aae1b",
+    "REPORT.md": "d025c51bffbf75c175cc8532a71cbd98b61787258d52207a97cb368ca3fabd57",
+    "REVIEW.md": "5afc412a5a6c6f6a326515bb315be1b6025bf63e3ba443a4f3b2332d1ea04537",
+    "PROTOCOL_CHANGES.md": "d992eaa1ce14e8ed74017029e2784673e555bf7312154369a483be2a47105bed",
+    "APPROVAL.md": "c6cb9b991ac19bccf643e68f1ba6074a0e51eb9bf18012a4f6274b9ba2e7809c",
+    "segment_masks.py": "f1f7e60b5d5ba59cb9af89b12de7f57f888dd8ad347c94ebf09c33a68e127fa1",
+    "run_predmask.py": "f70b9b0c842d48404284819ed3ec49bffb20cef38a7f2f4ea34d4dee2563afdf",
+    "validate_predmask.py": "f18d313e23ae4ef33d30aac554423f5ea3d4c9b3e540f71fe3940b7f1793f69b",
+    "evaluate_predmask.py": "3111ccafabbd1ba96dd1a1821f599c1a2061726987ef4e94973dd409ce36cf37",
+    "make_figures_iii.py": "9dc12e74e0af8c4ddcbfbb216109cd2149432404f63d12b4f9d1974a2dd340f7",
+    "make_manifest.py": "c40890f7433e8e83816b4a95a7d24df00aedc57ebb928da6750d56ea2a67a1f3",
+    "tests/test_segment.py": "09a6337cd0cb8c5f1c6d092a2b34312fa226a5f9399d2c51eb6ff0ab57e4d8ba",
+    "tests/test_eval_predmask.py": "57323be5608e069edf3153e550ff893f7838212b18a54f80a32fb1fe39286fa1",
+    "tests/test_no_gt_selection.py": "824856edd06dbf0a8a7cb8ff8472c8d09a683b6313a3df64a86815bc6b3bb73f"
+  },
+  "eval_files": [
+    "README.md",
+    "gt_control_scores.csv",
+    "mask_generation_meta.json",
+    "mask_quality.csv",
+    "mask_quality_summary.csv",
+    "predmask_C_scores.csv",
+    "predmask_bootstrap_summary.csv",
+    "predmask_by_scene.csv",
+    "predmask_contrasts.csv",
+    "predmask_hit2x2.csv",
+    "predmask_point_contrasts.csv",
+    "predmask_results.json",
+    "predmask_summary.csv",
+    "predmask_transitions.csv",
+    "predmask_validation.json",
+    "run_metadata.json"
+  ],
+  "audit": {
+    "protocol_pre_run": "Codex APPROVE v1.1",
+    "independent_subagent": "numeric all reproduced; AUDIT_ISSUES (branch state, provenance note, validator no-op) fixed; no result changes",
+    "codex_result_audit_1": "REQUEST_CHANGES (only R1 point label −14.00, R2 significance wording; all data/statistics/leakage PASS)",
+    "codex_result_audit_2": "re-review attempted 21:51 CST; usage limit reset Dec 23 00:11; no new verdict claimed"
+  },
+  "branch_at_results_commit": "research/pose-trust-iii",
+  "hash_scope": "final result-snapshot code/docs; pre-run snapshot is tag 7ac33fd / manifest/SHA256SUMS.txt"
+}

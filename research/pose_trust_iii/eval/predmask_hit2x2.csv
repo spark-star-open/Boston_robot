@@ -1,0 +1,5 @@
+cell,count
+both_hit,176
+gt_only,54
+pred_only,40
+both_miss,210

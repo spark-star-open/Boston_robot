@@ -1,0 +1,10 @@
+transition,count
+accepted_correct -> accepted_correct,97
+accepted_correct -> accepted_wrong,8
+accepted_correct -> rejected,18
+accepted_wrong -> accepted_correct,3
+accepted_wrong -> accepted_wrong,15
+accepted_wrong -> rejected,4
+rejected -> accepted_correct,16
+rejected -> accepted_wrong,1
+rejected -> rejected,318

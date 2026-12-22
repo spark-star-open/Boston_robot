@@ -1,0 +1,11 @@
+metric,point
+delta_risk_pp,1.9704433497536948
+delta_coverage_pp,-1.041666666666663
+delta_auroc_all,0.0038916922851706115
+delta_auroc_outputs,0.008844948093329252
+delta_coverage_output_pp,-1.7710309930423773
+delta_precision_pp,-1.9704433497536922
+delta_wrong_per480,2.0
+delta_hits_per480,-14.0
+delta_hits,-14
+delta_outputs,11

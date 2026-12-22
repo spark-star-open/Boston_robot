@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "arm_problems": [],
+  "baseline_control_mismatch_count": 0,
+  "baseline_control_examples": [],
+  "max_abs_score_diff": 0.0,
+  "max_abs_mssd_diff": 0.0,
+  "mask_file_problem_count": 0,
+  "mask_file_problems": [],
+  "expected_n": 480,
+  "gt_control_n": 480,
+  "pred_n": 480,
+  "mask_quality_n": 480,
+  "rule": "GT control equals Phase II clean_predictor_scores: keys/selected/rank/stage/hit exact; finite score<1e-9 mssd<1e-6; empty fields exact; all mask files sha/area valid"
+}

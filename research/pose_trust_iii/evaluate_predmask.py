@@ -199,6 +199,7 @@ def main():
         ("delta_coverage_output_pp", None if m_pred["coverage_output_conditioned"] is None or m_gt["coverage_output_conditioned"] is None else 100*(m_pred["coverage_output_conditioned"] - m_gt["coverage_output_conditioned"])),
         ("delta_precision_pp", None if m_pred["precision"] is None or m_gt["precision"] is None else 100*(m_pred["precision"] - m_gt["precision"])),
         ("delta_wrong_per480", m_pred["wrong_per_480"] - m_gt["wrong_per_480"]),
+        ("delta_hits_per480", m_pred["hits_per_480"] - m_gt["hits_per_480"]),
         ("delta_hits", m_pred["hits"] - m_gt["hits"]),
         ("delta_outputs", m_pred["outputs"] - m_gt["outputs"]),
     ]: pt[name] = val
@@ -223,6 +224,9 @@ def main():
                 w.writerow({"metric": name, "point": val, "boot_mean": b["mean"],
                             "ci95_lo": b["ci95"][0], "ci95_hi": b["ci95"][1],
                             "valid": b["valid"], "invalid": b["invalid"]})
+    with (out / "predmask_point_contrasts.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["metric", "point"]); w.writeheader()
+        for name, val in pt.items(): w.writerow({"metric": name, "point": val})
     with (out / "predmask_bootstrap_summary.csv").open("w", newline="", encoding="utf-8") as f:
         fields = ["arm", "metric", "mean", "ci95_lo", "ci95_hi", "valid", "invalid"]
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader()

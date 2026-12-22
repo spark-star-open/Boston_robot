@@ -1,0 +1,21 @@
+{
+  "model_path": "/Users/spark/Documents/ChatGPT/weights/mobile_sam.pt",
+  "model_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobile_sam.pt",
+  "model_sha256": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+  "runtime": {
+    "python": "3.13.15",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.216",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5"
+  },
+  "actual_after_first_call": {
+    "conf": 0.25,
+    "imgsz": 1024,
+    "torch_threads": 8,
+    "model_mask_threshold": 0.0
+  },
+  "protocol": "Pose-Trust III v1.1",
+  "n": 480,
+  "elapsed_s": 221.022803068161
+}
