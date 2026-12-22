@@ -1,0 +1,76 @@
+{
+  "protocol_sha256": "5632ef60d8f8efdaa9d38a024d491b30c83dcf1db00512dc585742499e747dd5",
+  "phase3_base_commit": "35fab9d308adacce8f084f4a2dd8cd922c0bdea5",
+  "inputs": {
+    "protocol": {
+      "path": "research/pose_trust_iv/protocol.md",
+      "sha256": "5632ef60d8f8efdaa9d38a024d491b30c83dcf1db00512dc585742499e747dd5",
+      "bytes": 4793
+    },
+    "splits": {
+      "path": "ppf_icp/results/reliability/splits.json",
+      "sha256": "ad9c3f2b1f5bed9a0bb70325c775d6c0a358263283e465f7457c4b3737dea2b9",
+      "bytes": 69883
+    },
+    "phase3_oracle_report": {
+      "path": "research/pose_trust_iii/REPORT.md",
+      "sha256": "d025c51bffbf75c175cc8532a71cbd98b61787258d52207a97cb368ca3fabd57",
+      "bytes": 10931
+    },
+    "phase3_clean": {
+      "path": "research/pose_trust_iii/eval/predmask_C_scores.csv",
+      "sha256": "820896d48a690f642bbd5e00f2a5d2786645c5c360ccac150c13c3dc8810747c",
+      "bytes": 53578
+    },
+    "tless_manifest": {
+      "path": "research/pose_trust_iii/manifest/tless_manifest.json",
+      "sha256": "ab7dfbcf9cebc26701e3c73b96ac06e660d81e429eae6e0f0cafe6daf05000bc",
+      "bytes": 675
+    }
+  },
+  "models": {
+    "yoloe": {
+      "path_at_run": "/private/tmp/weights/yoloe-11s-seg.pt",
+      "sha256": "8e439445c87338b79d9ce21dec109f4621e26df67e94d26ea1a98c1e64dce3e3"
+    },
+    "mobileclip": {
+      "path_at_run": "/private/tmp/weights/mobileclip_blt.ts",
+      "sha256": "a67804d1b0f07b8b9a20c1761ec0847f34660f5fa338ec70e8f3fce68ed95e54"
+    }
+  },
+  "prompts": [
+    "small object",
+    "object",
+    "item",
+    "component",
+    "part",
+    "device",
+    "tool",
+    "hardware",
+    "industrial part",
+    "appliance",
+    "metal object",
+    "plastic object"
+  ],
+  "pilot_disclosure": "12-prompt set came from a 20-image exploratory pilot in the same test split; formal 480 target eval is not independent; no prompt tuned after 480. Gate: target recall@IoU>=0.5 must be >=0.50.",
+  "planned_test": {
+    "targets": 480,
+    "unique_images": 334,
+    "scenes": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "objects": 20
+  },
+  "self_review": "User instructed self-audit after Codex usage limit at 21:51; no Codex PhaseIV approval claimed."
+}
