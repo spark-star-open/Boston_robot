@@ -16,3 +16,7 @@ Independent subagent (`independent-audit-ii`) reproduced all C/D numeric results
 - `run_stress_c.py` loaded `gt` via `frame()` before selection; changed selection to read `observation()` (depth/mask/K only), load GT via `frame()` strictly after chosen pose; predictor-clean likewise;
 - `validate_stress.py` now asserts empty `score` for no-output, 480 unique clean keys and key-set equality; report wording changed to "risk point estimate did not increase, all CIs cross 0".
 After these edits, D was rerun with the final code to separate files and compared field-by-field (all non-timing fields equal): stress 2,400 rows max |Δscore|=0, max |ΔMSSD|=0, all selected/rank/stage/hit equal; clean 480 rows score/mssd max diff 0. Validation and tests were rerun; all pass. `eval/post_audit_recheck.json` records this.
+
+## Post-result Codex audit and auxiliary fix
+
+Codex result-stage audit was retried after the quota reset and returned **FINAL_REVIEW_PASS** (for the 87e9fc4 exploratory main results and protocol compliance). Non-blocking notes included normalizing the auxiliary `wrong_per480` bootstrap by each draw's actual request count rather than raw W. This was fixed in `evaluate_stress.py`; affected bootstrap/contrast CSV fields were regenerated and audited; main risk/coverage/AUROC and conclusions unchanged. Added an unequal-scene-size regression test; tests now 8 passed. Other notes (key-based alignment and minor validator/README wording) were reviewed: the bootstrap uses key-indexed arrays; README uses fresh output paths for re-runs.

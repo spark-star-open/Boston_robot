@@ -88,7 +88,8 @@ def bootstrap_all(rows, n_boot=B, seed=SEED):
         for c in conds:
             A = int(acc[c][sel_idx].sum()); W = int((acc[c][sel_idx] & ~ys[c][sel_idx]).sum())
             cov[c][b] = A / nsum
-            wrong[c][b] = W
+            # normalize by this draw's request count for the per-480 auxiliary statistic
+            wrong[c][b] = 480.0 * W / nsum
             if A > 0: risk[c][b] = W / A
             yb = ys[c][sel_idx]; sb = sc[c][sel_idx]
             if yb.sum() > 0 and yb.sum() < len(yb): au[c][b] = auroc(yb, sb)

@@ -29,6 +29,8 @@ ppf_icp/.venv/bin/python research/pose_trust_ii/evaluate_stress.py
 ppf_icp/.venv/bin/python research/pose_trust_ii/make_figures_ii.py
 ```
 
+**已有 CSV 时重跑**：`run_stress_c.py` 会拒绝覆盖现有输出；复现时请指定新的 `--out`（例如 `eval/rerun_158/stress_C_scores.csv`），或在独立 worktree 中运行，不要覆盖 `eval/` 的正式结果。`evaluate_stress.py` 从 `eval/stress_C_scores.csv` 读取。
+
 **硬验证失败即停**：不放宽容差、不评价、不重挑阈值。同精度不一致（stress重跑 vs 旧 preselection_decisions；Predictor clean vs PhaseI test）触发 `validate_stress.py` exit 1。跨精度差异只报告。
 
 ## 文件

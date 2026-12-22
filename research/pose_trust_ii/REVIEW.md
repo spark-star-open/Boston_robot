@@ -11,7 +11,9 @@
 - After fixes, reran D main (2,400; 202.9 s) and clean (480; 76.0 s) with final code: all non-timing fields identical (max |Δscore|=0, max |ΔMSSD|=0), validation passed, tests 7 passed. **Final subagent verdict: AUDIT_PASS.**
 
 ## Codex result-stage audit
-Attempted after results at 17:51 CST; ChatGPT/Codex returned usage limit reset at **19:09 CST**. Therefore **no Codex result-stage verdict is claimed in this record**, and no final `FINAL_REVIEW_PASS` is fabricated. The pre-run protocol was Codex-approved before the run; independent subagent audit passed after numerical and protocol-compliance checks.
+- First attempt at 17:51 CST hit the ChatGPT usage limit (reset 19:09).
+- **Retry at 21:02 CST completed: `FINAL_REVIEW_PASS`** for the exploratory main results and protocol compliance of `87e9fc4`. Full prompt/log: `/Users/spark/Documents/ChatGPT/codex_calls_2026-12-22/` (`codex_ii_result_audit_prompt_v2.txt`, `codex_ii_result_audit_out_2.txt`).
+- Non-blocking notes: (a) auxiliary `wrong_per480` bootstrap should normalize by each draw's actual request count (was raw W; main risk/coverage/AUROC CIs unaffected) — fixed after the verdict and covered by an unequal-scene-size test; (b) bootstrap pairing depends on key alignment (code already indexes by key; suggestion to add a shuffled-row test); (c) minor validator/README re-run wording. The post-verdict auxiliary fix is in the follow-up docs/results commit; main conclusions unchanged.
 
 ## Scope caveats
 Post-hoc on previously examined T-LESS; not independent validation; C not a distribution-free/conformal guarantee; D uses artificial GT-mask/depth perturbations (not predicted masks); one drop30 seed; 480 main-test subset. See REPORT.md and PROTOCOL_CHANGES.md.

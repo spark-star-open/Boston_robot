@@ -44,3 +44,19 @@ def test_bootstrap_smoke_paired_scenes_and_shapes():
     for c in conds:
         assert len(b[c]["risk"]["ci95"])==2
     assert "delta_risk_pp" in b["erode2"]["contrasts"]
+
+
+def test_bootstrap_wrong_per480_is_normalized_for_unequal_scene_sizes():
+    # scene 4 has 2 rows, scene 5 has 3 rows; resampled requests n != 480.
+    # All outputs accepted and wrong: per-480 count must be 480 in every draw, not raw n.
+    conds=["clean","erode2","dilate2","right3","drop30"]
+    rows=[]
+    for c in conds:
+        for s,n in ((4,2),(5,3)):
+            for j in range(n):
+                rows.append({"condition":c,"key":f"{s:02d}_{j:04d}_00","scene":str(s),"object":"1",
+                             "rank":"1","stage":"robust","score":"0.9","mssd":"1","hit":"0",
+                             "n_ppf":"1","seconds":"0"})
+    b=bootstrap_all(rows,n_boot=20,seed=1)
+    for c in conds:
+        assert abs(b[c]["wrong_per480"]["mean"] - 480.0) < 1e-9

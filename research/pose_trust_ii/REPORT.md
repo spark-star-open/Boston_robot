@@ -1,6 +1,6 @@
 # Pose-Trust II — 交叉拟合风险目标阈值与掩码/深度压力迁移
 
-**状态**：post-hoc 探索性 follow-up（2026-12-22），**不是独立验证**；数据已在 Phase I 看过。协议 v1.1 经 Codex 两轮审稿（v1.0 REVISE → v1.1 APPROVE），预注册于 `research/pose-trust-ii` 的 commit `135bd5e`（tag `pose-trust-ii-protocol-v1`），之后才运行 C/D。Phase I 的 `research/pose-trust@d821575`、标签、结果和 main 均未改动。数值与协议合规性由独立子代理复核，审计问题修正后 **AUDIT_PASS**；Codex 结果后审计因用量限制未完成（详见 [REVIEW.md](REVIEW.md)）。
+**状态**：post-hoc 探索性 follow-up（2026-12-22），**不是独立验证**；数据已在 Phase I 看过。协议 v1.1 经 Codex 两轮审稿（v1.0 REVISE → v1.1 APPROVE），预注册于 `research/pose-trust-ii` 的 commit `135bd5e`（tag `pose-trust-ii-protocol-v1`），之后才运行 C/D。Phase I 的 `research/pose-trust@d821575`、标签、结果和 main 均未改动。数值与协议合规性由独立子代理复核，审计问题修正后 **AUDIT_PASS**；Codex 结果后审计（额度恢复后重试）为 **FINAL_REVIEW_PASS**，其 1 条非阻断的单位修正已应用到附属 bootstrap 表（主结果不变；详见 [REVIEW.md](REVIEW.md)）。
 
 **一句话结果**：在 6,085 条历史 C 请求上，用其他场景选“达到目标风险”的阈值**不提供风险保证**——四个目标 α=5/10/15/20% 的 pooled held-out 风险为 **6.80/10.22/15.26/20.39%**，全部略高于目标；但覆盖率为 **12.1/52.9/65.7/73.8%**，比固定 τ\*（38.82% coverage、7.03% risk）在 α≥10% 时覆盖更多而风险也更高。在 480 个主测试实例的 GT mask/深度人工扰动上，冻结 τ\* 的**风险点估计未升高（所有 Δrisk 的 95%CI 跨 0）**：clean 15.17%，四个 stress 条件 12.40–14.63%，但 dilate2/right3 的覆盖明显下降；AUROC 仍约 0.899–0.919。
 
@@ -81,8 +81,8 @@
 - **协议**：`protocol.md` SHA256 `0559afb5afa1c4f02458007d126e99ab346da1f62f581562e329dcbd57b73423`；预注册 commit `135bd5e`，tag `pose-trust-ii-protocol-v1`；Codex APPROVE（v1.0 先 REVISE）。
 - **C 防泄漏**：`tests/test_calibration.py` 覆盖 **17 场景 × 4 α = 68 折**：把该折所有 held-out `hit` 置空后重新调用 `fit_fold`，断言 threshold/fallback 与**逐 key 接受向量**都不变；另有整数边界（20 接受/1 错误刚好 5% 可行）、ties、无可行 fallback、dev 排除。
 - **D 防泄漏/完整性**：选候选路径用 `predict.observation()` 只读 depth/mask/K，**GT 仅在选择后**才由 `frame()` 读取；`validate_stress.py` 先验证 5×480 唯一、空 score/无输出一致性、`selected/rank/stage/hit` 与 MSSD，再验证 Predictor 原精度 clean 480 个唯一 key 的 selected/rank/stage/hit/score/mssd 与 Phase I 一致；通过后才允许 `evaluate_stress.py`。`tests/test_stress_rules.py` 是指标/bootstrap smoke tests；完整选择语义由 2,400 条与旧 stress outcomes 的零 mismatch 验证。
-- **测试**：`ppf_icp/.venv/bin/python -m pytest -q research/pose_trust_ii/tests` → **7 passed**。
-- **实测运行**：C 约 1 s；D main 2,400 条用时约 **203 s**（6 workers；审计修正后重跑并逐字段一致）；原精度 clean 480 条约 **82 s**；`evaluate_stress.py`（含 10,000 bootstrap）约几秒；输入 manifest/环境见 `manifest/sources.json`（Python 3.12.14、NumPy 2.5.5、OpenCV 4.14.0、Open3D 0.19.0、SciPy 1.18.1）。
+- **测试**：`ppf_icp/.venv/bin/python -m pytest -q research/pose_trust_ii/tests` → **8 passed**。
+- **实测运行**：C 约 1 s；D main 2,400 条用时约 **203 s**（6 workers；审计修正后重跑并逐字段一致）；原精度 clean 480 条首次约 **82 s**、最终重跑约 **76 s**；`evaluate_stress.py`（含 10,000 bootstrap）约几秒；输入 manifest/环境见 `manifest/sources.json`（Python 3.12.14、NumPy 2.5.5、OpenCV 4.14.0、Open3D 0.19.0、SciPy 1.18.1）。
 - **旧结果未改**：`research/pose_trust/` 仍为 `d821575` 的内容；本分支 `research/pose-trust-ii` 新目录只有 `research/pose_trust_ii/`。复现命令见 [README.md](README.md)。
 
 **关键文件**：`eval/calibration_summary.csv`、`calibration_thresholds.csv`、`stress_C_scores.csv`、`stress_summary.csv`、`stress_bootstrap_summary.csv`、`stress_contrasts.csv`、`stress_results.json`、`stress_validation.json`、`clean_precision_validation.json`、`clean_precision_compare.json`。图：`figures/calibration.png`、`stress_risk_coverage.png`、`stress_per_scene.png`。

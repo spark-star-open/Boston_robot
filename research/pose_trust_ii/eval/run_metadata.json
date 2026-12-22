@@ -80,24 +80,25 @@
     {
       "cmd": "validate_stress.py ; evaluate_stress.py ; pytest -q research/pose_trust_ii/tests",
       "role": "post-audit reruns (all pass; 7 tests)",
-      "exit": 0
+      "exit": 0,
+      "note": "8 passed after post-audit auxiliary bootstrap normalization fix"
     }
   ],
   "code_sha256": {
     "protocol.md": "0559afb5afa1c4f02458007d126e99ab346da1f62f581562e329dcbd57b73423",
-    "README.md": "346e71735502fa4e9ad9d2f6737406c7b039fba6403fe4a2eeb6d9f459f1e250",
-    "REPORT.md": "e059e4f25bb1d52ff765c0897f6f61fb707e326b8c318475e1c9796fed83bf45",
-    "REVIEW.md": "828d8796202e0625f2eac7a6c10ad613d9a1689ba8eb92a3b15ef0ced294f2bc",
-    "PROTOCOL_CHANGES.md": "0f43c9591d6af49aab75cede3addd665ee7140fc9a1932c1b6283c912a13e342",
+    "README.md": "2fe51c6c7d0e27f7ec821c820636bfa3d49c3c9eaff7e60529dc2cb9cf2939ae",
+    "REPORT.md": "2deb97896ccf47b84c80f9ba3758727810b425249933ac133d2a86da332352cd",
+    "REVIEW.md": "01dd55561bb09244e349be4e988e9f4f06ba33d291c3763aec7057b590fec761",
+    "PROTOCOL_CHANGES.md": "5a4c07c85440ac5e973fa810507cbb742992aa0f0907442bb4f15531a57a2ac5",
     "APPROVAL.md": "7d8beae8ff87e38da5a4adf78196dcfc762152ec7c101c926ace4333c02a45c0",
     "evaluate_calibration.py": "0e96374db065c496400e225d2898d05b004c53969c230e1e389a9d89a93e5bce",
     "run_stress_c.py": "7127423166791a06e33c1e2ab84579273678f4e50125b1c0f34f588d373345c4",
     "validate_stress.py": "0160a1e5dc575a766cd7d053534b5d9fa62bfc7483c6bb443e8c88730b000dc3",
-    "evaluate_stress.py": "c9eb784e84d276d6ebc708a127103f47e27bde2e42fad936a437cf1bee0841a1",
+    "evaluate_stress.py": "3b41dd821c0c589513a045e4d98c3938d6e77dd72be0c25c846e185a82048746",
     "make_figures_ii.py": "d328ef2242e89aa77495747cb63cb7daf790df7a164e0e635b3fbf913b5fee1f",
     "make_manifest.py": "63540e88924516ae6d375735ba4c67686a23ccd196585d6f62a771da7ab5cfcb",
     "tests/test_calibration.py": "b048b7fca3a21189cbf8004b1a307a07825df2d5b7b8af94e5e767997c120a15",
-    "tests/test_stress_rules.py": "ddc107b297d8a11402cd3670436cbfe944d235381d8a4940e110a2aa79c90e65"
+    "tests/test_stress_rules.py": "59ab5d64b8cd687bd1f13b6f3bddac306de4923ded4a94775eaed10989c1182c"
   },
   "inputs_sha256": {
     "phase1_panel_C_scores": "75cec36723583d52f16e0f02a3ccd955770380ef1f6e3b569e027c2c06d0820e",
@@ -188,8 +189,8 @@
   ],
   "audit": {
     "pre_run_protocol": "Codex APPROVE v1.1",
-    "independent_subagent": "AUDIT_ISSUES (numeric all reproduced; 4 compliance/wording gaps) -> fixed -> re-ran -> AUDIT_PASS",
-    "codex_result_audit": "attempted 17:51 CST; usage limit until 19:09 CST; no result verdict claimed"
+    "independent_subagent": "AUDIT_ISSUES (numeric core all reproduced; 4 compliance/wording gaps) -> fixed -> reran -> AUDIT_PASS",
+    "codex_result_audit": "17:51 attempt usage limit; retry 21:02 FINAL_REVIEW_PASS (for 87e9fc4); 1 non-blocking auxiliary wrong_per480 bootstrap normalization fixed post-verdict; main conclusions unchanged"
   },
   "post_audit_recheck": {
     "stress_rerun_after_gtfix": {
