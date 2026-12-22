@@ -1,0 +1,73 @@
+{
+  "protocol_version": "v1.1",
+  "protocol_sha256": "0559afb5afa1c4f02458007d126e99ab346da1f62f581562e329dcbd57b73423",
+  "phase1_results_commit": "d8215757e582273f4889f85eaef0317bb9b27c78",
+  "base_main": "bcb7f67e9eb2ab54cf7b04686261e3ae3ba5f69b",
+  "inputs": {
+    "phase1_panel_C_scores": {
+      "path": "research/pose_trust/eval/panel_C_scores.csv",
+      "sha256": "75cec36723583d52f16e0f02a3ccd955770380ef1f6e3b569e027c2c06d0820e",
+      "bytes": 1173124
+    },
+    "phase1_risk_primary": {
+      "path": "research/pose_trust/eval/risk_primary.json",
+      "sha256": "ac86117ab6fbfec3ff878c8c437c4619c487512dbbaffbaa19fc59e20436abbf",
+      "bytes": 10431
+    },
+    "phase1_residual_summary": {
+      "path": "research/pose_trust/eval/residual_summary.json",
+      "sha256": "643b55c777370d834bfaeee141f2af0dee2f7d90aea4aecd1b49de35916cd9d9",
+      "bytes": 3168
+    },
+    "reliability_splits": {
+      "path": "ppf_icp/results/reliability/splits.json",
+      "sha256": "ad9c3f2b1f5bed9a0bb70325c775d6c0a358263283e465f7457c4b3737dea2b9",
+      "bytes": 69883
+    },
+    "stress_preselection_decisions": {
+      "path": "ppf_icp/results/reliability/study/stress_results/preselection_decisions.csv",
+      "sha256": "44cc5b9d7a70bcfb85f848b2b14071fa81b0cc692259042ddf7ad41313267eb8",
+      "bytes": 182072
+    },
+    "stress_decisions": {
+      "path": "ppf_icp/results/reliability/study/stress_results/decisions.csv",
+      "sha256": "430f2ce8dc47a0e2f3fb4197049d98583736265e0a1d3229e0255a0683cb35f6",
+      "bytes": 2026454
+    },
+    "stress_preselection_summary": {
+      "path": "ppf_icp/results/reliability/study/stress_results/preselection.csv",
+      "sha256": "964f92211e4853694858a949ca8c77a62081631083137e208ccfd7e65b5c71c6",
+      "bytes": 460
+    },
+    "primary_locked": {
+      "path": "ppf_icp/results/reliability/study/primary/locked.json",
+      "sha256": "eb5060f175c3cd9d865ba2cc1acb12ae6e82de9ddad88b3531cb8c66ea706c3f",
+      "bytes": 219
+    },
+    "reliability_measurements_zip": {
+      "path": "ppf_icp/results/reliability/measurements.zip",
+      "sha256": "884dda8787558b9c2c9b358579980e25afff5c206dad20720792611d834af0ad",
+      "bytes": 131698604
+    },
+    "research2_evidence_zip": {
+      "path": "ppf_icp/results/research2/evidence.zip",
+      "sha256": "1f3f16e68e928e1861580ca8b2ebd52599960087bee83092277f312791e5e049",
+      "bytes": 177589401
+    }
+  },
+  "tless_manifest": "manifest/tless_manifest.json",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "opencv": "4.14.0",
+    "open3d": "0.19.0",
+    "scipy": "1.18.1",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    }
+  }
+}
