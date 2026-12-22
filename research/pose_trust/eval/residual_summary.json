@@ -1,0 +1,150 @@
+{
+  "n": 158,
+  "score_hits": 97,
+  "votes_hits": 78,
+  "score_accuracy": 0.6139240506329114,
+  "votes_accuracy": 0.4936708860759494,
+  "both_correct": 73,
+  "score_only": 24,
+  "votes_only": 5,
+  "both_wrong": 56,
+  "net_gain_hits": 19,
+  "net_gain_pp": 12.025316455696203,
+  "mcnemar_exact_two_sided_p_reference": 0.0005461126565933228,
+  "scene_equal_diff_pp": 18.103592314118632,
+  "object_equal_diff_pp": 15.526113671274961,
+  "bootstrap_image_cluster_within_scene": {
+    "seed": 20261222,
+    "replicates": 10000,
+    "ci95_delta_pp": [
+      5.356350380388842,
+      18.543542054962913
+    ]
+  },
+  "leave_one_scene_out": [
+    {
+      "left_out_scene": 1,
+      "n": 82,
+      "diff_hits": 15,
+      "diff_pp": 18.29268292682927
+    },
+    {
+      "left_out_scene": 2,
+      "n": 146,
+      "diff_hits": 15,
+      "diff_pp": 10.273972602739725
+    },
+    {
+      "left_out_scene": 3,
+      "n": 88,
+      "diff_hits": 8,
+      "diff_pp": 9.090909090909092
+    }
+  ],
+  "by_scene": {
+    "1": {
+      "n": 76,
+      "score": 40,
+      "votes": 36
+    },
+    "2": {
+      "n": 12,
+      "score": 7,
+      "votes": 3
+    },
+    "3": {
+      "n": 70,
+      "score": 50,
+      "votes": 39
+    }
+  },
+  "by_object": {
+    "5": {
+      "n": 8,
+      "score": 5,
+      "votes": 3
+    },
+    "6": {
+      "n": 6,
+      "score": 4,
+      "votes": 3
+    },
+    "7": {
+      "n": 6,
+      "score": 3,
+      "votes": 0
+    },
+    "8": {
+      "n": 20,
+      "score": 12,
+      "votes": 8
+    },
+    "11": {
+      "n": 21,
+      "score": 17,
+      "votes": 12
+    },
+    "12": {
+      "n": 18,
+      "score": 15,
+      "votes": 15
+    },
+    "18": {
+      "n": 3,
+      "score": 1,
+      "votes": 1
+    },
+    "25": {
+      "n": 15,
+      "score": 4,
+      "votes": 2
+    },
+    "29": {
+      "n": 31,
+      "score": 13,
+      "votes": 11
+    },
+    "30": {
+      "n": 30,
+      "score": 23,
+      "votes": 23
+    }
+  },
+  "frozen_threshold_transfer": {
+    "tau": 0.8232011479415311,
+    "n": 158,
+    "outputs": 156,
+    "correct": 97,
+    "accepted": 80,
+    "accepted_correct": 56,
+    "accepted_wrong": 24,
+    "coverage_total": 0.5063291139240507,
+    "coverage_output_conditioned": 0.5128205128205128,
+    "risk": 0.30000000000000004,
+    "precision": 0.7,
+    "counts_per_100_requests": {
+      "correct_accepted": 35.44303797468354,
+      "wrong_accepted": 15.189873417721518,
+      "rejected": 49.36708860759494
+    },
+    "random_out_risk": 0.42824526731849377,
+    "delta_out_pp": 12.824526731849373,
+    "random_all_risk": 0.4341635338345864,
+    "delta_all_pp": 13.416353383458635,
+    "scenes_valid": 3,
+    "scenes_total": 3,
+    "scenes_with_positive_output_baseline_delta": 3,
+    "scene_equal_risk": 0.1687382297551789,
+    "scene_equal_random_out": 0.3708942976677531,
+    "object_equal_risk": 0.23261904761904764,
+    "object_valid_groups": 8,
+    "worst_scene_risk": {
+      "scene": 1,
+      "risk": 0.3728813559322034,
+      "accepted": 59,
+      "coverage": 0.7763157894736842
+    }
+  },
+  "timing_note": "output elapsed_s is cumulative wall clock; timings are not a primary outcome and include PPF training per object.",
+  "runner_outputs": 156
+}

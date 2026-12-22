@@ -1,0 +1,108 @@
+{
+  "project": "Boston_robot / research/pose-trust",
+  "protocol_version": "v1.2",
+  "protocol_sha256": "903046a54066c5387fba755d550d72a2e8ff696e24e52fcdb5727d1bfc4ffb6e",
+  "pre_run_commit": "3c3cbb947e871514b6a8a581129877c119d64b32",
+  "pre_run_tag": "pose-trust-protocol-v1",
+  "pre_run_commit_time": "2026-12-22T13:54:43+08:00",
+  "run_period_local": "2026-12-22 13:54:52–14:19 (with post-review correction reruns; exact commands below)",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "commands": [
+    {
+      "seq": 1,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/replay_cache.py --write",
+      "role": "replay validation / C score reconstruction",
+      "started_local": "13:54:52",
+      "exit": 0
+    },
+    {
+      "seq": 2,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/evaluate_risk.py",
+      "role": "Experiment A (first 13:54:59; rerun after review fixes)",
+      "exit": 0
+    },
+    {
+      "seq": 3,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/run_residual.py",
+      "role": "Experiment B new inference (158 instances)",
+      "started_local": "13:55:31",
+      "ended_local": "14:01:57",
+      "exit": 0
+    },
+    {
+      "seq": 4,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/evaluate_residual.py",
+      "role": "Experiment B paired analysis",
+      "started_local": "14:02:16",
+      "exit": 0
+    },
+    {
+      "seq": 5,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/validate_shared_runner.py",
+      "role": "post-run (NOT pre-run) consistency check; 20/20",
+      "started_local": "14:02:19",
+      "ended_local": "14:03:21",
+      "exit": 0
+    },
+    {
+      "seq": 6,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/make_figures.py",
+      "role": "figures; regenerated after review fixes",
+      "exit": 0
+    },
+    {
+      "seq": 7,
+      "cmd": "ppf_icp/.venv/bin/python research/pose_trust/posthoc_same_object_random.py",
+      "role": "post-review exploratory sensitivity (not pre-registered)",
+      "exit": 0
+    },
+    {
+      "seq": 8,
+      "cmd": "ppf_icp/.venv/bin/python -m pytest -q research/pose_trust/tests",
+      "role": "unit/leak/replay/acceptance tests",
+      "exit": 0,
+      "note": "16 passed at final rerun"
+    }
+  ],
+  "code_sha256": {
+    "audit_splits.py": "4f30ce78b7dabd908fee4edaf329c6a44b2a0e2f4020c14cf9f86791fec6b0d2",
+    "replay_cache.py": "5825f487b730095c43c395d663b15ab11d3ea5c4640be150f45f91ebcf14b811",
+    "confidence.py": "8b1ec595cf2673db8f97fd30871a774a7cb8a5e9412ac040ff6c6c8511d5fa5c",
+    "evaluate_risk.py": "8b27a274b420d5d8b4dfd375cbab9ef48e11fafdc8f750ea799b5156a0ec491b",
+    "evaluate_residual.py": "a251e4c12b49cae6de89a41f6652db0c8cdbf66050ec2836d51dab71b817701d",
+    "run_residual.py": "c2c5fd2ccfb85047b1cd8874a67ea4606c1d67199d9f6f4af6d034c790195cfe",
+    "validate_shared_runner.py": "1c230135631cc5cf0a475436f1d19227690b1528e99c5d0acb9d50437763e912",
+    "posthoc_same_object_random.py": "2714d46afc9b7d21c68c0d0c6da1816692db5ccdc28aa387c961c0c581571366",
+    "make_figures.py": "3af299b32c9b00426820eee1c3c5e0a0c054bb9767181071099a743cc4fa6b7b",
+    "protocol.md": "903046a54066c5387fba755d550d72a2e8ff696e24e52fcdb5727d1bfc4ffb6e",
+    "README.md": "aaef396bc374dea226748bfb0dda83dddcc5358929ba832b4db256dc080bf546",
+    "REPORT.md": "4addf8120634c906731fbafe8f0d4f2ed396165fa39bba84513a5574109a9393",
+    "REVIEW.md": "9aaf44d40fcf25b93a65f1750dca44e702ed882b40d48890e19fdb078c1fc6c6",
+    "PROTOCOL_CHANGES.md": "dc2f6e6bd3c42a05dd000d85ef51d3a246827a973c77961b45f45271317eb9e9",
+    "APPROVAL.md": "e01aef77c1ba53e6ed9cfb6b6b689d1591086df365d538dbdf69d1b6a0ee990c"
+  },
+  "input_sha256": {
+    "ppf_icp/results/reliability/measurements.zip": "884dda8787558b9c2c9b358579980e25afff5c206dad20720792611d834af0ad",
+    "ppf_icp/results/research2/evidence.zip": "1f3f16e68e928e1861580ca8b2ebd52599960087bee83092277f312791e5e049"
+  },
+  "post_review_corrections": [
+    "B execution deviation disclosed (validation was post-run; cannot retroactively satisfy pre-run requirement)",
+    "primary/secondary figure label & signal tie-break fixed; regenerated",
+    "report statistical wording tightened; explicit weight-search caveat; B timing granularity disclosed",
+    "bootstrap zero-accept coverage=0 (A has 0 invalid draws; headline unchanged)",
+    "acceptance_mask/signal_order shared by production and tests; real-cache label shuffle test; 16 passed",
+    "posthoc same-scene-same-object random baseline (not pre-registered) recorded"
+  ],
+  "review_notes": {
+    "independent_subagent": "AUDIT_PASS",
+    "codex_final_round1": "REQUEST_CHANGES addressed in this revision; see PROTOCOL_CHANGES.md and final audit note"
+  },
+  "review_status": {
+    "pre_run": "APPROVE",
+    "result_audit_round1": "REQUEST_CHANGES",
+    "result_audit_final": "FINAL_REVIEW_PASS",
+    "independent_subagent": "AUDIT_PASS"
+  }
+}

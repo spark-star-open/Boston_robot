@@ -1,0 +1,66 @@
+{
+  "protocol_version": "v1.2",
+  "panels": {
+    "dev": {
+      "n": 100,
+      "outputs": 99,
+      "hits": 52,
+      "post": 93,
+      "pre": 6,
+      "empty": 1,
+      "scores_reconstructed": 99
+    },
+    "test": {
+      "n": 480,
+      "outputs": 465,
+      "hits": 230,
+      "post": 448,
+      "pre": 17,
+      "empty": 15,
+      "scores_reconstructed": 465
+    },
+    "confirm": {
+      "n": 400,
+      "outputs": 390,
+      "hits": 233,
+      "post": 362,
+      "pre": 28,
+      "empty": 10,
+      "scores_reconstructed": 390
+    },
+    "holdout": {
+      "n": 304,
+      "outputs": 300,
+      "hits": 197,
+      "post": 296,
+      "pre": 4,
+      "empty": 4,
+      "scores_reconstructed": 300
+    },
+    "expand": {
+      "n": 4901,
+      "outputs": 4809,
+      "hits": 3037,
+      "post": 4604,
+      "pre": 205,
+      "empty": 92,
+      "scores_reconstructed": 4809
+    }
+  },
+  "eval_n": 6085,
+  "eval_outputs": 5964,
+  "eval_hits": 3697,
+  "eval_post": 5710,
+  "eval_pre": 254,
+  "eval_empty": 121,
+  "dev_n": 100,
+  "dev_outputs": 99,
+  "dev_hits": 52,
+  "dev_median_final_score": 0.8232011479415311,
+  "frozen_tau": 0.8232011479415311,
+  "mismatches": 0,
+  "input_sha256": {
+    "measurements.zip": "884dda8787558b9c2c9b358579980e25afff5c206dad20720792611d834af0ad",
+    "evidence.zip": "1f3f16e68e928e1861580ca8b2ebd52599960087bee83092277f312791e5e049"
+  }
+}

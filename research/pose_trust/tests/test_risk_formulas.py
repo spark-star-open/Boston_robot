@@ -1,5 +1,5 @@
 import numpy as np
-from evaluate_risk import compute_scene_stats, primary_summary, random_risks
+from evaluate_risk import bootstrap, compute_scene_stats, primary_summary, random_risks
 
 
 def row(scene, obj, output, hit, score):
@@ -42,3 +42,14 @@ def test_zero_scene_excluded_from_equal_mean():
     out, st = primary_summary(rows, 0.8232011479415311)
     assert out["scenes_valid"] == 1 and out["scenes_total"] == 2
     assert out["scene_equal_risk"] == 0.5
+
+
+def test_bootstrap_coverage_defined_for_zero_accept_draws():
+    # two equal scenes: scene1 accepts all 10, scene2 accepts none of 10.
+    # bootstrap mean coverage must be 0.5, not 2/3 (coverage=0 draws must stay 0).
+    stats = {1: {"n": 10, "outputs": 10, "correct": 5, "accepted": 10, "accepted_correct": 5},
+             2: {"n": 10, "outputs": 10, "correct": 5, "accepted": 0, "accepted_correct": 0}}
+    b = bootstrap(stats, n_boot=10000, seed=1)
+    assert b["invalid_draws"] > 0
+    assert abs(b["coverage_mean"] - 0.5) < 0.01
+    assert b["coverage_ci95"][0] == 0.0

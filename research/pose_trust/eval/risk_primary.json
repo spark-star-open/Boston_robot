@@ -1,0 +1,349 @@
+{
+  "protocol_version": "v1.2",
+  "tau": 0.8232011479415311,
+  "tau_rule": "median of dev C final-only scores over 99 outputs",
+  "dev": {
+    "n": 100,
+    "outputs": 99,
+    "hits": 52,
+    "median": 0.8232011479415311
+  },
+  "primary": {
+    "tau": 0.8232011479415311,
+    "n": 6085,
+    "outputs": 5964,
+    "correct": 3697,
+    "accepted": 2362,
+    "accepted_correct": 2196,
+    "accepted_wrong": 166,
+    "coverage_total": 0.38816762530813476,
+    "coverage_output_conditioned": 0.3960429242119383,
+    "risk": 0.07027942421676547,
+    "precision": 0.9297205757832345,
+    "counts_per_100_requests": {
+      "correct_accepted": 36.08874281018899,
+      "wrong_accepted": 2.7280197206244865,
+      "rejected": 61.18323746918652
+    },
+    "random_out_risk": 0.3663061548076091,
+    "delta_out_pp": 29.60267305908436,
+    "random_all_risk": 0.3766873045487791,
+    "delta_all_pp": 30.64078803320136,
+    "scenes_valid": 17,
+    "scenes_total": 17,
+    "scenes_with_positive_output_baseline_delta": 17,
+    "scene_equal_risk": 0.06708227047113291,
+    "scene_equal_random_out": 0.37262369251494804,
+    "object_equal_risk": 0.08321250938373749,
+    "object_valid_groups": 29,
+    "worst_scene_risk": {
+      "scene": 7,
+      "risk": 0.22754491017964074,
+      "accepted": 167,
+      "coverage": 0.41959798994974873
+    }
+  },
+  "bootstrap": {
+    "seed": 20261222,
+    "replicates": 10000,
+    "valid_draws": 10000,
+    "invalid_draws": 0,
+    "risk_ci95": [
+      0.03951603581065509,
+      0.10637460752480761
+    ],
+    "risk_mean": 0.07020556939947052,
+    "delta_out_pp_ci95": [
+      24.94937561005095,
+      34.78030576606048
+    ],
+    "delta_out_pp_mean": 29.658849865786713,
+    "delta_all_pp_ci95": [
+      25.957541041879622,
+      35.91111891928308
+    ],
+    "coverage_ci95": [
+      0.3277555543061882,
+      0.4544953940983108
+    ],
+    "coverage_mean": 0.38972166610448067
+  },
+  "monte_carlo": {
+    "p_out": 4.999750012499375e-05,
+    "p_all": 4.999750012499375e-05,
+    "replicates": 20000,
+    "seed": 20261222
+  },
+  "leave_one_scene_out": [
+    {
+      "left_out_scene": 4,
+      "n": 5888,
+      "accepted": 2269,
+      "coverage": 0.3853600543478261,
+      "risk": 0.0656676950198325,
+      "delta_out_pp": 29.71555341059242
+    },
+    {
+      "left_out_scene": 5,
+      "n": 5838,
+      "accepted": 2229,
+      "coverage": 0.381808838643371,
+      "risk": 0.06908927770300588,
+      "delta_out_pp": 30.063961721007804
+    },
+    {
+      "left_out_scene": 6,
+      "n": 5840,
+      "accepted": 2292,
+      "coverage": 0.39246575342465756,
+      "risk": 0.07242582897033156,
+      "delta_out_pp": 29.67853781885319
+    },
+    {
+      "left_out_scene": 7,
+      "n": 5687,
+      "accepted": 2195,
+      "coverage": 0.3859679971865658,
+      "risk": 0.058314350797266545,
+      "delta_out_pp": 30.824759112923427
+    },
+    {
+      "left_out_scene": 8,
+      "n": 5787,
+      "accepted": 2210,
+      "coverage": 0.3818904440988422,
+      "risk": 0.07420814479638005,
+      "delta_out_pp": 29.591488434947046
+    },
+    {
+      "left_out_scene": 9,
+      "n": 5495,
+      "accepted": 2211,
+      "coverage": 0.4023657870791629,
+      "risk": 0.07236544549977386,
+      "delta_out_pp": 29.24317645881639
+    },
+    {
+      "left_out_scene": 10,
+      "n": 5788,
+      "accepted": 2218,
+      "coverage": 0.3832066344160332,
+      "risk": 0.07394048692515776,
+      "delta_out_pp": 29.680389002097918
+    },
+    {
+      "left_out_scene": 11,
+      "n": 5885,
+      "accepted": 2279,
+      "coverage": 0.38725573491928633,
+      "risk": 0.07240017551557698,
+      "delta_out_pp": 29.79596918190316
+    },
+    {
+      "left_out_scene": 12,
+      "n": 5788,
+      "accepted": 2301,
+      "coverage": 0.3975466482377332,
+      "risk": 0.07083876575402004,
+      "delta_out_pp": 29.309535704786494
+    },
+    {
+      "left_out_scene": 13,
+      "n": 5710,
+      "accepted": 2196,
+      "coverage": 0.38458844133099823,
+      "risk": 0.07240437158469948,
+      "delta_out_pp": 28.420642603306746
+    },
+    {
+      "left_out_scene": 14,
+      "n": 5742,
+      "accepted": 2165,
+      "coverage": 0.3770463253221874,
+      "risk": 0.07066974595842956,
+      "delta_out_pp": 29.944195557541086
+    },
+    {
+      "left_out_scene": 15,
+      "n": 5791,
+      "accepted": 2194,
+      "coverage": 0.3788637541011915,
+      "risk": 0.060619872379216067,
+      "delta_out_pp": 29.623036616675414
+    },
+    {
+      "left_out_scene": 16,
+      "n": 5689,
+      "accepted": 2193,
+      "coverage": 0.3854807523290561,
+      "risk": 0.07478340173278619,
+      "delta_out_pp": 30.107546967738784
+    },
+    {
+      "left_out_scene": 17,
+      "n": 5746,
+      "accepted": 2263,
+      "coverage": 0.39383919248172644,
+      "risk": 0.07158638974812193,
+      "delta_out_pp": 29.233163099388204
+    },
+    {
+      "left_out_scene": 18,
+      "n": 5766,
+      "accepted": 2290,
+      "coverage": 0.39715574054804026,
+      "risk": 0.07074235807860263,
+      "delta_out_pp": 29.019974652173254
+    },
+    {
+      "left_out_scene": 19,
+      "n": 5639,
+      "accepted": 2131,
+      "coverage": 0.3779038836673169,
+      "risk": 0.07132801501642416,
+      "delta_out_pp": 30.777260136914208
+    },
+    {
+      "left_out_scene": 20,
+      "n": 5281,
+      "accepted": 2156,
+      "coverage": 0.4082560121189169,
+      "risk": 0.07328385899814471,
+      "delta_out_pp": 28.2633832813292
+    }
+  ],
+  "signals": [
+    {
+      "signal": "score_final",
+      "auroc_all_6085": 0.9064588563591558,
+      "n_defined_all": 5964,
+      "n_defined_outputs": 5964,
+      "aurc_defined_outputs": 0.13796085188779988,
+      "fixed_coverage": "{\"0.25\": {\"k\": 1521, \"coverage\": 0.24995891536565323, \"risk\": 0.06574621959237348}, \"0.5\": {\"k\": 3042, \"coverage\": 0.49991783073130647, \"risk\": 0.09138724523339903}, \"0.75\": {\"k\": 4563, \"coverage\": 0.7498767460969598, \"risk\": 0.21214113521805833}}"
+    },
+    {
+      "signal": "initial_best",
+      "auroc_all_6085": 0.789899139553144,
+      "n_defined_all": 5964,
+      "n_defined_outputs": 5964,
+      "aurc_defined_outputs": 0.20353270395389242,
+      "fixed_coverage": "{\"0.25\": {\"k\": 1521, \"coverage\": 0.24995891536565323, \"risk\": 0.12754766600920442}, \"0.5\": {\"k\": 3042, \"coverage\": 0.49991783073130647, \"risk\": 0.1969099276791585}, \"0.75\": {\"k\": 4563, \"coverage\": 0.7498767460969598, \"risk\": 0.2693403462634232}}"
+    },
+    {
+      "signal": "initial_margin",
+      "auroc_all_6085": 0.5863950307846146,
+      "n_defined_all": 5896,
+      "n_defined_outputs": 5896,
+      "aurc_defined_outputs": 0.35635169541194917,
+      "fixed_coverage": "{\"0.25\": {\"k\": 1521, \"coverage\": 0.24995891536565323, \"risk\": 0.3300460223537146}, \"0.5\": {\"k\": 3042, \"coverage\": 0.49991783073130647, \"risk\": 0.33136094674556216}, \"0.75\": {\"k\": 4563, \"coverage\": 0.7498767460969598, \"risk\": 0.35152312075389003}}"
+    },
+    {
+      "signal": "final_margin",
+      "auroc_all_6085": 0.36671908818277665,
+      "n_defined_all": 5896,
+      "n_defined_outputs": 5896,
+      "aurc_defined_outputs": 0.47071339115481003,
+      "fixed_coverage": "{\"0.25\": {\"k\": 1521, \"coverage\": 0.24995891536565323, \"risk\": 0.5338593030900723}, \"0.5\": {\"k\": 3042, \"coverage\": 0.49991783073130647, \"risk\": 0.520052596975674}, \"0.75\": {\"k\": 4563, \"coverage\": 0.7498767460969598, \"risk\": 0.4422529037913653}}"
+    },
+    {
+      "signal": "rule_agreement",
+      "auroc_all_6085": 0.4351539162769034,
+      "n_defined_all": 5964,
+      "n_defined_outputs": 5964,
+      "aurc_defined_outputs": 0.4421523211879536,
+      "fixed_coverage": "{\"0.25\": {\"k\": 1521, \"coverage\": 0.24995891536565323, \"risk\": 0.4963839579224194}, \"0.5\": {\"k\": 3042, \"coverage\": 0.49991783073130647, \"risk\": 0.43096646942800787}, \"0.75\": {\"k\": 4563, \"coverage\": 0.7498767460969598, \"risk\": 0.3988603988603988}}"
+    }
+  ],
+  "calibration_deciles": [
+    {
+      "decile_from_low": 1,
+      "n": 597,
+      "score_min": 0.07457616059297,
+      "score_max": 0.6557231425009764,
+      "mean_score": 0.5715021078540884,
+      "success_n": 6,
+      "empirical_success_rate": 0.010050251256281407
+    },
+    {
+      "decile_from_low": 2,
+      "n": 597,
+      "score_min": 0.6558583295014612,
+      "score_max": 0.7169311465872117,
+      "mean_score": 0.6890408719836421,
+      "success_n": 54,
+      "empirical_success_rate": 0.09045226130653267
+    },
+    {
+      "decile_from_low": 3,
+      "n": 597,
+      "score_min": 0.717038959691126,
+      "score_max": 0.7543208099860481,
+      "mean_score": 0.7368150380320909,
+      "success_n": 176,
+      "empirical_success_rate": 0.2948073701842546
+    },
+    {
+      "decile_from_low": 4,
+      "n": 597,
+      "score_min": 0.7544409170664018,
+      "score_max": 0.7821011352356,
+      "mean_score": 0.769042623778728,
+      "success_n": 318,
+      "empirical_success_rate": 0.5326633165829145
+    },
+    {
+      "decile_from_low": 5,
+      "n": 596,
+      "score_min": 0.7821190532980178,
+      "score_max": 0.8039164516944548,
+      "mean_score": 0.7928785178134238,
+      "success_n": 427,
+      "empirical_success_rate": 0.7164429530201343
+    },
+    {
+      "decile_from_low": 6,
+      "n": 596,
+      "score_min": 0.803951767070956,
+      "score_max": 0.8223336458160195,
+      "mean_score": 0.813224797093738,
+      "success_n": 499,
+      "empirical_success_rate": 0.837248322147651
+    },
+    {
+      "decile_from_low": 7,
+      "n": 596,
+      "score_min": 0.8223856907243965,
+      "score_max": 0.837746722176625,
+      "mean_score": 0.8303192360974376,
+      "success_n": 554,
+      "empirical_success_rate": 0.9295302013422819
+    },
+    {
+      "decile_from_low": 8,
+      "n": 596,
+      "score_min": 0.8377904838327986,
+      "score_max": 0.8576358899120824,
+      "mean_score": 0.8477480261313171,
+      "success_n": 541,
+      "empirical_success_rate": 0.9077181208053692
+    },
+    {
+      "decile_from_low": 9,
+      "n": 596,
+      "score_min": 0.8576457683332003,
+      "score_max": 0.8786873402165188,
+      "mean_score": 0.868108198785986,
+      "success_n": 553,
+      "empirical_success_rate": 0.9278523489932886
+    },
+    {
+      "decile_from_low": 10,
+      "n": 596,
+      "score_min": 0.8787364721229007,
+      "score_max": 0.9387552884805858,
+      "mean_score": 0.896412926930131,
+      "success_n": 569,
+      "empirical_success_rate": 0.9546979865771812
+    }
+  ]
+}

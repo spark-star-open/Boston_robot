@@ -51,15 +51,32 @@ def load_rows():
     return rows
 
 
+def acceptance_mask(rows, tau=FROZEN_TAU):
+    """The only accept/reject rule: output exists and final score >= tau (ties accepted)."""
+    return np.array([bool(r["output"]) and r["score_final"] is not None
+                     and float(r["score_final"]) >= tau for r in rows], dtype=bool)
+
+
+def signal_order(rows, signal):
+    """Return raw values, defined mask (output & finite), and protocol ordering."""
+    raw = np.array([np.nan if r[signal] is None else float(r[signal]) for r in rows], dtype=float)
+    output = np.array([r["output"] for r in rows], dtype=int)
+    defined = np.isfinite(raw) & (output == 1)
+    idx = np.where(defined)[0]
+    order = sorted(idx.tolist(), key=lambda i: (-raw[i], rows[i]["key"]))
+    return raw, defined, order
+
+
 def compute_scene_stats(rows, tau=FROZEN_TAU):
     by = defaultdict(lambda: {"n": 0, "outputs": 0, "correct": 0, "accepted": 0, "accepted_correct": 0})
-    for r in rows:
+    accept = acceptance_mask(rows, tau)
+    for r, a in zip(rows, accept):
         d = by[r["scene"]]
         d["n"] += 1
         if r["output"]:
             d["outputs"] += 1
             d["correct"] += r["hit"]
-            if r["score_final"] >= tau:
+            if a:
                 d["accepted"] += 1
                 d["accepted_correct"] += r["hit"]
     return dict(by)
@@ -95,7 +112,7 @@ def primary_summary(rows, tau=FROZEN_TAU, scene_stats=None):
     r = random_risks(stats)
     scene_risks = [(v["accepted"], _risk(v["accepted"], v["accepted_correct"]),
                     None if v["accepted"] == 0 or v["outputs"] == 0
-                    else (v["accepted"] * v["correct"] / v["outputs"]) / v["accepted"])
+                    else 1.0 - v["correct"] / v["outputs"])
                    for v in stats.values()]
     valid_scene = [(risk_s, rand_s) for a, risk_s, rand_s in scene_risks if risk_s is not None]
     # object-equal risk (after threshold; descriptive only)
@@ -154,13 +171,12 @@ def bootstrap(stats, n_boot=N_BOOT, seed=SEED):
     risk = np.full(len(asum), np.nan)
     delta_out = np.full(len(asum), np.nan)
     delta_all = np.full(len(asum), np.nan)
-    cov = np.full(len(asum), np.nan)
     risk[valid] = 1 - acsum[valid] / asum[valid]
     delta_out[valid] = (acsum[valid] - eoutsum[valid]) / asum[valid]
     delta_all[valid] = (acsum[valid] - eallsum[valid]) / asum[valid]
-    # coverage uses N resampled too
+    # coverage is defined (0) even if a bootstrap draw accepts nothing; only risk/ΔR are NA there.
     nsum = np.array([stats[s]["n"] for s in sc], float)[idx].sum(axis=1)
-    cov[valid] = asum[valid] / nsum[valid]
+    cov = asum / nsum
     q = lambda x: list(map(float, np.nanpercentile(x, [2.5, 97.5])))
     return {
         "seed": seed, "replicates": n_boot, "valid_draws": int(valid.sum()),
@@ -284,12 +300,10 @@ def evaluate_signals(rows, tau):
     output = np.array([r["output"] for r in rows], int)
     out = []
     for signal in SIGNALS:
-        raw = np.array([np.nan if r[signal] is None else float(r[signal]) for r in rows])
-        defined = np.isfinite(raw) & (output == 1)
+        raw, defined, order = signal_order(rows, signal)
         # Missing -> -inf for the all-instance AUROC (Y unchanged); ties handled by rankdata.
         for_auc = np.where(np.isfinite(raw), raw, -np.inf)
         auc = auroc(y, for_auc)
-        order = sorted(np.where(defined)[0].tolist(), key=lambda i: (-raw[i], rows[i]["key"]))
         M = len(order)
         if M:
             yo = y[order]

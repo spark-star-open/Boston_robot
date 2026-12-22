@@ -46,8 +46,9 @@ def fig_risk_coverage(rows, prim):
     ax.plot(cov, risk, color=BLUE, lw=2.4, label="Final score ranking (C arm, 6,085 instances)")
     ax.scatter([p["coverage_total"]], [p["risk"]], s=70, color=ORANGE, zorder=5,
                label=f"Frozen τ*: coverage {p['coverage_total']:.1%}, risk {p['risk']:.1%}")
-    ax.axhline(1 - p["correct"] / p["n"], color="gray", ls=":", lw=1.2,
-               label=f"Accept all outputs (risk {1 - p['correct']/p['n']:.1%})")
+    all_out_risk = 1 - p["correct"] / p["outputs"]
+    ax.axhline(all_out_risk, color="gray", ls=":", lw=1.2,
+               label=f"Accept all 5,964 outputs (risk {all_out_risk:.1%})")
     ax.set_xlabel("Coverage = accepted / all 6,085")
     ax.set_ylabel("Selective risk (wrong accepted / accepted)")
     ax.set_title("Risk–coverage: final joint score, frozen dev threshold")
@@ -88,7 +89,7 @@ def fig_reliability(prim):
                     xytext=(0, 6), textcoords="offset points", ha="center")
     ax.set_xlabel("Score deciles among outputs (1 = lowest final score)")
     ax.set_ylabel("Empirical strict success rate")
-    ax.set_title("Reliability of the uncalibrated joint score (6,085 outputs = 5,964)")
+    ax.set_title("Reliability of the uncalibrated joint score (6,085 requests, 5,964 outputs)")
     ax.set_xticks(x); ax.set_ylim(0, 1)
     fig.savefig(F / "reliability.png"); plt.close(fig)
 
@@ -130,8 +131,8 @@ def fig_signals(rows):
         vals = np.array(vals, float)
         defined = np.isfinite(vals)
         idx = np.where(defined)[0]
-        idx = sorted(idx.tolist(), key=lambda i: (-vals[i], rows[i]["key"] if False else full[r["key"]]["key"]))
-        # use rows keys map by order mismatch: build lookup
+        # sort actual keys: (-confidence, key ascending) -- protocol tie rule
+        idx = sorted(idx.tolist(), key=lambda i: (-vals[i], allr[i]["key"]))
         keylist = [allr[i]["key"] for i in idx]
         y = np.array([full[k]["hit"] == "1" for k in keylist], int)
         if not len(y): continue

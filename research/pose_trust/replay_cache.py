@@ -35,6 +35,9 @@ MEASURE_PREFIX = {"dev": "measure/", "test": "measure/", "confirm": "confirm/mea
                   "holdout": "holdout/measure/", "expand": "cache/expand/measure/"}
 EXPECTED_EVAL = {"test": (480, 465, 230), "confirm": (400, 390, 233),
                  "holdout": (304, 300, 197), "expand": (4901, 4809, 3037)}
+EXPECTED_PHASES = {"test": (448, 17, 15), "confirm": (362, 28, 10),
+                   "holdout": (296, 4, 4), "expand": (4604, 205, 92)}
+DEV_EXPECTED = (100, 99, 52, 93, 6, 1)
 
 
 def _csv(z, name):
@@ -62,7 +65,7 @@ def build(verbose=True):
         if len({r["key"] for r in C}) != len(C):
             raise AssertionError(f"duplicate C rows in {panel}")
         panel_counts = {"n": len(C), "outputs": 0, "hits": 0, "post": 0, "pre": 0, "empty": 0,
-                        "score_match": 0}
+                        "scores_reconstructed": 0}
         for row in C:
             key = row["key"]
             rec = _measure(zrel, z2, panel, key)
@@ -86,7 +89,7 @@ def build(verbose=True):
                 if int(float(pose["error"]) < 0.1 * float(row["diameter"])) != int(row["hit"]):
                     mismatches.append((panel, key, "hit", pose["error"], row["hit"]))
                 panel_counts[exp_stage] += 1
-                panel_counts["score_match"] += 1
+                panel_counts["scores_reconstructed"] += 1
                 sig = observable_signals(cand, kept)
                 b = B.get(key)
                 agree = None
@@ -105,6 +108,8 @@ def build(verbose=True):
                 })
             else:
                 panel_counts["empty"] += 1
+                if cand:
+                    mismatches.append((panel, key, "empty-but-candidates", len(cand)))
                 rows.append({
                     "key": key, "panel": panel, "scene": int(row["scene"]),
                     "object": int(row["object"]), "visibility": float(row["visible"]),
@@ -119,6 +124,16 @@ def build(verbose=True):
             exp = EXPECTED_EVAL[panel]
             if (panel_counts["n"], panel_counts["outputs"], panel_counts["hits"]) != exp:
                 raise AssertionError(f"{panel}: {panel_counts} != {exp}")
+    # Detailed phase/empty assertions (the total 5710 post + 254 pre + 121 empty is the protocol check).
+    for panel, exp in EXPECTED_PHASES.items():
+        got = (counts[panel]["post"], counts[panel]["pre"], counts[panel]["empty"])
+        if got != exp:
+            raise AssertionError((panel, got, exp))
+    dd = counts["dev"]
+    if (dd["n"], dd["outputs"], dd["hits"], dd["post"], dd["pre"], dd["empty"]) != DEV_EXPECTED:
+        raise AssertionError(("dev", dd, DEV_EXPECTED))
+    if sum(counts[p]["post"] for p in EXPECTED_EVAL) != 5710 or sum(counts[p]["pre"] for p in EXPECTED_EVAL) != 254 or sum(counts[p]["empty"] for p in EXPECTED_EVAL) != 121:
+        raise AssertionError("phase totals not 5710/254/121")
     if mismatches:
         raise AssertionError(f"{len(mismatches)} replay mismatches; first: {mismatches[:3]}")
     evalrows = [r for r in rows if r["panel"] != "dev"]

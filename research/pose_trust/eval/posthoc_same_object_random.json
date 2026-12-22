@@ -1,0 +1,10 @@
+{
+  "status": "post_hoc_not_preregistered",
+  "tau": 0.8232011479415311,
+  "groups": 89,
+  "accepted": 2362,
+  "accepted_correct": 2196,
+  "observed_risk": 0.07027942421676547,
+  "random_same_scene_same_object_risk": 0.31121591928639025,
+  "delta_pp": 24.09364950696248
+}
