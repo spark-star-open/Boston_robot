@@ -1,0 +1,72 @@
+{
+  "protocol_sha256": "bc70f930b975704732121c6fcb2af987f8dfe95bd0665d64a83a87c3fb54e93e",
+  "phase2_base_commit": "b077d356ef9b5d3c5a1757c1293110b820caac53",
+  "main_commit": "bcb7f67e9eb2ab54cf7b04686261e3ae3ba5f69b",
+  "inputs": {
+    "protocol": {
+      "path": "research/pose_trust_iii/protocol.md",
+      "sha256": "bc70f930b975704732121c6fcb2af987f8dfe95bd0665d64a83a87c3fb54e93e",
+      "bytes": 10248
+    },
+    "splits": {
+      "path": "ppf_icp/results/reliability/splits.json",
+      "sha256": "ad9c3f2b1f5bed9a0bb70325c775d6c0a358263283e465f7457c4b3737dea2b9",
+      "bytes": 69883
+    },
+    "phase2_clean_predictor_scores": {
+      "path": "research/pose_trust_ii/eval/clean_predictor_scores.csv",
+      "sha256": "1ac96f8baa62667425defa80be200272454916bfd95fd75dab37fa8a45c5e643",
+      "bytes": 50466
+    },
+    "phase2_clean_precision_validation": {
+      "path": "research/pose_trust_ii/eval/clean_precision_validation.json",
+      "sha256": "fc82dfc0a104d4430ce4a636d51731077c374a2d5de641ec9f6492effb8e018f",
+      "bytes": 229
+    },
+    "phase1_panel_C_scores": {
+      "path": "research/pose_trust/eval/panel_C_scores.csv",
+      "sha256": "75cec36723583d52f16e0f02a3ccd955770380ef1f6e3b569e027c2c06d0820e",
+      "bytes": 1173124
+    }
+  },
+  "model": {
+    "path_at_run": "/Users/spark/Documents/ChatGPT/weights/mobile_sam.pt",
+    "sha256": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+    "bytes": 40728226,
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobile_sam.pt"
+  },
+  "tless_manifest_copy": "manifest/tless_manifest.json",
+  "tless_source": "research/pose_trust_ii/manifest/tless_manifest.json",
+  "test_split": {
+    "n": 480,
+    "unique_keys": 480,
+    "scenes": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "images": 334,
+    "objects": 20
+  },
+  "environment_root_venv": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "opencv": "4.14.0",
+    "note": "torch 2.15.0 / torchvision 0.29.2 / ultralytics 8.4.216 recorded in eval/mask_generation_meta.json"
+  },
+  "environment_pose_venv": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "opencv": "4.14.0",
+    "open3d": "0.19.0"
+  }
+}

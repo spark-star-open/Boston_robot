@@ -1,0 +1,24 @@
+{
+  "root": "ppf_icp/data/tless",
+  "file_count": 15959,
+  "total_bytes": 941017330,
+  "counts_by_kind": {
+    ".DS_Store": 2,
+    "camera_primesense.json": 1,
+    "dataset_info.md": 1,
+    "models_cad": 31,
+    "models_eval": 31,
+    "models_reconst": 31,
+    "depth": 1000,
+    "mask": 6900,
+    "mask_visib": 6900,
+    "rgb": 1000,
+    "scene_camera.json": 20,
+    "scene_gt.json": 20,
+    "scene_gt_info.json": 20,
+    "test_targets_bop18.json": 1,
+    "test_targets_bop19.json": 1
+  },
+  "digest_sha256": "82d2b9f74b1be82049b9a010ef2be203b3f4661cbdf20ae4b72ae257145d9603",
+  "digest_rule": "sha256 over sorted concatenation of (relative_path<TAB>size<TAB>sha256<LF>)"
+}
