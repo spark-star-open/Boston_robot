@@ -78,14 +78,20 @@ def fit_fold(rows, heldout_scene, k):
     t, fallback, _, _ = fit_threshold(train, k)
     hold = [r for r in rows if r["scene"] == heldout_scene]
     acc = acceptance_mask(hold, t) if not math.isinf(t) else np.zeros(len(hold), bool)
-    y = np.array([r["hit"] for r in hold], bool)
-    a = int(acc.sum()); w = int((acc & ~y).sum())
+    a = int(acc.sum())
+    labels = [r["hit"] for r in hold]
+    if all(v is not None for v in labels):
+        y = np.array(labels, bool)
+        hc, w = int((acc & y).sum()), int((acc & ~y).sum())
+    else:
+        # used by the threshold-fitting leakage test: held-out labels are blank
+        hc = w = None
     # training A/W for reporting
     ta, tc = _train_w(train, t)
     return {"fallback": fallback, "threshold": t, "train_n": len(train),
             "train_outputs": sum(r["output"] for r in train), "train_accepted": ta,
             "train_correct": tc, "train_wrong": ta - tc,
-            "heldout_n": len(hold), "heldout_accepted": a, "heldout_correct": int((acc & y).sum()),
+            "heldout_n": len(hold), "heldout_accepted": a, "heldout_correct": hc,
             "heldout_wrong": w}
 
 

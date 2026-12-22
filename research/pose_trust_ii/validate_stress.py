@@ -76,7 +76,8 @@ def main():
             if (r["selected"] not in ("[]", "") or r["stage"] not in ("", "None") or r["rank"] not in ("", "None")
                 or int(r["hit"]) != 0 or o["selected"] not in ("[]", "") or o["stage"] not in ("", "None")
                 or o["rank"] not in ("", "None") or int(o["hit"]) != 0 or (r["mssd"] or "").strip() not in ("", "None", "nan")
-                or (o["mssd"] or "").strip() not in ("", "None", "nan")):
+                or (o["mssd"] or "").strip() not in ("", "None", "nan")
+                or (r["score"] or "").strip() not in ("", "None", "nan")):
                 mismatches.append((k, "empty_fields", {x: r[x] for x in ["selected", "rank", "stage", "mssd", "hit"]}, {x: o[x] for x in ["selected", "rank", "stage", "mssd", "hit"]}))
     d1 = {"ok": not mismatches, "n_new": len(stress), "n_old": len(oldmap),
           "max_abs_mssd_diff": max_mssd, "mismatch_count": len(mismatches),
@@ -91,7 +92,9 @@ def main():
     pc = load_csv(out / "clean_predictor_scores.csv")
     p1 = [r for r in load_csv(P1 / "eval/panel_C_scores.csv") if r["panel"] == "test"]
     if len(pc) != 480 or len(p1) != 480: raise SystemExit("clean validation n != 480")
+    if len({r["key"] for r in pc}) != 480: raise SystemExit("clean validation keys not unique")
     p1map = {r["key"]: r for r in p1}
+    if {r["key"] for r in pc} != set(p1map): raise SystemExit("clean validation key set != panel_C_scores test")
     mism2 = []; max_score = max_mssd2 = 0.0
     for r in pc:
         o = p1map.get(r["key"])
@@ -111,7 +114,9 @@ def main():
             if abs(float(r["mssd"]) - float(o["mssd"])) >= 1e-6: mism2.append((r["key"], "mssd", r["mssd"], o["mssd"]))
             if int(r["hit"]) != int(o["hit"]): mism2.append((r["key"], "hit"))
         else:
-            if r["selected"] != "[]" or r["stage"] not in ("", "None") or r["rank"] not in ("", "None"):
+            if (r["selected"] != "[]" or r["stage"] not in ("", "None") or r["rank"] not in ("", "None")
+                or (r["score"] or "").strip() not in ("", "None", "nan")
+                or (str(o.get("score_final", "")).strip()) not in ("", "None", "nan")):
                 mism2.append((r["key"], "empty"))
     d2 = {"ok": not mism2, "n": len(pc), "max_abs_score_diff": max_score,
           "max_abs_mssd_diff": max_mssd2, "mismatch_count": len(mism2), "examples": mism2[:20],

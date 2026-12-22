@@ -1,0 +1,11 @@
+{
+  "n": 480,
+  "both_outputs": 465,
+  "max_abs_score_diff": 3.491182565262818e-09,
+  "mean_abs_score_diff": 4.9281770957994164e-11,
+  "selected_set_diff_count": 0,
+  "chosen_rank_stage_diff_count": 0,
+  "tau_acceptance_diff_count": 0,
+  "tau": 0.8232011479415311,
+  "note": "report only; expected tiny numerical difference from float32 normals"
+}

@@ -1,0 +1,34 @@
+{
+  "stress_rerun_after_gtfix": {
+    "n": 2400,
+    "key_cols_equal": true,
+    "condition_equal": true,
+    "key_equal": true,
+    "scene_equal": true,
+    "object_equal": true,
+    "selected_equal": true,
+    "rank_equal": true,
+    "stage_equal": true,
+    "score_max_abs_diff": 0.0,
+    "mssd_max_abs_diff": 0.0,
+    "hit_equal": true,
+    "n_ppf_equal": true,
+    "seconds_max_abs_diff": 0.2601117500453256
+  },
+  "clean_rerun_after_gtfix": {
+    "n": 480,
+    "key_cols_equal": true,
+    "key_equal": true,
+    "scene_equal": true,
+    "object_equal": true,
+    "selected_equal": true,
+    "rank_equal": true,
+    "stage_equal": true,
+    "score_max_abs_diff": 0.0,
+    "mssd_max_abs_diff": 0.0,
+    "hit_equal": true,
+    "n_ppf_equal": true,
+    "seconds_max_abs_diff": 0.25891195907024667
+  },
+  "note": "post-audit code changes; all non-timing fields identical"
+}

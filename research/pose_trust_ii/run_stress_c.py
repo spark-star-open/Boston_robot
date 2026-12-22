@@ -30,7 +30,7 @@ sys.path.insert(0, str(PPF / "src"))
 sys.path.insert(0, str(PPF / "experiments"))
 import cv2  # noqa: E402
 from evaluate import data as eval_data, proper_pose  # noqa: E402
-from predict import Predictor  # noqa: E402
+from predict import Predictor, observation  # noqa: E402
 from sampling import frame, points, read, with_normals  # noqa: E402
 from stress import CONDITIONS, perturb  # noqa: E402
 from ppf_icp.registration import _cloud  # noqa: E402
@@ -91,13 +91,15 @@ def _work_stress(task):
     metric = eval_data(o)[1]
     out = []
     for r in rows:
-        depth, mask, K, gt = frame(r)
+        # Read observations only; the GT pose is loaded after the choice is fixed.
+        depth, mask, K = observation(r["s"], r["i"], index=r["j"])
         for kind in CONDITIONS:
             d, m = perturb(depth, mask, kind, r["key"])
-            res = choose_c_stress(pred, d, m, K)  # no GT read in this call
+            res = choose_c_stress(pred, d, m, K)
             if res["rank"] is None:
                 err = None; hit = 0
             else:
+                _, _, _, gt = frame(r)  # GT read strictly after choice
                 err = float(metric(np.asarray(res["pose"], float), gt))
                 hit = int(err < 0.1 * pred.diameter)
             out.append({"condition": kind, "key": r["key"], "scene": r["s"], "object": o,
@@ -114,12 +116,13 @@ def _work_predictor_clean(task):
     metric = eval_data(o)[1]
     out = []
     for r in rows:
-        depth, mask, K, gt = frame(r)
+        depth, mask, K = observation(r["s"], r["i"], index=r["j"])
         got = pred.predict(depth, mask, K, mode="robust", top=5, rule="score")
         ch = got["choice"]
         if ch is None:
             err = None; hit = 0
         else:
+            _, _, _, gt = frame(r)  # GT read strictly after choice
             err = float(metric(np.asarray(ch["model_to_camera_mm"], float), gt))
             hit = int(err < 0.1 * pred.diameter)
         out.append({"key": r["key"], "scene": r["s"], "object": o,

@@ -1,0 +1,999 @@
+{
+  "protocol": "Pose-Trust II v1.1",
+  "tau": 0.8232011479415311,
+  "summaries": [
+    {
+      "condition": "clean",
+      "n": 480,
+      "outputs": 465,
+      "accepted": 145,
+      "accepted_correct": 123,
+      "accepted_wrong": 22,
+      "coverage_total": 0.3020833333333333,
+      "coverage_output_conditioned": 0.3118279569892473,
+      "risk": 0.15172413793103448,
+      "precision": 0.8482758620689655,
+      "auroc_all_480": 0.898991304347826,
+      "auroc_outputs_only": 0.8925439407955597,
+      "fixed_cov_25": 0.15,
+      "fixed_cov_50": 0.18333333333333332,
+      "fixed_cov_75": 0.36666666666666664,
+      "wrong_accepted_per_480": 22
+    },
+    {
+      "condition": "erode2",
+      "n": 480,
+      "outputs": 449,
+      "accepted": 164,
+      "accepted_correct": 140,
+      "accepted_wrong": 24,
+      "coverage_total": 0.3416666666666667,
+      "coverage_output_conditioned": 0.36525612472160357,
+      "risk": 0.14634146341463414,
+      "precision": 0.8536585365853658,
+      "auroc_all_480": 0.906469199249948,
+      "auroc_outputs_only": 0.8927277071966228,
+      "fixed_cov_25": 0.15,
+      "fixed_cov_50": 0.14166666666666666,
+      "fixed_cov_75": 0.3416666666666667,
+      "wrong_accepted_per_480": 24
+    },
+    {
+      "condition": "dilate2",
+      "n": 480,
+      "outputs": 480,
+      "accepted": 82,
+      "accepted_correct": 71,
+      "accepted_wrong": 11,
+      "coverage_total": 0.17083333333333334,
+      "coverage_output_conditioned": 0.17083333333333334,
+      "risk": 0.13414634146341464,
+      "precision": 0.8658536585365854,
+      "auroc_all_480": 0.918587680891843,
+      "auroc_outputs_only": 0.918587680891843,
+      "fixed_cov_25": 0.15833333333333333,
+      "fixed_cov_50": 0.18333333333333332,
+      "fixed_cov_75": 0.4083333333333333,
+      "wrong_accepted_per_480": 11
+    },
+    {
+      "condition": "right3",
+      "n": 480,
+      "outputs": 475,
+      "accepted": 129,
+      "accepted_correct": 113,
+      "accepted_wrong": 16,
+      "coverage_total": 0.26875,
+      "coverage_output_conditioned": 0.27157894736842103,
+      "risk": 0.12403100775193798,
+      "precision": 0.875968992248062,
+      "auroc_all_480": 0.906795711629685,
+      "auroc_outputs_only": 0.9048700031922817,
+      "fixed_cov_25": 0.13333333333333333,
+      "fixed_cov_50": 0.15833333333333333,
+      "fixed_cov_75": 0.35555555555555557,
+      "wrong_accepted_per_480": 16
+    },
+    {
+      "condition": "drop30",
+      "n": 480,
+      "outputs": 462,
+      "accepted": 145,
+      "accepted_correct": 124,
+      "accepted_wrong": 21,
+      "coverage_total": 0.3020833333333333,
+      "coverage_output_conditioned": 0.31385281385281383,
+      "risk": 0.14482758620689656,
+      "precision": 0.8551724137931035,
+      "auroc_all_480": 0.9063266051217859,
+      "auroc_outputs_only": 0.8990273795468601,
+      "fixed_cov_25": 0.14166666666666666,
+      "fixed_cov_50": 0.175,
+      "fixed_cov_75": 0.35833333333333334,
+      "wrong_accepted_per_480": 21
+    }
+  ],
+  "contrasts_point": [
+    {
+      "condition": "erode2",
+      "delta_risk_pp": -0.5382674516400343,
+      "delta_coverage_pp": 3.9583333333333357,
+      "delta_auroc": 0.007477894902121918,
+      "delta_wrong_per480": 2
+    },
+    {
+      "condition": "dilate2",
+      "delta_risk_pp": -1.7577796467619837,
+      "delta_coverage_pp": -13.124999999999998,
+      "delta_auroc": 0.019596376544016914,
+      "delta_wrong_per480": -11
+    },
+    {
+      "condition": "right3",
+      "delta_risk_pp": -2.7693130179096497,
+      "delta_coverage_pp": -3.3333333333333326,
+      "delta_auroc": 0.007804407281858938,
+      "delta_wrong_per480": -6
+    },
+    {
+      "condition": "drop30",
+      "delta_risk_pp": -0.6896551724137917,
+      "delta_coverage_pp": 0.0,
+      "delta_auroc": 0.00733530077395983,
+      "delta_wrong_per480": -1
+    }
+  ],
+  "per_scene": [
+    {
+      "condition": "clean",
+      "scene": 4,
+      "n": 31,
+      "accepted": 4,
+      "accepted_correct": 4,
+      "coverage": 0.12903225806451613,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 5,
+      "n": 49,
+      "accepted": 19,
+      "accepted_correct": 16,
+      "coverage": 0.3877551020408163,
+      "risk": 0.1578947368421053
+    },
+    {
+      "condition": "clean",
+      "scene": 6,
+      "n": 83,
+      "accepted": 28,
+      "accepted_correct": 28,
+      "coverage": 0.3373493975903614,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 7,
+      "n": 38,
+      "accepted": 18,
+      "accepted_correct": 3,
+      "coverage": 0.47368421052631576,
+      "risk": 0.8333333333333334
+    },
+    {
+      "condition": "clean",
+      "scene": 8,
+      "n": 27,
+      "accepted": 9,
+      "accepted_correct": 9,
+      "coverage": 0.3333333333333333,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 9,
+      "n": 44,
+      "accepted": 9,
+      "accepted_correct": 8,
+      "coverage": 0.20454545454545456,
+      "risk": 0.11111111111111116
+    },
+    {
+      "condition": "clean",
+      "scene": 10,
+      "n": 28,
+      "accepted": 7,
+      "accepted_correct": 7,
+      "coverage": 0.25,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 11,
+      "n": 46,
+      "accepted": 11,
+      "accepted_correct": 11,
+      "coverage": 0.2391304347826087,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 12,
+      "n": 40,
+      "accepted": 6,
+      "accepted_correct": 5,
+      "coverage": 0.15,
+      "risk": 0.16666666666666663
+    },
+    {
+      "condition": "clean",
+      "scene": 13,
+      "n": 29,
+      "accepted": 11,
+      "accepted_correct": 9,
+      "coverage": 0.3793103448275862,
+      "risk": 0.18181818181818177
+    },
+    {
+      "condition": "clean",
+      "scene": 14,
+      "n": 20,
+      "accepted": 6,
+      "accepted_correct": 6,
+      "coverage": 0.3,
+      "risk": 0.0
+    },
+    {
+      "condition": "clean",
+      "scene": 15,
+      "n": 45,
+      "accepted": 17,
+      "accepted_correct": 17,
+      "coverage": 0.37777777777777777,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 4,
+      "n": 31,
+      "accepted": 4,
+      "accepted_correct": 4,
+      "coverage": 0.12903225806451613,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 5,
+      "n": 49,
+      "accepted": 22,
+      "accepted_correct": 21,
+      "coverage": 0.4489795918367347,
+      "risk": 0.045454545454545414
+    },
+    {
+      "condition": "erode2",
+      "scene": 6,
+      "n": 83,
+      "accepted": 27,
+      "accepted_correct": 27,
+      "coverage": 0.3253012048192771,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 7,
+      "n": 38,
+      "accepted": 21,
+      "accepted_correct": 3,
+      "coverage": 0.5526315789473685,
+      "risk": 0.8571428571428572
+    },
+    {
+      "condition": "erode2",
+      "scene": 8,
+      "n": 27,
+      "accepted": 11,
+      "accepted_correct": 11,
+      "coverage": 0.4074074074074074,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 9,
+      "n": 44,
+      "accepted": 12,
+      "accepted_correct": 12,
+      "coverage": 0.2727272727272727,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 10,
+      "n": 28,
+      "accepted": 10,
+      "accepted_correct": 9,
+      "coverage": 0.35714285714285715,
+      "risk": 0.09999999999999998
+    },
+    {
+      "condition": "erode2",
+      "scene": 11,
+      "n": 46,
+      "accepted": 12,
+      "accepted_correct": 12,
+      "coverage": 0.2608695652173913,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 12,
+      "n": 40,
+      "accepted": 5,
+      "accepted_correct": 5,
+      "coverage": 0.125,
+      "risk": 0.0
+    },
+    {
+      "condition": "erode2",
+      "scene": 13,
+      "n": 29,
+      "accepted": 14,
+      "accepted_correct": 13,
+      "coverage": 0.4827586206896552,
+      "risk": 0.0714285714285714
+    },
+    {
+      "condition": "erode2",
+      "scene": 14,
+      "n": 20,
+      "accepted": 8,
+      "accepted_correct": 6,
+      "coverage": 0.4,
+      "risk": 0.25
+    },
+    {
+      "condition": "erode2",
+      "scene": 15,
+      "n": 45,
+      "accepted": 18,
+      "accepted_correct": 17,
+      "coverage": 0.4,
+      "risk": 0.05555555555555558
+    },
+    {
+      "condition": "dilate2",
+      "scene": 4,
+      "n": 31,
+      "accepted": 5,
+      "accepted_correct": 5,
+      "coverage": 0.16129032258064516,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 5,
+      "n": 49,
+      "accepted": 9,
+      "accepted_correct": 9,
+      "coverage": 0.1836734693877551,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 6,
+      "n": 83,
+      "accepted": 21,
+      "accepted_correct": 20,
+      "coverage": 0.25301204819277107,
+      "risk": 0.04761904761904767
+    },
+    {
+      "condition": "dilate2",
+      "scene": 7,
+      "n": 38,
+      "accepted": 11,
+      "accepted_correct": 3,
+      "coverage": 0.2894736842105263,
+      "risk": 0.7272727272727273
+    },
+    {
+      "condition": "dilate2",
+      "scene": 8,
+      "n": 27,
+      "accepted": 2,
+      "accepted_correct": 2,
+      "coverage": 0.07407407407407407,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 9,
+      "n": 44,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "coverage": 0.0,
+      "risk": null
+    },
+    {
+      "condition": "dilate2",
+      "scene": 10,
+      "n": 28,
+      "accepted": 4,
+      "accepted_correct": 3,
+      "coverage": 0.14285714285714285,
+      "risk": 0.25
+    },
+    {
+      "condition": "dilate2",
+      "scene": 11,
+      "n": 46,
+      "accepted": 4,
+      "accepted_correct": 4,
+      "coverage": 0.08695652173913043,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 12,
+      "n": 40,
+      "accepted": 1,
+      "accepted_correct": 1,
+      "coverage": 0.025,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 13,
+      "n": 29,
+      "accepted": 9,
+      "accepted_correct": 8,
+      "coverage": 0.3103448275862069,
+      "risk": 0.11111111111111116
+    },
+    {
+      "condition": "dilate2",
+      "scene": 14,
+      "n": 20,
+      "accepted": 4,
+      "accepted_correct": 4,
+      "coverage": 0.2,
+      "risk": 0.0
+    },
+    {
+      "condition": "dilate2",
+      "scene": 15,
+      "n": 45,
+      "accepted": 12,
+      "accepted_correct": 12,
+      "coverage": 0.26666666666666666,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 4,
+      "n": 31,
+      "accepted": 5,
+      "accepted_correct": 5,
+      "coverage": 0.16129032258064516,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 5,
+      "n": 49,
+      "accepted": 18,
+      "accepted_correct": 17,
+      "coverage": 0.3673469387755102,
+      "risk": 0.05555555555555558
+    },
+    {
+      "condition": "right3",
+      "scene": 6,
+      "n": 83,
+      "accepted": 26,
+      "accepted_correct": 26,
+      "coverage": 0.3132530120481928,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 7,
+      "n": 38,
+      "accepted": 16,
+      "accepted_correct": 4,
+      "coverage": 0.42105263157894735,
+      "risk": 0.75
+    },
+    {
+      "condition": "right3",
+      "scene": 8,
+      "n": 27,
+      "accepted": 7,
+      "accepted_correct": 7,
+      "coverage": 0.25925925925925924,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 9,
+      "n": 44,
+      "accepted": 6,
+      "accepted_correct": 6,
+      "coverage": 0.13636363636363635,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 10,
+      "n": 28,
+      "accepted": 7,
+      "accepted_correct": 7,
+      "coverage": 0.25,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 11,
+      "n": 46,
+      "accepted": 7,
+      "accepted_correct": 7,
+      "coverage": 0.15217391304347827,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 12,
+      "n": 40,
+      "accepted": 6,
+      "accepted_correct": 6,
+      "coverage": 0.15,
+      "risk": 0.0
+    },
+    {
+      "condition": "right3",
+      "scene": 13,
+      "n": 29,
+      "accepted": 11,
+      "accepted_correct": 10,
+      "coverage": 0.3793103448275862,
+      "risk": 0.09090909090909094
+    },
+    {
+      "condition": "right3",
+      "scene": 14,
+      "n": 20,
+      "accepted": 5,
+      "accepted_correct": 4,
+      "coverage": 0.25,
+      "risk": 0.19999999999999996
+    },
+    {
+      "condition": "right3",
+      "scene": 15,
+      "n": 45,
+      "accepted": 15,
+      "accepted_correct": 14,
+      "coverage": 0.3333333333333333,
+      "risk": 0.06666666666666665
+    },
+    {
+      "condition": "drop30",
+      "scene": 4,
+      "n": 31,
+      "accepted": 4,
+      "accepted_correct": 4,
+      "coverage": 0.12903225806451613,
+      "risk": 0.0
+    },
+    {
+      "condition": "drop30",
+      "scene": 5,
+      "n": 49,
+      "accepted": 18,
+      "accepted_correct": 17,
+      "coverage": 0.3673469387755102,
+      "risk": 0.05555555555555558
+    },
+    {
+      "condition": "drop30",
+      "scene": 6,
+      "n": 83,
+      "accepted": 28,
+      "accepted_correct": 27,
+      "coverage": 0.3373493975903614,
+      "risk": 0.0357142857142857
+    },
+    {
+      "condition": "drop30",
+      "scene": 7,
+      "n": 38,
+      "accepted": 18,
+      "accepted_correct": 4,
+      "coverage": 0.47368421052631576,
+      "risk": 0.7777777777777778
+    },
+    {
+      "condition": "drop30",
+      "scene": 8,
+      "n": 27,
+      "accepted": 7,
+      "accepted_correct": 7,
+      "coverage": 0.25925925925925924,
+      "risk": 0.0
+    },
+    {
+      "condition": "drop30",
+      "scene": 9,
+      "n": 44,
+      "accepted": 9,
+      "accepted_correct": 8,
+      "coverage": 0.20454545454545456,
+      "risk": 0.11111111111111116
+    },
+    {
+      "condition": "drop30",
+      "scene": 10,
+      "n": 28,
+      "accepted": 9,
+      "accepted_correct": 8,
+      "coverage": 0.32142857142857145,
+      "risk": 0.11111111111111116
+    },
+    {
+      "condition": "drop30",
+      "scene": 11,
+      "n": 46,
+      "accepted": 9,
+      "accepted_correct": 9,
+      "coverage": 0.1956521739130435,
+      "risk": 0.0
+    },
+    {
+      "condition": "drop30",
+      "scene": 12,
+      "n": 40,
+      "accepted": 7,
+      "accepted_correct": 6,
+      "coverage": 0.175,
+      "risk": 0.1428571428571429
+    },
+    {
+      "condition": "drop30",
+      "scene": 13,
+      "n": 29,
+      "accepted": 12,
+      "accepted_correct": 11,
+      "coverage": 0.41379310344827586,
+      "risk": 0.08333333333333337
+    },
+    {
+      "condition": "drop30",
+      "scene": 14,
+      "n": 20,
+      "accepted": 8,
+      "accepted_correct": 7,
+      "coverage": 0.4,
+      "risk": 0.125
+    },
+    {
+      "condition": "drop30",
+      "scene": 15,
+      "n": 45,
+      "accepted": 16,
+      "accepted_correct": 16,
+      "coverage": 0.35555555555555557,
+      "risk": 0.0
+    }
+  ],
+  "bootstrap": {
+    "seed": 20261222,
+    "replicates": 10000,
+    "scenes": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "scenes_n": 12,
+    "clean": {
+      "risk": {
+        "mean": 0.14975669274602416,
+        "ci95": [
+          0.02054706708816298,
+          0.3593834307553956
+        ],
+        "invalid": 0
+      },
+      "coverage": {
+        "mean": 0.30097604367177383,
+        "ci95": [
+          0.24324324324324326,
+          0.35375494071146246
+        ]
+      },
+      "auroc": {
+        "mean": 0.9004414026637507,
+        "ci95": [
+          0.8090899543273363,
+          0.9587774981544782
+        ],
+        "invalid": 0
+      },
+      "wrong_per480": {
+        "mean": 21.8674,
+        "ci95": [
+          3.0,
+          53.0
+        ]
+      }
+    },
+    "erode2": {
+      "risk": {
+        "mean": 0.1435629507321514,
+        "ci95": [
+          0.02097810566396954,
+          0.36274726704841226
+        ],
+        "invalid": 0
+      },
+      "coverage": {
+        "mean": 0.34149012074477475,
+        "ci95": [
+          0.2737556561085973,
+          0.40983707751467313
+        ]
+      },
+      "auroc": {
+        "mean": 0.9082556774581213,
+        "ci95": [
+          0.8022601730494652,
+          0.965878889743688
+        ],
+        "invalid": 0
+      },
+      "wrong_per480": {
+        "mean": 23.8596,
+        "ci95": [
+          3.0,
+          60.024999999999636
+        ]
+      },
+      "contrasts": {
+        "delta_risk_pp": {
+          "mean": -0.6193742013872777,
+          "ci95": [
+            -5.788841073206304,
+            4.31451841784232
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_coverage": {
+          "mean": 0.040514077073000955,
+          "ci95": [
+            0.015841584158415856,
+            0.06791569086651056
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_auroc": {
+          "mean": 0.00781427479437067,
+          "ci95": [
+            -0.021558297654997664,
+            0.03879401942973135
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_wrong_per480": {
+          "mean": 1.9922,
+          "ci95": [
+            -7.0,
+            12.0
+          ],
+          "valid": 10000,
+          "invalid": 0
+        }
+      }
+    },
+    "dilate2": {
+      "risk": {
+        "mean": 0.13327354911029984,
+        "ci95": [
+          0.01639344262295082,
+          0.33663366336633666
+        ],
+        "invalid": 0
+      },
+      "coverage": {
+        "mean": 0.16965510516813437,
+        "ci95": [
+          0.10723192019950124,
+          0.225875223339289
+        ]
+      },
+      "auroc": {
+        "mean": 0.9197126802603541,
+        "ci95": [
+          0.8492245309843895,
+          0.9622635619720749
+        ],
+        "invalid": 0
+      },
+      "wrong_per480": {
+        "mean": 10.9445,
+        "ci95": [
+          1.0,
+          28.0
+        ]
+      },
+      "contrasts": {
+        "delta_risk_pp": {
+          "mean": -1.6483143635724344,
+          "ci95": [
+            -6.930098140819207,
+            3.927487924382205
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_coverage": {
+          "mean": -0.13132093850363946,
+          "ci95": [
+            -0.1694915254237288,
+            -0.09348756000485242
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_auroc": {
+          "mean": 0.019271277596603274,
+          "ci95": [
+            -0.012167694417010407,
+            0.05581445856276826
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_wrong_per480": {
+          "mean": -10.9229,
+          "ci95": [
+            -27.0,
+            1.0
+          ],
+          "valid": 10000,
+          "invalid": 0
+        }
+      }
+    },
+    "right3": {
+      "risk": {
+        "mean": 0.12239583308068937,
+        "ci95": [
+          0.016525538544912618,
+          0.3153846153846154
+        ],
+        "invalid": 0
+      },
+      "coverage": {
+        "mean": 0.26765693373312266,
+        "ci95": [
+          0.20990427154458408,
+          0.3205434838798614
+        ]
+      },
+      "auroc": {
+        "mean": 0.9082432262308477,
+        "ci95": [
+          0.830658091576653,
+          0.9548204463733827
+        ],
+        "invalid": 0
+      },
+      "wrong_per480": {
+        "mean": 15.9086,
+        "ci95": [
+          2.0,
+          41.0
+        ]
+      },
+      "contrasts": {
+        "delta_risk_pp": {
+          "mean": -2.736085966533481,
+          "ci95": [
+            -7.2297716104534295,
+            1.7071490641384888
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_coverage": {
+          "mean": -0.03331910993865116,
+          "ci95": [
+            -0.05227309863339278,
+            -0.015237853517041372
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_auroc": {
+          "mean": 0.007801823567096997,
+          "ci95": [
+            -0.015264763546414728,
+            0.030816449589393564
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_wrong_per480": {
+          "mean": -5.9588,
+          "ci95": [
+            -14.0,
+            1.0
+          ],
+          "valid": 10000,
+          "invalid": 0
+        }
+      }
+    },
+    "drop30": {
+      "risk": {
+        "mean": 0.1430069008117065,
+        "ci95": [
+          0.037383177570093455,
+          0.3355285688536409
+        ],
+        "invalid": 0
+      },
+      "coverage": {
+        "mean": 0.3013793869384671,
+        "ci95": [
+          0.24413095273999458,
+          0.35508649764712363
+        ]
+      },
+      "auroc": {
+        "mean": 0.9080126404983806,
+        "ci95": [
+          0.8169241958185897,
+          0.9628498778115465
+        ],
+        "invalid": 0
+      },
+      "wrong_per480": {
+        "mean": 20.9002,
+        "ci95": [
+          5.0,
+          49.0
+        ]
+      },
+      "contrasts": {
+        "delta_risk_pp": {
+          "mean": -0.6749791934317685,
+          "ci95": [
+            -4.54572461885399,
+            3.112242301500752
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_coverage": {
+          "mean": 0.00040334326669333204,
+          "ci95": [
+            -0.017660044150110354,
+            0.020514874141876437
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_auroc": {
+          "mean": 0.007571237834630071,
+          "ci95": [
+            -0.017110461215025335,
+            0.038048794709493905
+          ],
+          "valid": 10000,
+          "invalid": 0
+        },
+        "delta_wrong_per480": {
+          "mean": -0.9672,
+          "ci95": [
+            -7.0,
+            5.0
+          ],
+          "valid": 10000,
+          "invalid": 0
+        }
+      }
+    }
+  }
+}

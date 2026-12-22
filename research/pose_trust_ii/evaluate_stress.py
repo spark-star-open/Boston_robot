@@ -114,6 +114,51 @@ def bootstrap_all(rows, n_boot=B, seed=SEED):
     return outd
 
 
+
+def write_bootstrap_tables(bs):
+    summary, contrasts = [], []
+    for c in CONDS:
+        x = bs[c]
+        summary.append({
+            "condition": c,
+            "risk_boot_mean_pct": 100 * x["risk"]["mean"],
+            "risk_ci95_lo_pct": 100 * x["risk"]["ci95"][0],
+            "risk_ci95_hi_pct": 100 * x["risk"]["ci95"][1],
+            "risk_invalid": x["risk"]["invalid"],
+            "coverage_boot_mean_pct": 100 * x["coverage"]["mean"],
+            "coverage_ci95_lo_pct": 100 * x["coverage"]["ci95"][0],
+            "coverage_ci95_hi_pct": 100 * x["coverage"]["ci95"][1],
+            "auroc_boot_mean": x["auroc"]["mean"], "auroc_ci95_lo": x["auroc"]["ci95"][0],
+            "auroc_ci95_hi": x["auroc"]["ci95"][1], "auroc_invalid": x["auroc"]["invalid"],
+            "wrong_per480_boot_mean": x["wrong_per480"]["mean"],
+            "wrong_ci95_lo": x["wrong_per480"]["ci95"][0], "wrong_ci95_hi": x["wrong_per480"]["ci95"][1],
+        })
+        if c == "clean": continue
+        k = x["contrasts"]
+        contrasts.append({
+            "condition": c,
+            "delta_risk_pp_boot_mean": k["delta_risk_pp"]["mean"],
+            "delta_risk_ci95_lo_pp": k["delta_risk_pp"]["ci95"][0],
+            "delta_risk_ci95_hi_pp": k["delta_risk_pp"]["ci95"][1],
+            "delta_risk_invalid": k["delta_risk_pp"]["invalid"],
+            "delta_coverage_pp_boot_mean": 100 * k["delta_coverage"]["mean"],
+            "delta_coverage_ci95_lo_pp": 100 * k["delta_coverage"]["ci95"][0],
+            "delta_coverage_ci95_hi_pp": 100 * k["delta_coverage"]["ci95"][1],
+            "delta_coverage_invalid": k["delta_coverage"]["invalid"],
+            "delta_auroc_boot_mean": k["delta_auroc"]["mean"],
+            "delta_auroc_ci95_lo": k["delta_auroc"]["ci95"][0],
+            "delta_auroc_ci95_hi": k["delta_auroc"]["ci95"][1],
+            "delta_auroc_invalid": k["delta_auroc"]["invalid"],
+            "delta_wrong_per480_boot_mean": k["delta_wrong_per480"]["mean"],
+            "delta_wrong_ci95_lo": k["delta_wrong_per480"]["ci95"][0],
+            "delta_wrong_ci95_hi": k["delta_wrong_per480"]["ci95"][1],
+            "delta_wrong_invalid": k["delta_wrong_per480"]["invalid"],
+        })
+    with (R / "eval/stress_bootstrap_summary.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(summary[0])); w.writeheader(); w.writerows(summary)
+    with (R / "eval/stress_contrasts.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(contrasts[0])); w.writeheader(); w.writerows(contrasts)
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--no-bootstrap", action="store_true"); args = ap.parse_args()
     out = R / "eval"
@@ -150,6 +195,7 @@ def main():
               "contrasts_point": contrasts, "per_scene": ps}
     if not args.no_bootstrap:
         bs = bootstrap_all(rows); result["bootstrap"] = bs
+        write_bootstrap_tables(bs)
     (out / "stress_results.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({"summary": summaries, "contrasts": contrasts}, indent=2))
     if not args.no_bootstrap:

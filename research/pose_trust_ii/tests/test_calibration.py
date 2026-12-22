@@ -4,6 +4,7 @@ import pytest
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from evaluate_calibration import fit_threshold, fit_fold, eval_rows, crossfit, ALPHAS
+from evaluate_risk import acceptance_mask
 
 
 def row(score, hit, scene=1, output=1, key=None):
@@ -39,21 +40,28 @@ def test_dev_is_not_in_calibration_rows():
     assert sum(r["output"] for r in rows) == 5964 and sum(r["hit"] for r in rows) == 3697
 
 
-def test_heldout_labels_do_not_leak_into_fold_threshold_choice():
+def test_every_fold_heldout_labels_blank_no_leak_into_threshold_or_decisions():
+    """Protocol §3: all 17 folds ×4 alphas, blank held-out hit then refit from candidates."""
+    import numpy as np
     rows = eval_rows()
-    # one real fold (scene 4); take all 4 alphas to be sure
+    scenes = sorted({r["scene"] for r in rows})
     for alpha, k in ALPHAS.items():
-        base = fit_fold(rows, 4, k)
-        rs = copy.deepcopy(rows)
-        rnd = random.Random(20261222 + k)
-        # Replace every held-out label by random 0/1; leave training labels untouched.
-        for r in rs:
-            if r["scene"] == 4:
-                r["hit"] = rnd.randrange(2)
-        ch = fit_fold(rs, 4, k)
-        assert ch["threshold"] == base["threshold"]
-        assert ch["fallback"] == base["fallback"]
-        # decisions depend on scores and threshold only
-        assert ch["heldout_accepted"] == base["heldout_accepted"]
-        # training stats are identical (training labels untouched)
-        assert ch["train_accepted"] == base["train_accepted"] and ch["train_wrong"] == base["train_wrong"]
+        for scene in scenes:
+            base = fit_fold(rows, scene, k)
+            rs = copy.deepcopy(rows)
+            # EVERY held-out label blank; training labels for the other 16 scenes untouched.
+            for r in rs:
+                if r["scene"] == scene:
+                    r["hit"] = None
+            ch = fit_fold(rs, scene, k)
+            assert ch["threshold"] == base["threshold"]
+            assert ch["fallback"] == base["fallback"]
+            assert ch["train_accepted"] == base["train_accepted"]
+            assert ch["train_wrong"] == base["train_wrong"]
+            assert ch["heldout_correct"] is None and ch["heldout_wrong"] is None
+            # per-key acceptance decisions unchanged
+            hold0 = [r for r in rows if r["scene"] == scene]
+            hold1 = [r for r in rs if r["scene"] == scene]
+            a0 = acceptance_mask(hold0, base["threshold"]) if math.isfinite(base["threshold"]) else np.zeros(len(hold0), bool)
+            a1 = acceptance_mask(hold1, ch["threshold"]) if math.isfinite(ch["threshold"]) else np.zeros(len(hold1), bool)
+            assert np.array_equal(a0, a1)

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "n_new": 2400,
+  "n_old": 2400,
+  "max_abs_mssd_diff": 0.0,
+  "mismatch_count": 0,
+  "mismatch_examples": [],
+  "rule": "same stress precision; selected/rank/stage/hit exact; |mssd|<1e-6; empty consistent"
+}

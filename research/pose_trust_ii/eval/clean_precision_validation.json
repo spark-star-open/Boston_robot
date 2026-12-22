@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "n": 480,
+  "max_abs_score_diff": 0.0,
+  "max_abs_mssd_diff": 0.0,
+  "mismatch_count": 0,
+  "examples": [],
+  "rule": "Predictor original-precision C arm vs Phase I panel_C_scores test; score<1e-9, mssd<1e-6"
+}
