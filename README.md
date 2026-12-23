@@ -1,12 +1,8 @@
-# Tabletop Object Perception and 6D Pose Estimation
+# Boston Robot | Tabletop perception and 6D pose estimation
 
-Boston Robot is a collection of robot vision experiments for locating objects, proposing grasps, and estimating 3D poses. The repository includes three implementations in Python.
+How can a robot tell whether to trust a pose estimate? Boston Robot explores that question from the first image contour to the final decision to accept a 3D alignment.
 
-* [Tabletop Segmentation and Grasp Proposals](#tabletop-segmentation-and-grasp-proposals) — find object contours, estimate their principal axes, and check parallel-jaw grasps in the image plane.
-  * [Segmentation benchmarks](#segmentation-benchmarks) compare area thresholds and splitting strategies for touching objects.
-* [Camera Calibration and Projection](#camera-calibration-and-projection) — estimate camera intrinsics from a Go board and project a virtual cube onto a photograph.
-* [6D Object Pose Estimation](#6d-object-pose-estimation) — align a CAD model to a depth observation using point pair features (PPF) and iterative closest point (ICP).
-  * [Candidate selection experiments](#candidate-selection) compare ways to choose which poses to refine.
+[Tabletop segmentation](#tabletop-segmentation-and-grasp-proposals) · [Camera calibration](#camera-calibration-and-projection) · [6D registration](#6d-object-pose-estimation) · [Pose-Trust](#pose-trust) · [Setup](#requirements-and-dependencies) · [Tests](#tests)
 
 <div align="center">
   <a href="#tabletop-segmentation-and-grasp-proposals"><img src="track1/examples/color_object_experiment/hsv/scene_01_hsv.jpg" width="32%" alt="Color contours and principal axes on a synthetic tabletop scene"></a>
@@ -16,9 +12,36 @@ Boston Robot is a collection of robot vision experiments for locating objects, p
 
 *Left to right — HSV segmentation on a synthetic scene, a fixed pose viewed from different angles, and a 100 mm cube projected onto a real board.*
 
-### Selecting Pose Hypotheses Under a Fixed ICP Budget ([Code](ppf_icp/experiments/shortlist.py) · [Example](#candidate-selection))
+## Pose-Trust
 
-**Abstract.** A point pair feature matcher can return more poses than a robot has time to refine. We compared two ways to select up to five candidates for ICP. On 304 held-out T-LESS images, scoring the initial poses against the observed depth and mask yielded **197 successful estimates**, compared with **163** when ranking by PPF votes. Median runtime rose from 0.629 to 0.703 seconds per image. Refining up to 20 candidates yielded 210 successes at 1.310 seconds per image.
+**When should the robot reject an estimate?** After point pair features (PPF) and iterative closest point (ICP) produce a pose, we use the final alignment score to decide whether to accept it. On 6,085 historical T-LESS requests, a fixed threshold accepted 2,362 poses. Of those, 166 failed the pose accuracy test.
+
+| Coverage | Error rate among accepted poses | Expected error rate with random selection |
+|---:|---:|---:|
+| 2,362 / 6,085 = **38.82%** | 166 / 2,362 = **7.03%** | **36.63%** at the same accepted count per scene |
+
+Coverage counts every request, including 121 with no pose. Random selection draws from available outputs within each scene. A pose passes when its symmetry-aware maximum surface distance (MSSD) is below 10% of the model diameter.
+
+[![Pose-Trust risk versus coverage on historical T-LESS requests](research/pose_trust/figures/risk_coverage.png)](research/pose_trust/REPORT.md)
+
+### Research results · 中文研究报告
+
+| Study | Question | Finding |
+|---|---|---|
+| [I · Score and rejection](research/pose_trust/REPORT.md) | Does a high alignment score identify better poses? | The fixed threshold reduced errors among accepted poses, but it accepted fewer than four in ten requests. |
+| [II · Threshold transfer](research/pose_trust_ii/REPORT.md) | Does a threshold chosen on 16 scenes work on the next one? | With a 10% risk target, pooled error was **10.22%** across 17 held-out scenes and reached **25.10%** in the worst scene. |
+| [III · Predicted masks](research/pose_trust_iii/REPORT.md) | What changes when MobileSAM receives a ground-truth box and predicts the mask? | On 480 targets, correct poses fell from **230 to 216** compared with ground-truth masks. |
+| [IV-A · Automatic detection](research/pose_trust_iv/REPORT.md) | Can YOLOE find the target without a ground-truth box? | At IoU ≥ 0.5, detection recall was **141/480 (29.38%)**. This missed the 50% threshold for continuing to pose estimation. |
+
+The studies reuse T-LESS observations. The first two use known object identities and annotated masks for the main analysis. The final study measures detection only. These experiments do not establish a safety guarantee for robotic grasping.
+
+**Code and reproduction guides** · [I](research/pose_trust/) · [II](research/pose_trust_ii/) · [III](research/pose_trust_iii/) · [IV-A](research/pose_trust_iv/)
+
+## Selecting pose hypotheses under a fixed ICP budget
+
+[Selection code](ppf_icp/experiments/shortlist.py) · [Visual comparison](#candidate-selection)
+
+A point pair feature matcher can return more poses than a robot has time to refine. We compared two ways to select up to five candidates for ICP. On 304 held-out T-LESS images, scoring the initial poses against the observed depth and mask yielded **197 successful estimates**, compared with **163** when ranking by PPF votes. Median runtime rose from 0.629 to 0.703 seconds per image. Refining up to 20 candidates yielded 210 successes at 1.310 seconds per image.
 
 Each trial used a known object ID and a ground-truth visibility mask. We counted a pose as successful when its symmetry-aware maximum surface distance (MSSD) was below 10% of the model diameter. Timings exclude training and disk I/O.
 
